@@ -5104,10 +5104,10 @@ html.lang-zh .form-intro h2 {
   /* ------------------------------------------------------------------------
      Inquiry delivery configuration
      Every inquiry is emailed to the owner and submitted to the class register.
-     The owner's real name is used as the register source (no site ID).
+     SOURCE is the owner's real name; no site ID is needed.
      ------------------------------------------------------------------------ */
 
-  const OWNER_NAME = "王艺璇";
+  const SOURCE = "王艺璇";
   const MY_EMAIL = "2029953251@qq.com";
   const FORMSUBMIT_AJAX = "https://formsubmit.co/ajax/";
   const INQUIRY_ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
@@ -5725,7 +5725,7 @@ html.lang-zh .form-intro h2 {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        source: OWNER_NAME,
+        source: SOURCE,
         name: payload.name,
         email: payload.email,
         company: payload.company,
