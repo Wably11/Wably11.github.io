@@ -439,6 +439,40 @@ main:focus,
   color: #0a1014;
 }
 
+/* Header search entry — icon button that opens the site-wide search dialog */
+.header-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(16, 25, 30, 0.58);
+  color: var(--muted);
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.header-search:hover {
+  border-color: rgba(255, 138, 61, 0.62);
+  background: rgba(255, 138, 61, 0.06);
+  color: var(--orange);
+}
+
+.header-search .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.nav-search-mobile {
+  display: none;
+}
+
+.nav-search-mobile .icon {
+  color: var(--orange);
+}
+
 .nav-toggle {
   display: none;
   align-items: center;
@@ -3317,13 +3351,17 @@ p {
   }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1220px) {
   .header-inner {
     gap: 12px;
   }
 
   .header-tools {
     margin-left: auto;
+  }
+
+  .nav-search-mobile {
+    display: flex;
   }
 
   .nav-toggle {
@@ -4449,6 +4487,353 @@ html.lang-zh .view-faq .page-hero h1 br {
   }
 }
 
+/* --------------------------------------------------------------------------
+   SITE SEARCH
+   -------------------------------------------------------------------------- */
+
+[data-search-target] {
+  scroll-margin-top: calc(var(--header-h) + 48px);
+}
+
+html.search-open {
+  overflow: hidden;
+}
+
+html.search-open body {
+  padding-right: var(--search-scrollbar, 0px);
+}
+
+.search-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+
+.search-dialog[open] {
+  display: block;
+}
+
+.search-dialog::backdrop {
+  background: rgba(4, 8, 11, 0.82);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(84vh, 760px);
+  padding: clamp(22px, 3.4vw, 34px);
+  border: 1px solid var(--line-strong);
+  border-left: 2px solid var(--orange);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(244, 247, 242, 0.034) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(120deg, #111c22 0%, #0d1519 100%);
+  box-shadow: 10px 10px 0 rgba(255, 138, 61, 0.08);
+  animation: searchPanelIn 260ms var(--ease) both;
+}
+
+@keyframes searchPanelIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.search-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex: none;
+}
+
+.search-kicker {
+  margin-bottom: 13px;
+}
+
+.search-head h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 3.2vw, 3rem);
+  line-height: 0.94;
+}
+
+.search-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(16, 25, 30, 0.58);
+  color: var(--muted);
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.search-close:hover {
+  border-color: rgba(255, 138, 61, 0.62);
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.search-close .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  margin-top: 20px;
+  padding: 0 16px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(8, 13, 16, 0.66);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.search-field:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 1px var(--orange);
+}
+
+.search-field-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--dim);
+  transition: color 180ms ease;
+}
+
+.search-field:focus-within .search-field-icon {
+  color: var(--green);
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.search-field input::placeholder {
+  color: var(--dim);
+  opacity: 1;
+}
+
+.search-field input:focus-visible {
+  outline: none;
+}
+
+.search-field input::-webkit-search-cancel-button {
+  filter: invert(1);
+  opacity: 0.52;
+  cursor: pointer;
+}
+
+.search-status {
+  min-height: 1.55em;
+  margin: 12px 2px 0;
+  flex: none;
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.055em;
+}
+
+.search-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 3px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  scrollbar-color: rgba(255, 138, 61, 0.42) transparent;
+  scrollbar-width: thin;
+}
+
+.search-suggestions {
+  padding-top: 2px;
+}
+
+.search-suggestions-label {
+  display: block;
+  margin-bottom: 11px;
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+
+.search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.search-chip:hover {
+  border-color: rgba(255, 138, 61, 0.55);
+  background: var(--orange-soft);
+  color: var(--text);
+}
+
+.search-empty {
+  margin: 6px 0 18px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.search-results {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.search-result {
+  border-bottom: 1px solid var(--line);
+}
+
+.search-result:last-child {
+  border-bottom: 0;
+}
+
+.search-result a {
+  display: block;
+  padding: 15px 2px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.search-result a:hover .search-result-title {
+  color: var(--orange);
+}
+
+.search-result-meta {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.search-result-title {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transition: color 180ms ease;
+}
+
+.search-result-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.58;
+}
+
+html.lang-zh .search-result-title {
+  line-height: 1.24;
+  letter-spacing: 0.005em;
+}
+
+html.lang-zh .search-result-excerpt {
+  line-height: 1.66;
+}
+
+@media (max-width: 760px) {
+  .search-dialog {
+    width: calc(100vw - 24px);
+  }
+
+  .search-panel {
+    max-height: calc(100vh - 24px);
+    padding: 22px 18px 20px;
+  }
+
+  .search-head {
+    gap: 14px;
+  }
+
+  .search-head h2 {
+    font-size: clamp(1.9rem, 8vw, 2.35rem);
+  }
+
+  .search-field {
+    min-height: 54px;
+    margin-top: 16px;
+    padding: 0 13px;
+  }
+
+  .search-field input {
+    height: 52px;
+    font-size: 16px;
+  }
+
+  .search-result a {
+    padding: 13px 0 14px;
+  }
+
+  .search-result-title {
+    font-size: clamp(1.25rem, 5.6vw, 1.45rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .header-search {
+    display: none;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -4473,6 +4858,13 @@ html.lang-zh .view-faq .page-hero h1 br {
       <rect x="8" y="8" width="11" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-8A1.5 1.5 0 0 0 5 5.5v10A1.5 1.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
     </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M15.4 15.4L21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
   </svg>
 
   <header class="site-header" id="site-header">
@@ -4483,6 +4875,9 @@ html.lang-zh .view-faq .page-hero h1 br {
         <span class="brand-tag">PCB / PCBA</span>
       </a>
       <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <button class="nav-link nav-search-mobile" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="site-search" data-search-open>
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg> Search
+        </button>
         <a class="nav-link" href="#/home" data-nav="home" aria-current="page"><span class="nav-idx">01</span>Home</a>
         <a class="nav-link" href="#/products" data-nav="products"><span class="nav-idx">02</span>Products</a>
         <a class="nav-link" href="#/how-it-works" data-nav="how-it-works"><span class="nav-idx">03</span>How It Works</a>
@@ -4492,6 +4887,9 @@ html.lang-zh .view-faq .page-hero h1 br {
         <a class="btn btn-primary btn-sm btn-nav" href="#/contact">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </nav>
       <div class="header-tools">
+        <button class="header-search" id="search-open" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="site-search" data-search-open>
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        </button>
         <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / 语言">
           <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="8.5"></circle>
@@ -4972,42 +5370,42 @@ html.lang-zh .view-faq .page-hero h1 br {
           </header>
 
           <ol class="workflow-list">
-            <li class="workflow-step reveal">
+            <li class="workflow-step reveal" id="step-inquiry">
               <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">01</span></div>
               <div class="workflow-body">
                 <h3>Inquiry</h3>
                 <p>Start with the contact form and tell us whether you need PCB fabrication, assembly or both. Share the board size, layer count, material, thickness, copper weight, surface finish, solder mask, silkscreen, quantity and target delivery date, plus any test or compliance requirements. If your Gerber or ODB++ files, BOM and pick-and-place data are ready, tell us in the message; we will reply with the file-transfer details and a list of anything still missing.</p>
               </div>
             </li>
-            <li class="workflow-step reveal" style="--reveal-delay:60ms">
+            <li class="workflow-step reveal" id="step-quotation" style="--reveal-delay:60ms">
               <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">02</span></div>
               <div class="workflow-body">
                 <h3>Quotation</h3>
                 <p>We review the files for manufacturability, confirm the scope and identify open questions. The review covers stack-up, controlled impedance, panelisation, component availability and test strategy, and we return any CAM or DFM questions before pricing. You receive a quotation covering the agreed fabrication, components, assembly, testing and shipping, together with the proposed schedule and the assumptions behind the price.</p>
               </div>
             </li>
-            <li class="workflow-step reveal" style="--reveal-delay:120ms">
+            <li class="workflow-step reveal" id="step-sample" style="--reveal-delay:120ms">
               <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">03</span></div>
               <div class="workflow-body">
                 <h3>Sample</h3>
                 <p>Where a sample or prototype is required, we schedule it as a defined build with its own scope and inspection points. Sample quantity, stack-up, materials, finish, which components are fitted and test coverage are confirmed before work starts. You approve the result, and it becomes the reference for the production order.</p>
               </div>
             </li>
-            <li class="workflow-step reveal" style="--reveal-delay:180ms">
+            <li class="workflow-step reveal" id="step-confirmation" style="--reveal-delay:180ms">
               <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">04</span></div>
               <div class="workflow-body">
                 <h3>Confirmation</h3>
                 <p>You approve the quotation, sample where applicable, drawings, Gerber revision, BOM, quantity, finish, test plan and delivery details. We issue an order confirmation with the final specification, price, lead time, payment terms and shipping method. Production is released only after you confirm that document in writing.</p>
               </div>
             </li>
-            <li class="workflow-step reveal" style="--reveal-delay:240ms">
+            <li class="workflow-step reveal" id="step-production" style="--reveal-delay:240ms">
               <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">05</span></div>
               <div class="workflow-body">
                 <h3>Production</h3>
                 <p>Fabrication, component sourcing and assembly run against the confirmed plan. Incoming materials, components and bare boards are checked, solder paste is verified with SPI after printing, and placement, solder joints and electrical performance are inspected with AOI, X-ray, ICT or functional test as required. Final QC and OQC confirm the build against the order before release, and any change to material, process or schedule is raised with you before implementation.</p>
               </div>
             </li>
-            <li class="workflow-step reveal" style="--reveal-delay:300ms">
+            <li class="workflow-step reveal" id="step-shipment" style="--reveal-delay:300ms">
               <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">06</span></div>
               <div class="workflow-body">
                 <h3>Shipment</h3>
@@ -5060,70 +5458,70 @@ html.lang-zh .view-faq .page-hero h1 br {
           </div>
 
           <ol class="faq-list">
-            <li class="faq-item reveal">
+            <li class="faq-item reveal" id="faq-pricing">
               <span class="faq-no" aria-hidden="true">Q.01</span>
               <div class="faq-body">
                 <h3>How is pricing calculated?</h3>
                 <p>Each quotation is built from the actual requirements of your project. For fabrication, the main cost drivers are board size and layer count, stack-up and material, copper weight, minimum trace and spacing, via structure, surface finish and quantity. Assembly, testing and shipping are then priced against the agreed scope. We review the Gerber or ODB++ files against those requirements, and where a detail is unclear we ask before quoting rather than build an assumption into the price.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:40ms">
+            <li class="faq-item reveal" id="faq-lead-time" style="--reveal-delay:40ms">
               <span class="faq-no" aria-hidden="true">Q.02</span>
               <div class="faq-body">
                 <h3>How long does production take?</h3>
                 <p>Lead time is confirmed in your quotation and depends on layer count, board complexity, material availability, surface finish, assembly scope, component lead times, order quantity and testing. The schedule begins when the confirmed order is released to production and is tracked against the date in the order confirmation. If a material or engineering issue threatens that date, we tell you as soon as we know and set out the options to recover it.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:80ms">
+            <li class="faq-item reveal" id="faq-samples" style="--reveal-delay:80ms">
               <span class="faq-no" aria-hidden="true">Q.03</span>
               <div class="faq-body">
                 <h3>Can I get a sample before production?</h3>
                 <p>Yes. Sample and prototype builds can be quoted before volume production, including bare-board and assembled prototypes. Tell us what the sample needs to prove — bare board, assembled function, test coverage or a specific design change — and whether it must use the production stack-up and materials. We will define the sample scope, inspection points and price in the quotation, and the approved sample becomes the reference for the production order.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:120ms">
+            <li class="faq-item reveal" id="faq-files" style="--reveal-delay:120ms">
               <span class="faq-no" aria-hidden="true">Q.04</span>
               <div class="faq-body">
-                <h3>What files and specifications do I need to send?</h3>
+                <h3>What Gerber, BOM and specification files do I need to send?</h3>
                 <p>For PCB fabrication, provide Gerber or ODB++ data, a fabrication drawing or stack-up table, and any controlled-impedance requirements. Include board dimensions, layer count, material, thickness, copper weight, surface finish, solder mask and silkscreen details. For assembly, add a BOM, pick-and-place data, an assembly drawing and test requirements. If your package is incomplete, send what you have and we will tell you what is missing.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:160ms">
+            <li class="faq-item reveal" id="faq-design-review" style="--reveal-delay:160ms">
               <span class="faq-no" aria-hidden="true">Q.05</span>
               <div class="faq-body">
-                <h3>Can you review my design and BOM before production?</h3>
+                <h3>Can you review my design, stack-up and BOM before production?</h3>
                 <p>Yes. We review the Gerber or ODB++ files, stack-up and BOM for manufacturability and supply risk before quoting. The review looks for missing or conflicting data, fine-pitch and pad issues, controlled-impedance requirements, panelisation or fiducial needs, and components that are unavailable, obsolete or need an alternative. Stack-up guidance is part of the same review: a two-layer design may be sufficient for a simple, low-speed board, while a four-layer or higher stack-up is usually the better fit when you need controlled impedance, cleaner return paths or denser routing. We return any questions or proposed changes to you, and any substitution is used only after your approval.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:200ms">
+            <li class="faq-item reveal" id="faq-customization" style="--reveal-delay:200ms">
               <span class="faq-no" aria-hidden="true">Q.06</span>
               <div class="faq-body">
                 <h3>Can you customize the board and assembly?</h3>
                 <p>Yes. Builds follow your files and specifications, including stack-up, laminate, copper weight, surface finish, solder mask, silkscreen, panelisation, assembly and test coverage. Common finishes include ENIG, HASL and OSP; the right choice depends on the design, handling and reliability requirements. We confirm the requested options against the design and tell you where an alternative would improve manufacturability or yield. Stencils and test fixtures can be included in the quotation where the build requires them, and every substitution is approved by you before use.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:240ms">
+            <li class="faq-item reveal" id="faq-quality" style="--reveal-delay:240ms">
               <span class="faq-no" aria-hidden="true">Q.07</span>
               <div class="faq-body">
                 <h3>How do you control quality during production?</h3>
                 <p>Quality checks are defined with the build, not added at the end. Incoming bare boards and components are inspected; solder paste is checked with 3D SPI after printing; 3D AOI follows reflow; and X-ray, flying-probe or ICT and functional test are used where the design requires them. Final QC and OQC verify the assembly to the agreed IPC class before release. Production and inspection follow IPC Class 2/3 criteria within an ISO 9001:2015 quality system; automotive programs are supported under IATF 16949, and PCB fabrication is UL 796 recognized. RoHS and REACH material declarations are available where required.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:280ms">
+            <li class="faq-item reveal" id="faq-shipping" style="--reveal-delay:280ms">
               <span class="faq-no" aria-hidden="true">Q.08</span>
               <div class="faq-body">
                 <h3>How is shipping calculated?</h3>
                 <p>Shipping is quoted separately for your destination and chosen delivery service. The cost depends on the number and weight of packages, the delivery address and the service selected. We confirm the shipping method, cost, address and tracking details with you before dispatch.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:320ms">
+            <li class="faq-item reveal" id="faq-payment" style="--reveal-delay:320ms">
               <span class="faq-no" aria-hidden="true">Q.09</span>
               <div class="faq-body">
                 <h3>Which payment methods do you accept?</h3>
                 <p>Payment methods and terms are confirmed in the quotation or invoice for your order. They depend on your location, the order value and the commercial terms agreed for the project. If your company needs a particular payment method, tell us before the invoice is issued and we will confirm whether it is available.</p>
               </div>
             </li>
-            <li class="faq-item reveal" style="--reveal-delay:360ms">
+            <li class="faq-item reveal" id="faq-order-confirmation" style="--reveal-delay:360ms">
               <span class="faq-no" aria-hidden="true">Q.10</span>
               <div class="faq-body">
                 <h3>How do I confirm my order?</h3>
@@ -5530,6 +5928,45 @@ html.lang-zh .view-faq .page-hero h1 br {
     </div>
   </footer>
 
+  <dialog class="search-dialog" id="site-search" aria-modal="true" aria-labelledby="site-search-title">
+    <div class="search-panel">
+      <div class="search-head">
+        <div>
+          <p class="section-kicker search-kicker"><span>SEARCH</span>SITE INDEX</p>
+          <h2 id="site-search-title">WHAT ARE YOU LOOKING FOR?</h2>
+        </div>
+        <button class="search-close" type="button" aria-label="Close search" data-search-close>
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <label class="sr-only" for="site-search-input">Search the site</label>
+      <div class="search-field">
+        <svg class="search-field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+        <input id="site-search-input" type="search" name="q" placeholder="Search pages, FAQs and process steps" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="site-search-results" aria-describedby="site-search-status">
+      </div>
+
+      <p class="search-status" id="site-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <div class="search-body">
+        <div class="search-suggestions" id="site-search-suggestions">
+          <span class="search-suggestions-label">POPULAR SEARCHES</span>
+          <div class="search-chips">
+            <button class="search-chip" type="button" data-search-suggestion>Pricing</button>
+            <button class="search-chip" type="button" data-search-suggestion>Lead time</button>
+            <button class="search-chip" type="button" data-search-suggestion>Stack-up</button>
+            <button class="search-chip" type="button" data-search-suggestion>Quality</button>
+            <button class="search-chip" type="button" data-search-suggestion>Shipping</button>
+            <button class="search-chip" type="button" data-search-suggestion>Payment</button>
+          </div>
+        </div>
+        <p class="search-empty" id="site-search-empty" hidden>No results found. Try a different search term.</p>
+        <h3 class="sr-only" id="site-search-results-label">Search results</h3>
+        <ol class="search-results" id="site-search-results" aria-labelledby="site-search-results-label" hidden></ol>
+      </div>
+    </div>
+  </dialog>
+
   <script>
 (function () {
   "use strict";
@@ -5538,7 +5975,7 @@ html.lang-zh .view-faq .page-hero h1 br {
      Language (English / Simplified Chinese)
      ------------------------------------------------------------------------ */
 
-  const I18N_ZH = {"Home":"首页","Products":"产品与能力","How It Works":"合作流程","FAQ":"常见问题","About":"关于我们","Contact":"联系我们","Request a quote":"获取报价","Get a Quote":"获取报价","Contact us":"联系我们","Primary":"主导航","Open menu":"打开菜单","Close menu":"关闭菜单","Ivy — home":"Ivy — 首页","Skip to main content":"跳到主要内容","EXPLORE":"快速导航","CAPABILITIES":"制造能力","CONTACT":"联系方式","Precision boards, built under one roof. PCB fabrication, sourcing, SMT assembly and test from Shenzhen.":"立足深圳，一站式打造精密电路板。涵盖 PCB 制板、元器件采购、SMT 贴装与测试。","Fuyong, Bao'an, Shenzhen":"深圳宝安福永","Engineering-led PCB partner":"以工程为主导的 PCB 合作伙伴","© 2026 Ivy PCBA. All rights reserved.":"© 2026 Ivy PCBA。保留所有权利。","PCB / PCBA / SHENZHEN / REV. 2026.12":"PCB / PCBA / 深圳 / 版本 2026.12","PCB fabrication":"PCB 制板","SMT & PCBA assembly":"SMT 与 PCBA 组装","Industrial control":"工业控制","HDI & rigid-flex":"HDI 与刚柔结合板","IVY / PCB & PCBA MANUFACTURING":"IVY / PCB 与 PCBA 制造","SHENZHEN, CN":"中国 · 深圳","EVERY":"每","LAYER":"一层","COUNTS.":"都算数。","Ivy turns demanding designs into reliable boards: PCB fabrication, component sourcing, SMT assembly and functional test — under one roof.":"Ivy 把严苛的设计变成可靠的电路板：PCB 制板、元器件采购、SMT 贴装与功能测试，一站式完成。","Start a project":"启动项目","Explore capabilities":"浏览制造能力","Quality credentials":"质量资质","Certified quality system":"认证质量管理体系","Automotive-grade PCBA":"汽车级 PCBA","Assembly & inspection":"贴装与检验","FIG. 01 / INDUSTRIAL CONTROL":"图 01 / 工业控制","CAPABILITY VIEW":"能力视图","Green PCI industrial control expansion card with a gold edge connector":"带金手指的绿色 PCI 工业控制扩展卡","AUTO SCAN / 03":"自动扫描 / 03","OBJECT / PCI INDUSTRIAL EXPANSION CARD":"对象 / PCI 工业扩展卡","REF. IV-IND-01":"编号 IV-IND-01","Key manufacturing capabilities":"核心制造能力","Max layers":"最大层数","Heavy copper":"厚铜","Laser microvia":"激光微孔","Placement capacity":"贴装产能","L":"层","8":"800","M / day":"万点 / 天","READOUT / 01":"读数 / 01","REV. 2026.12":"版本 2026.12","THE IVY STANDARD":"IVY 标准","GOOD BOARDS ARE ENGINEERED.":"好板，源于工程。","GREAT ONES ARE PROVEN.":"精品，成于验证。","A board is only as reliable as the weakest step between design and delivery.":"从设计到交付，任何薄弱环节都会决定电路板的可靠性。","So we kept the decisive steps under one roof. Fab, sourcing, assembly and test share one production plan, one engineering team and one set of acceptance criteria.":"因此，我们把关键环节集中在同一屋檐下：制板、采购、贴装与测试共享同一生产计划、同一工程团队和同一套验收标准。","That means fewer hand-offs, faster feedback and a clear owner when something needs to change. It is how complex builds become repeatable — and repeatable builds become reliable products.":"这意味着更少的交接、更快的反馈，以及需要变更时明确的责任人。复杂的项目由此变得可复制，可复制的产品才有可靠品质。","Inside the factory":"走进工厂","Manufacturing facility / Fuyong, Shenzhen":"制造基地 / 深圳福永","People across engineering and production":"工程与生产团队员工","Countries served":"服务国家和地区","Products delivered worldwide":"全球交付产品","FROM GERBER TO SHIPPED":"从 GERBER 文件到成品出货","ONE ROOF.":"一站式。","ZERO HAND-OFF GAPS.":"全程零断点。","Four disciplines, sequenced as one production system. Each step hands the next a verified input — not a question mark.":"四项能力串联成一套生产体系。每一步交给下一步的都是经过验证的输入，而不是一个问号。","ENGINEERING REVIEW":"工程评审","Stack-up, DFM, sourcing risks and test strategy are challenged before anything is released.":"叠层、DFM、采购风险与测试策略，在正式投产前逐项把关。","DFM review":"DFM 评审","Stack-up":"叠层设计","BOM risk":"BOM 风险","FABRICATION & SOURCING":"制板与采购","Bare boards built to specification, with verified components sourced and kitted for the build.":"按规格制造裸板，并完成经核实的元器件采购与配套备料。","PCB fab":"PCB 制板","Kitting":"配套备料","Traceability":"全程追溯","ASSEMBLY":"贴装组装","SMT, through-hole, wave, selective and hand soldering under one production plan.":"SMT、通孔、波峰焊、选择性焊接与手工焊接，统一在同一生产计划下。","9 SMT lines":"9 条 SMT 线","4 DIP lines":"4 条 DIP 线","Coating":"三防涂覆","TEST & DELIVERY":"测试与交付","AOI, X-ray, electrical and functional test close the loop before packing and shipment.":"AOI、X 射线、电气测试与功能测试，在包装出货前完成闭环。","SPI / AOI":"SPI / AOI","X-ray":"X 射线","ICT / FCT":"ICT / FCT","BUILT FOR THE CONDITIONS":"为严苛工况而生","ONE STANDARD.":"同一套标准。","FOUR KINDS OF PRESSURE.":"四类极限考验。","The same discipline, tuned to what your product has to survive: heat, signal loss, miniaturisation or time.":"同样的严谨，针对产品必须承受的考验分别调校：高温、信号损耗、小型化或时间。","Industry applications":"行业应用","INDUSTRIAL CONTROL":"工业控制","Heavy copper. Wide temperature. Long life.":"厚铜。宽温。长寿命。","COMMUNICATIONS & IOT":"通信与物联网","Controlled impedance. Dense RF. Reliable links.":"受控阻抗。高密度射频。稳定连接。","CONSUMER & AUDIO":"消费电子与音频","Fine-pitch SMT. Fast NPI. Volume ramp.":"细间距 SMT。快速 NPI。量产爬坡。","HDI & RIGID-FLEX":"HDI 与刚柔结合板","Tighter routing. Fewer connectors. Smaller boards.":"更密的布线。更少的连接器。更小的板型。","PCI industrial control expansion card":"PCI 工业控制扩展卡","FIG. 02 / INDUSTRIAL CONTROL":"图 02 / 工业控制","BUILT FOR THE FACTORY FLOOR.":"为车间而生。","PLCs, servo drives, VFDs and gateways designed for heat, vibration and a 10+ year service life.":"面向 PLC、伺服驱动器、变频器与网关，耐受高温、振动，使用寿命 10 年以上。","PLCs, servo drives, VFDs and gateways built for heat, vibration and a 10+ year service life.":"专为 PLC、伺服驱动器、变频器与网关打造，耐受高温、振动，使用寿命 10 年以上。","Up to 12 oz":"最高 12 oz","Up to 32 L":"最高 32 层","Operating range":"工作温度范围","-40 to +125 °C":"-40 至 +125 °C","Lifecycle support":"生命周期支持","10+ years":"10 年以上","See industrial capabilities":"查看工业控制能力","STM32 and GSM IoT communications circuit board":"STM32 与 GSM 物联网通信电路板","FIG. 03 / COMMUNICATIONS & IOT":"图 03 / 通信与物联网","GOOD SIGNALS TRAVEL THROUGH GOOD LAYERS.":"好信号，源自好叠层。","Low-loss hybrids, controlled impedance and dense RF routing for cellular, IoT and high-speed links.":"低损耗混压材料、受控阻抗与高密度射频布线，服务蜂窝通信、物联网与高速链路。","Impedance control":"阻抗控制","Backplanes":"背板","Rigid-flex":"刚柔结合板","See connected capabilities":"查看通信互联能力","Red StarHub smart home hub printed circuit board":"红色 StarHub 智能家居中枢电路板","FIG. 04 / CONSUMER & AUDIO":"图 04 / 消费电子与音频","FROM FIRST ARTICLE TO FULL RAMP.":"从首件试产到全面量产。","High-density boards and quick volume ramps for audio, smart-home and compact connected devices.":"面向音频、智能家居与紧凑型互联设备的高密度电路板与快速量产爬坡。","Miniaturised assembly":"微型化贴装","Any-layer HDI":"任意层 HDI","NPI prototype":"NPI 样机","5 working days":"5 个工作日","See consumer capabilities":"查看消费电子能力","Five-up rigid-flex circuit board panel":"五连片刚柔结合电路板拼板","FIG. 05 / HDI & RIGID-FLEX":"图 05 / HDI 与刚柔结合板","WHEN SPACE IS THE SPECIFICATION.":"当空间就是设计规格。","HDI and rigid-flex for designs where every millimetre and every board-to-board connection counts.":"HDI 与刚柔结合板，专为每一毫米、每一处板间连接都至关重要的设计而生。","Min line / space":"最小线宽 / 线距","Up to 8 L":"最高 8 层","Min thickness":"最小板厚","See HDI & rigid-flex":"查看 HDI 与刚柔结合板","PROOF, NOT PROMISES":"用实证，不靠承诺","DOUBT IS EXPENSIVE.":"疑虑代价高昂。","INSPECTION ISN'T.":"检验并不昂贵。","Every board passes independent checks for placement, solder, connectivity and function. We would rather find the problem than let your customer find it.":"每块电路板都要经过贴装、焊接、连通性与功能的独立检验。与其让问题流向你的客户，不如由我们先发现。","AOI COVERAGE":"AOI 覆盖","Inline 3D inspection after every reflow, on every SMT line.":"每条 SMT 线、每次回流焊后，均进行在线 3D 检测。","STAGE":"个阶段","ELECTRICAL PROOF":"电气验证","Flying probe or ICT, followed by functional test on custom fixtures.":"先以飞针或 ICT 测试，再通过定制治具完成功能测试。","LOT TRACEABILITY":"批次追溯","Material records, test reports and digital photo archives for every shipment.":"每批出货均配有物料记录、测试报告与电子影像档案。","See the seven quality gates":"查看七道质量关口","Technician monitoring an SMT production line":"技术人员监控 SMT 生产线","FIG. 06 / SMT FLOOR":"图 06 / SMT 车间","REAL LINE. REAL CHECK.":"真实产线。实测实检。","START A CONVERSATION":"开启沟通","HAVE A BOARD IN MIND?":"已有电路板构想？","LET'S MAKE IT REAL.":"把它变为现实。","Send the Gerber, the BOM, or just the idea. We will come back with the right questions and a clear path to build.":"发来 Gerber、BOM，或只是一个想法。我们会带着关键问题回应，并给出清晰的制造路径。","02 / PRODUCTS & CAPABILITIES":"02 / 产品与能力","EVERY CRITICAL STEP.":"每一步都关键。","From first Gerber to serialised, tested product, Ivy keeps fabrication, sourcing, assembly and verification on one production ticket — so nothing gets lost between suppliers.":"从首份 Gerber 文件到带序列号、经测试的成品，Ivy 把制板、采购、贴装与验证纳入同一张生产工单，不让任何环节在供应商之间遗失。","Talk through your build":"聊聊你的项目需求","CAPABILITY INDEX":"能力索引","CHOOSE YOUR":"选择","BUILD PATH.":"制造路径。","Filter capabilities by type":"按类型筛选能力","All":"全部","Manufacturing":"制造能力","Industry solutions":"行业方案","Showing 6 of 6 capabilities":"显示全部 6 项能力","CAP-01 / FAB":"CAP-01 / 制板","CAP-02 / SMT":"CAP-02 / SMT","CAP-03 / HDI":"CAP-03 / HDI","CORE":"核心","INDUSTRY":"行业","ADVANCED":"进阶工艺","IND-01 / INDUSTRIAL":"IND-01 / 工业控制","IND-02 / CONNECTED":"IND-02 / 通信互联","IND-03 / CONSUMER":"IND-03 / 消费电子","High-density green PCB with surface-mount components":"带有表面贴装元件的高密度绿色 PCB","PCB FABRICATION":"PCB 制板","Bare boards built to your stack-up — from quick-turn prototypes to complex multilayer production.":"按你的叠层方案制造裸板，从快速打样到复杂多层板量产。","LAYERS":"层数","COPPER":"铜厚","FINISHES":"表面处理","ENIG · HASL · OSP":"沉金 · 喷锡 · OSP","SMT production line with solder paste printer and placement machines":"配备锡膏印刷机与贴片机的 SMT 生产线","PCBA ASSEMBLY":"PCBA 贴装组装","High-speed and flexible placement, through-hole soldering, coating and full turnkey build.":"高速灵活贴装、通孔焊接、三防涂覆与全流程交钥匙组装。","CAPACITY":"产能","8M placements / day":"800 万点 / 天","8M / day":"800 万点 / 天","MIN PASSIVE":"最小无源器件","9 SMT · 4 DIP":"9 条 SMT · 4 条 DIP","Industrial control PCI expansion card":"工业控制 PCI 扩展卡","RANGE":"工作范围","ISOLATION":"隔离耐压","4 kV HiPot":"4 kV 耐压","STANDARD":"标准","RF-aware layout and controlled impedance for cellular, LoRa, BLE and high-speed links.":"面向蜂窝通信、LoRa、BLE 与高速链路的射频优化布局和受控阻抗设计。","IMPEDANCE":"阻抗","MICROVIA":"微孔","BACKPLANES":"背板","AudioScape amplifier circuit board with large capacitors":"带有大容量电容的 AudioScape 功放电路板","High-density boards and quick ramps for audio, smart-home and compact connected devices.":"面向音频、智能家居与紧凑型互联设备的高密度电路板与快速扩产。","FLEX":"柔性板","3+N+3 any-layer":"3+N+3 任意层","Rigid-flex to 8 L":"刚柔结合最高 8 层","5-day prototype":"5 天打样","Fine-pitch interconnect for designs with no room to waste — fewer connectors, smaller boards.":"面向寸土必争的设计：细间距互连，更少连接器，更小电路板。","MIN L / S":"最小线宽 / 线距","75 µm laser":"75 µm 激光","Quality standard":"质量标准","LINES":"产线","RIGID-FLEX":"刚柔结合","Ratings shown are maximum in-house capabilities. Your stack-up, tolerances and test plan are confirmed during engineering review.":"所列参数为厂内最大能力。你的叠层、公差与测试方案将在工程评审中最终确认。","CAPABILITY LEDGER":"能力清单","NUMBERS,":"用数字，","NOT ADJECTIVES.":"不用形容词。","A selected snapshot of what the floor can hold. Use it to frame your design; we will confirm the exact process window against your files.":"以下是产线能力精选概览，供你勾勒设计边界；具体工艺窗口将依据你的文件逐一确认。","Selected Ivy PCB and PCBA manufacturing capabilities":"Ivy PCB 与 PCBA 制造能力精选","Parameter":"参数","Capability":"能力","Application note":"应用说明","Max layer count":"最大层数","High-layer backplanes and dense multilayer builds.":"高层数背板与高密度多层板制造。","High-current power stages and industrial designs.":"大电流功率级与工业设计。","Fine-pitch routing and compact modules.":"细间距布线与紧凑型模块。","Any-layer HDI, stacked and staggered vias.":"任意层 HDI，叠孔与错孔设计。","Polyimide flex between FR-4 rigid sections.":"FR-4 刚性区之间的聚酰亚胺柔性连接。","Component placement":"元件贴装","Miniaturised passive assembly at volume.":"微型无源器件的规模化贴装。","SMT / DIP lines":"SMT / DIP 产线","High-speed SMT and through-hole capacity.":"高速 SMT 与通孔插装产能。","TDR-verified on controlled-impedance lots.":"受控阻抗批次均经 TDR 验证。","Inspection and acceptance criteria by build class.":"按产品等级执行检验与验收标准。","ENGINEERING-LED, NOT ORDER-TAKING":"以工程为主导，而非被动接单","A BETTER DFM NOTE ANSWERS “HOW” — NOT JUST “NO.”":"不止说“不行”，更回答“怎么做”。","Our engineers think in cost and yield, not only rule checks. A small rotation, a layer swap or a smarter panel can change the whole build. Bring the constraint; we will work the trade-off with you.":"我们的工程师不仅看规则检查，更会从成本与良率出发思考。一次小幅旋转、一次层序调整或更聪明的拼板，都可能改变整个项目。把限制条件带来，我们与你一起权衡。","24 h":"24 小时","5 days":"5 天","DFM report":"DFM 报告","Talk through your stack-up":"聊聊你的叠层方案","YOUR SPEC. OUR FLOOR.":"你的规格，我们的产线。","DON'T SEE YOUR":"没找到你的","EXACT BUILD?":"具体工艺？","Most projects start as a question. Send the non-standard part — the heavy copper, the tight pitch, the impossible deadline — and let us scope it.":"大多数项目都始于一个问题。把非标的部分发来——厚铜、细间距、看似不可能的交付期——让我们来评估范围。","05 / ABOUT IVY":"05 / 关于 IVY","THE FACTORY":"每一块电路板","BEHIND THE":"背后是","BOARD.":"这家工厂。","Ivy is an engineering-led PCB and PCBA manufacturer in Shenzhen. We started with components, learned fabrication, added assembly, and kept tightening every step in between.":"Ivy 是一家立足深圳、以工程为主导的 PCB 与 PCBA 制造商。我们从元器件起步，学习制板，继而掌握贴装，并持续打磨其中的每一个环节。","Meet the team behind the build":"认识为你制造电路板的团队","Ivy SMT production line with GKG solder paste printer and Yamaha placement machines":"配有 GKG 锡膏印刷机与 Yamaha 贴片机的 Ivy SMT 生产线","FIG. 01 / SMT PRODUCTION FLOOR":"图 01 / SMT 生产车间","FUYONG, SHENZHEN / 45,000 M²":"深圳福永 / 45,000 M²","Ivy at a glance":"Ivy 概览","Facility":"厂房面积","People":"员工人数","Customers served":"服务客户","Countries":"国家和地区","THE ROAD HERE":"成长之路","FROM 12 PEOPLE":"从 12 人起步","TO A GLOBAL":"走向","DELIVERY FLOOR.":"全球交付。","Growth was not a straight line. It was capability stacked on capability — until the critical chain could be owned in-house.":"成长从来不是一条直线，而是能力叠加能力，直到关键链条全部自主掌控。","We began by supplying the components other factories needed. Then we built the boards. Then we placed the components, inspected the joints, tested the product and shipped the finished units. Each step made the next one more controllable.":"我们从供应其他工厂所需的元器件起步，随后自己制造电路板，再完成元件贴装、焊点检测、产品测试与成品出货。每一步，都让下一步更可控。","Today, one team carries your project from bare board to finished assembly.":"今天，同一支团队把你的项目从裸板一路负责到成品组件交付。","ORIGIN / COMPONENTS":"起点 / 元器件","Components first.":"从元器件做起。","Ivy started in Bao'an, Shenzhen as an electronic components distributor with a 12-person team, supplying passive and active parts to local manufacturers.":"Ivy 起源于深圳宝安，最初只是一支 12 人的电子元器件分销团队，为本地制造商供应无源与有源器件。","EXPANSION / BARE BOARD":"拓展 / 裸板制造","Into PCB fabrication.":"进入 PCB 制板领域。","We invested in a first fabrication line and began producing double-sided and 4-layer boards for industrial control and consumer electronics customers.":"我们投资建成首条制板线，开始为工业控制与消费电子客户生产双面板和四层板。","CAPABILITY / ASSEMBLY":"能力 / 贴装组装","SMT, end to end.":"SMT 全流程贯通。","Our first SMT line with Yamaha placement equipment opened the door to full turnkey PCBA — from bare board and component sourcing to finished assemblies.":"首条配备 Yamaha 贴片设备的 SMT 产线，让我们迈入全流程交钥匙 PCBA——从裸板、元器件采购到成品组件。","SCALE / NEW FACILITY":"扩张 / 新基地","A bigger floor.":"更大的制造基地。","We relocated to a 45,000 m² facility in Fuyong, Shenzhen, achieved ISO 9001 certification and expanded to six SMT lines with ASM SIPLACE equipment.":"我们迁入深圳福永 45,000 m² 的新基地，取得 ISO 9001 认证，并扩展为六条配备 ASM SIPLACE 设备的 SMT 产线。","STANDARD / QUALIFICATION":"标准 / 资质认证","Quality at scale.":"规模化品质管理。","UL 796 recognition for PCB fabrication and IATF 16949 certification for automotive-grade PCBA followed. We began serving tier-one automotive suppliers.":"随后，我们取得 PCB 制造的 UL 796 认可与汽车级 PCBA 的 IATF 16949 认证，并开始服务一级汽车供应商。","TODAY / GLOBAL DELIVERY":"今天 / 全球交付","Built for the long run.":"为长期合作而建。","150,000+ customers across 60+ countries; 500,000+ products delivered. Today: nine SMT lines, four DIP lines, 600+ employees and 8M placements per day.":"服务 60 多个国家和地区的 150,000+ 客户，累计交付 500,000+ 件产品。今天，我们拥有 9 条 SMT 线、4 条 DIP 线、600+ 名员工，日贴装产能达 800 万点。","OPERATING PRINCIPLES":"经营原则","WHAT WE REFUSE":"有些事，我们","TO OUTSOURCE.":"绝不外包。","Equipment can be bought. These four habits are built by the people who use it every day.":"设备可以买到，但这四种习惯，是由每天使用设备的人一点一滴养成的。","QUALITY FIRST":"质量第一","Every board is inspected, tested and verified. IPC Class 2/3, 100% AOI across SMT lines and full traceability on every shipment.":"每块电路板都经过检验、测试与验证：符合 IPC 2/3 级标准，SMT 全线 100% AOI，每批出货全程可追溯。","DIRECT FROM THE FACTORY":"工厂直供","We are the manufacturer. No middlemen, no hidden mark-ups: one team owns quality from raw material to finished product.":"我们就是制造商。没有中间商，没有隐性加价：同一支团队对从原材料到成品的质量全程负责。","CUSTOMER PARTNERSHIP":"客户伙伴关系","We work as an extension of your engineering team — free DFM reviews, collaborative problem-solving and direct access to the people building your board.":"我们是你工程团队的延伸：免费 DFM 评审、协同解决问题，并可直接对接真正制造你电路板的人。","CONTINUOUS INNOVATION":"持续创新","ASM SIPLACE, Koh Young 3D SPI, Omron 3D AOI and automated test keep our lines ready for the next package, the next pitch and the next product.":"ASM SIPLACE、Koh Young 3D SPI、欧姆龙 3D AOI 与自动化测试，让产线随时迎接下一种封装、下一个间距和下一代产品。","THE QUALITY WALL":"质量之墙","SEVEN GATES.":"七道关口。","ZERO EXCUSES.":"零借口。","A defect should never travel further than the station that found it. These are the checks that stand between the line and your shipment.":"缺陷绝不该越过发现它的工站。以下这些检验，就守在产线与你的出货之间。","INCOMING QC":"来料检验","Bare boards and components checked for dimensions, condition and solderability.":"检查裸板与元器件的外形尺寸、状态与可焊性。","3D SOLDER PASTE INSPECTION":"3D 锡膏检测","Paste volume, height, area and alignment measured after printing.":"印刷后测量锡膏的体积、高度、面积与对位精度。","3D AUTOMATED OPTICAL INSPECTION":"3D 自动光学检测","Presence, polarity, alignment and solder joints checked after reflow.":"回流焊后检查元件有无、极性、对位与焊点质量。","X-RAY INSPECTION":"X 射线检测","Hidden BGA, QFN and bottom-terminated joints examined for voids, bridging and ball shape.":"检查隐藏的 BGA、QFN 与底部端子焊点，识别空洞、桥连与锡球形态异常。","ELECTRICAL TEST":"电气测试","Flying probe or ICT checks opens, shorts, values, orientation and connectivity.":"以飞针或 ICT 检测开路、短路、器件数值、极性与连通性。","FUNCTIONAL TEST":"功能测试","Custom fixtures and scripts validate your product under real operating conditions.":"定制治具与测试脚本，在真实工作条件下验证你的产品。","FINAL QC & OQC":"最终检验与出货检验","IPC-A-610 visual criteria, serialisation, packaging and documentation checked before release.":"依据 IPC-A-610 目检标准，出货前核查序列号、包装与随附文件。","Technician monitoring an automated optical inspection machine":"技术人员监控自动光学检测设备","FIG. 02 / AOI STATION":"图 02 / AOI 工站","EVERY BOARD. EVERY SHIFT.":"每块板。每个班次。","Traceability note":"追溯说明","TRACEABILITY / BY DESIGN":"可追溯 / 源于设计","Every board is serialised and tracked through production. Digital photo archives, test reports and material certificates travel with the shipment.":"每块电路板都有序列号并全程跟踪。电子影像档案、测试报告与材料证明随货同行。","REGISTERED & AUDITED":"注册与审核","THE PAPER TRAIL":"完整文件链","TO BACK IT UP.":"为每批交付背书。","Qualification is a starting point, not a wall decoration. Ask for the scope and current certificate for your program.":"资质只是起点，不是墙上的摆设。欢迎索取适用于你项目的认证范围与现行证书。","QMS":"质量体系","Quality management system across PCB fabrication, assembly and test.":"覆盖 PCB 制板、贴装与测试的质量管理体系。","AUTO":"汽车级","Automotive-grade PCB and PCBA, with PPAP and IMDS documentation.":"汽车级 PCB 与 PCBA，可提供 PPAP 与 IMDS 文件。","EMS":"环境体系","Environmental management across the Fuyong manufacturing facility.":"覆盖福永制造基地的环境管理体系。","PCB SAFETY":"PCB 安全","Recognized PCB fabrication · UL file E354321.":"获认可的 PCB 制造 · UL 档案号 E354321。","SUBSTANCES":"有害物质","Restricted-substance compliance with material declarations available.":"符合有害物质限制要求，可提供材料声明。","CLASS":"等级","Production and inspection to IPC-A-600, IPC-6012, IPC-A-610 and J-STD-001.":"依据 IPC-A-600、IPC-6012、IPC-A-610 与 J-STD-001 进行生产与检验。","Certificate scope, validity and project-specific documentation are confirmed during supplier onboarding.":"证书范围、有效期及项目所需文件，将在供应商导入阶段确认。","WORK WITH THE PEOPLE WHO BUILD IT":"与亲手制造的人直接合作","SEEN HOW WE WORK?":"看过我们的做法？","SHOW US WHAT YOU'RE BUILDING.":"说说你在造什么。","Bring the stack-up, the awkward BOM or the design that keeps failing EMC. We will put the right engineer on it.":"把叠层方案、棘手 BOM，或屡屡卡在 EMC 的设计发来，我们会安排合适的工程师跟进。","Start a conversation":"开始沟通","06 / CONTACT":"06 / 联系我们","BRING US":"把难题","THE":"交给","HARD PART.":"我们。","Tell us what you are building, how many you need and what has to be true when it ships. We will start with the engineering.":"告诉我们你在做什么产品、需要多少数量，以及出货时必须满足哪些要求。我们会从工程角度开始。","LOCATION":"位置","Fuyong, Bao'an District, Shenzhen, China":"中国深圳市宝安区福永","Request for quote":"询价请求","PROJECT BRIEF":"项目需求简报","GIVE US THE":"请提供","USEFUL DETAILS.":"关键细节。","Fields marked":"标有","are required. Share the essentials and our engineering team will reply by email.":"的字段为必填项。请告诉我们关键需求，我们的工程团队会通过邮件回复。","Please check the highlighted fields.":"请检查标出的字段。","WHO ARE YOU?":"你是谁？","Name":"姓名","Company / team":"公司 / 团队","Work email":"工作邮箱","Phone / messaging":"电话 / 即时通讯","optional":"选填","Project type":"项目类型","Estimated quantity":"预计数量","Target delivery":"目标交付时间","Project notes":"项目备注","FILES":"文件","WHAT ARE YOU BUILDING?":"你在打造什么？","Select the closest fit":"选择最接近的选项","PCBA assembly":"PCBA 贴装组装","Communications & IoT":"通信与物联网","Consumer electronics & audio":"消费电子与音频","Not sure yet / something else":"还不确定 / 其他","Alex Morgan":"王小明","Northstar Systems":"北辰科技","alex@company.com":"wang@company.com","+1 555 014 8220":"+86 138 0000 0000","e.g. 500":"例如 500","e.g. 15 Jan 2027":"例如 2027-01-15","Layers, materials, finish, testing, files available, and what success looks like.":"层数、材料、表面处理、测试要求、已有文件，以及你认为怎样才算成功。","Tell us what you're building and what you need. Technical detail is more useful than a polished paragraph.":"告诉我们你在做什么产品、需要什么。具体的技术细节比漂亮的措辞更有用。","Gerber / ODB++, BOM and pick-and-place data are helpful. This form cannot attach files — mention what you have in the notes.":"Gerber / ODB++、BOM 与贴片坐标数据会很有帮助。此表单无法上传附件——请在备注中说明你已有的资料。","Send inquiry":"发送询盘","Your details are used only to respond to this inquiry.":"您的信息仅用于回复本次询盘。","RECEIVED":"已收到","INQUIRY CONFIRMATION":"询盘确认","YOUR INQUIRY IS":"您的询盘已","WITH OUR TEAM.":"送达我们的团队。","Thank you — your inquiry has been received. Our team will review your brief and reply by email. Keep a copy of your summary below for your records.":"感谢您——您的询盘已收到。我们的团队会审阅您的需求简报并通过邮件回复。您可以保存下方摘要作为记录。","Copy summary":"复制摘要","Download .txt":"下载 .txt","Edit brief":"修改简报","Helpful information":"实用信息","CHECKLIST / RFQ-01":"核对清单 / RFQ-01","WHAT SPEEDS UP A QUOTE":"怎样更快拿到报价","Stack-up & dimensions":"叠层与尺寸","Layers, material, thickness, copper weight, impedance.":"层数、材料、板厚、铜厚、阻抗。","Gerber or ODB++":"Gerber 或 ODB++","Plus BOM and pick-and-place files if assembly is in scope.":"如果包含贴装，还需 BOM 与贴片坐标文件。","Quantity & target date":"数量与目标交期","Prototype, pilot or production volume; when it has to land.":"打样、小批量还是量产数量；以及必须交付的时间。","Test & compliance":"测试与合规","AOI, X-ray, ICT, FCT, IPC class, reporting or certification needs.":"AOI、X 射线、ICT、FCT、IPC 等级，以及报告或认证需求。","BASE / CN-44":"基地 / CN-44","WHERE WE BUILD":"我们的制造基地","Fuyong, Bao'an District":"中国深圳","Shenzhen, China":"宝安区福永","45,000 m² manufacturing facility":"45,000 m² 制造基地","PCB fabrication · SMT · DIP · test":"PCB 制板 · SMT · DIP · 测试","NOTE / INQUIRY":"说明 / 询盘","HOW THIS FORM WORKS":"此表单如何工作","When you send this form, your inquiry is delivered to the Ivy engineering team by email and recorded in our inquiry register.":"提交此表单后，您的询盘会通过邮件送达 Ivy 工程团队，并记录到我们的询盘登记中。","We only use the details you submit to respond to your request.":"我们只会使用您提交的信息来回复您的需求。","Please tell us a little about your project.":"请简单介绍一下您的项目需求。","IVY PCBA — INQUIRY SUMMARY":"IVY PCBA — 询盘摘要","STATUS: RECEIVED — SENT TO THE IVY TEAM":"状态：已收到 — 已发送至 IVY 团队","This inquiry was sent from the Ivy PCBA website.":"本询盘已通过 Ivy PCBA 网站发送。","Sending your inquiry…":"正在发送询盘…","Thank you — your inquiry has been received.":"感谢您——您的询盘已收到。","Your inquiry was recorded, but the email notification could not be confirmed. Please try again or contact our team directly.":"您的询盘已登记，但邮件通知尚未确认送达。请重试或直接联系我们的团队。","We couldn't deliver your inquiry right now. Please check your connection and try again.":"目前无法送达您的询盘。请检查网络连接后重试。","Showing {visible} of {total} capabilities":"显示 {visible} / {total} 项能力","Please enter your name (at least 2 characters).":"请输入姓名（至少 2 个字符）。","Enter a valid work email, like name@company.com.":"请输入有效的工作邮箱，例如 name@company.com。","Use digits, spaces or a country code (7–20 characters).":"请使用数字、空格或国家区号（7–20 个字符）。","Enter a whole number greater than zero.":"请输入大于零的整数。","Not provided":"未填写","Prepared":"生成时间","Prepared: {value}":"生成时间：{value}","Name: {value}":"姓名：{value}","Company / team: {value}":"公司 / 团队：{value}","Work email: {value}":"工作邮箱：{value}","Phone / messaging: {value}":"电话 / 即时通讯：{value}","PROJECT":"项目信息","Project type: {value}":"项目类型：{value}","Estimated quantity: {value}":"预计数量：{value}","Target delivery: {value}":"目标交付时间：{value}","NOTES":"备注","Summary copied to clipboard.":"摘要已复制到剪贴板。","Clipboard access was blocked. Use Download .txt instead.":"剪贴板访问被阻止，请改用“下载 .txt”。","Summary downloaded as ivy-rfq-summary.txt.":"摘要已下载为 ivy-rfq-summary.txt。","04 / FAQ":"04 / 常见问题","FREQUENTLY ASKED":"常见","QUESTIONS":"问题","The questions we hear most often before a first order: what drives price and lead time, how to prepare files and stack-up, how quality is controlled, and how the order is confirmed. Each answer is written to be useful before you have every detail ready.":"我们在首单前最常听到的问题包括：价格和交期由什么决定、如何准备文件与叠层、质量如何控制，以及订单如何确认。每个回答都力求在你资料尚未完全备齐时也能派上用场。","See how an order runs":"了解订单如何推进","COMMON QUESTIONS":"常见问题","THE ANSWERS,":"把答案，","UP FRONT.":"说在前面。","A clear quotation starts with clear questions. These are the ones that shape scope, schedule, quality and price most often.":"清晰的报价始于清晰的问题。以下这些最常影响范围、排期、质量和价格。","Where an answer depends on your files, stack-up, quantity, finish or destination, the exact detail is confirmed in your quotation. Nothing on this page replaces that project-specific check.":"如果某个答案取决于你的文件、叠层、数量、表面处理或目的地，具体细节会在报价中确认。本页任何内容都不能替代这一步针对项目的核对。","See the six-step process":"查看六步流程","How is pricing calculated?":"价格如何计算？","Each quotation is built from the actual requirements of your project. For fabrication, the main cost drivers are board size and layer count, stack-up and material, copper weight, minimum trace and spacing, via structure, surface finish and quantity. Assembly, testing and shipping are then priced against the agreed scope. We review the Gerber or ODB++ files against those requirements, and where a detail is unclear we ask before quoting rather than build an assumption into the price.":"每份报价都基于你项目的实际要求。制板的主要成本因素包括电路板尺寸和层数、叠层与材料、铜厚、最小线宽/线距、过孔结构、表面处理和数量。贴装、测试和运输再按双方确认的范围计价。我们会对照这些要求审核 Gerber 或 ODB++ 文件；遇到不清楚的细节，会在报价前先向你确认，而不是把假设写进价格。","How long does production take?":"交期需要多长时间？","Lead time is confirmed in your quotation and depends on layer count, board complexity, material availability, surface finish, assembly scope, component lead times, order quantity and testing. The schedule begins when the confirmed order is released to production and is tracked against the date in the order confirmation. If a material or engineering issue threatens that date, we tell you as soon as we know and set out the options to recover it.":"交期会在报价中确认，取决于层数、电路板复杂度、材料供应、表面处理、贴装范围、元器件交期、订单数量和测试要求。排期从确认的订单释放到生产时开始，并按订单确认书中的日期跟进。如果材料或工程问题影响这一日期，我们会在得知后尽快告知，并说明可采取的补救方案。","Can I get a sample before production?":"批量生产前可以打样吗？","Yes. Sample and prototype builds can be quoted before volume production, including bare-board and assembled prototypes. Tell us what the sample needs to prove — bare board, assembled function, test coverage or a specific design change — and whether it must use the production stack-up and materials. We will define the sample scope, inspection points and price in the quotation, and the approved sample becomes the reference for the production order.":"可以。批产前可以单独为样品和原型打样报价，包括裸板和贴装原型。请告诉我们样品需要验证什么——裸板、贴装功能、测试覆盖，还是某项具体设计变更——以及是否必须采用量产叠层和材料。我们会在报价中明确样品范围、检验节点和价格，经确认的样品将作为后续生产订单的参考。","What files and specifications do I need to send?":"需要提供哪些文件和规格？","For PCB fabrication, provide Gerber or ODB++ data, a fabrication drawing or stack-up table, and any controlled-impedance requirements. Include board dimensions, layer count, material, thickness, copper weight, surface finish, solder mask and silkscreen details. For assembly, add a BOM, pick-and-place data, an assembly drawing and test requirements. If your package is incomplete, send what you have and we will tell you what is missing.":"PCB 制板请提供 Gerber 或 ODB++ 数据、制板图或叠层表，以及任何受控阻抗要求。请注明电路板尺寸、层数、材料、板厚、铜厚、表面处理、阻焊和字符信息。如需贴装，请补充 BOM、坐标文件、贴装图和测试要求。如果资料不完整，先发送已有部分，我们会告诉你还缺什么。","Can you review my design and BOM before production?":"生产前可以审核我的设计和 BOM 吗？","Yes. We review the Gerber or ODB++ files, stack-up and BOM for manufacturability and supply risk before quoting. The review looks for missing or conflicting data, fine-pitch and pad issues, controlled-impedance requirements, panelisation or fiducial needs, and components that are unavailable, obsolete or need an alternative. Stack-up guidance is part of the same review: a two-layer design may be sufficient for a simple, low-speed board, while a four-layer or higher stack-up is usually the better fit when you need controlled impedance, cleaner return paths or denser routing. We return any questions or proposed changes to you, and any substitution is used only after your approval.":"可以。我们会在报价前审核 Gerber 或 ODB++ 文件、叠层和 BOM 的可制造性与供应风险，检查资料缺失或冲突、细间距与焊盘问题、受控阻抗要求、拼板或基准点（fiducial）需求，以及元器件是否缺货、停产或需要替代。叠层建议也属于同一轮审核：简单低速板可能两层就足够；如果需要受控阻抗、更干净的返回路径或更高布线密度，四层或更高层数通常更合适。我们会把问题或建议变更反馈给你，任何替代料都只会在你确认后使用。","Can you customize the board and assembly?":"可以定制电路板和贴装吗？","Yes. Builds follow your files and specifications, including stack-up, laminate, copper weight, surface finish, solder mask, silkscreen, panelisation, assembly and test coverage. Common finishes include ENIG, HASL and OSP; the right choice depends on the design, handling and reliability requirements. We confirm the requested options against the design and tell you where an alternative would improve manufacturability or yield. Stencils and test fixtures can be included in the quotation where the build requires them, and every substitution is approved by you before use.":"可以。生产会按照你的文件和规格执行，包括叠层、板材、铜厚、表面处理、阻焊、字符、拼板、贴装和测试覆盖范围。常用表面处理包括 ENIG、HASL 和 OSP；具体选择取决于设计、操作和可靠性要求。我们会对照设计确认你要求的选项，并说明哪些替代方案有助于提升可制造性或良率。如项目需要钢网或测试治具，可一并列入报价；任何替代料都会在使用前取得你的确认。","How do you control quality during production?":"生产过程中如何控制质量？","Quality checks are defined with the build, not added at the end. Incoming bare boards and components are inspected; solder paste is checked with 3D SPI after printing; 3D AOI follows reflow; and X-ray, flying-probe or ICT and functional test are used where the design requires them. Final QC and OQC verify the assembly to the agreed IPC class before release. Production and inspection follow IPC Class 2/3 criteria within an ISO 9001:2015 quality system; automotive programs are supported under IATF 16949, and PCB fabrication is UL 796 recognized. RoHS and REACH material declarations are available where required.":"质量检查会随生产方案一并确定，而不是到最后才补做。来料裸板和元器件会接受检验；锡膏印刷后通过 3D SPI 检查；回流焊后进行 3D AOI；并按设计需要采用 X 射线、飞针或 ICT 以及功能测试。最终 QC 和 OQC 会在放行前按约定的 IPC 等级核对贴装质量。生产和检验在 ISO 9001:2015 质量管理体系下按 IPC Class 2/3 标准执行；汽车项目由 IATF 16949 支持，PCB 制板具备 UL 796 认可。如有需要，可提供 RoHS 与 REACH 材料声明。","How is shipping calculated?":"运费如何计算？","Shipping is quoted separately for your destination and chosen delivery service. The cost depends on the number and weight of packages, the delivery address and the service selected. We confirm the shipping method, cost, address and tracking details with you before dispatch.":"运费根据目的地和所选配送服务单独报价，费用取决于包裹数量和重量、收货地址及所选服务。运输方式、费用、地址和跟踪信息会在发货前与你确认。","Which payment methods do you accept?":"支持哪些付款方式？","Payment methods and terms are confirmed in the quotation or invoice for your order. They depend on your location, the order value and the commercial terms agreed for the project. If your company needs a particular payment method, tell us before the invoice is issued and we will confirm whether it is available.":"付款方式和条款会在订单的报价单或发票中确认，取决于你所在地区、订单金额以及项目约定的商务条款。如果贵司需要特定的付款方式，请在开具发票前告知，我们会确认是否可以支持。","How do I confirm my order?":"如何确认订单？","Once you approve the quotation, sample (where applicable), drawings, Gerber revision, BOM and manufacturing files, we issue an order confirmation with the final specification, quantity, price, lead time, payment terms and shipping details. You confirm that document in writing. Production is released against that confirmation and the terms stated in it. If any file or specification changes after that point, we tell you how it affects the schedule and price before the change is made.":"在你确认报价、样品（如适用）、图纸、Gerber 版本、BOM 和制造文件后，我们会出具订单确认书，列明最终规格、数量、价格、交期、付款条款和运输信息。你需要以书面形式确认该文件。生产将在确认书及其所列条款确认后启动。如果此后任何文件或规格发生变化，我们会在变更实施前告知其对排期和价格的影响。","STILL HAVE A QUESTION?":"还有疑问？","STILL UNSURE?":"还有不确定的地方？","ASK US.":"直接问我们。","If your question is not covered here, send the project details you have. We will reply with a clear answer and the next step.":"如果你的问题不在以上范围内，请发送你已有的项目信息。我们会给出明确答复和下一步建议。","03 / HOW IT WORKS":"03 / 合作流程","HOW IT":"合作","WORKS":"流程","From the first file you send to the day the shipment leaves, six stages keep the work visible and the decisions documented — whether you start with complete Gerber and BOM files or only a specification. Each stage closes with a confirmed input for the next.":"从你发送第一份文件到货物离厂，六个阶段让工作进度可见、决策有据可查——无论你一开始提供的是完整的 Gerber 与 BOM 文件，还是只有规格说明。每个阶段都以确认好的输入移交下一阶段。","Read common questions":"查看常见问题","INQUIRY TO SHIPMENT":"从询盘到出货","SIX STEPS.":"六个步骤。","ONE PRODUCTION PATH.":"一条生产路径。","The sequence applies to fabrication-only and turnkey assembly projects. The exact stack-up, inspection points and documents are confirmed in your quotation and order confirmation, so both teams work from the same revision.":"这一流程适用于仅制板项目和一站式贴装项目。具体叠层、检验节点和文件以你的报价单和订单确认书为准，双方始终基于同一版本推进。","Inquiry":"询盘","Start with the contact form and tell us whether you need PCB fabrication, assembly or both. Share the board size, layer count, material, thickness, copper weight, surface finish, solder mask, silkscreen, quantity and target delivery date, plus any test or compliance requirements. If your Gerber or ODB++ files, BOM and pick-and-place data are ready, tell us in the message; we will reply with the file-transfer details and a list of anything still missing.":"请先通过联系表单告诉我们，你需要 PCB 制板、贴装，还是两者都需要。请提供电路板尺寸、层数、材料、板厚、铜厚、表面处理、阻焊、字符、数量和目标交付日期，以及任何测试或合规要求。如果 Gerber 或 ODB++ 文件、BOM 和坐标文件已经准备好，也请在留言中说明；我们会回复文件传输方式，并列出仍然缺失的内容。","Quotation":"报价","We review the files for manufacturability, confirm the scope and identify open questions. The review covers stack-up, controlled impedance, panelisation, component availability and test strategy, and we return any CAM or DFM questions before pricing. You receive a quotation covering the agreed fabrication, components, assembly, testing and shipping, together with the proposed schedule and the assumptions behind the price.":"我们会审核文件的可制造性、确认范围并列出待澄清的问题。审核范围包括叠层、受控阻抗、拼板、元器件供应和测试策略；在报价前，我们会先反馈 CAM 或 DFM 问题。你将收到一份报价，涵盖双方确认的制板、元器件、贴装、测试和运输，以及建议排期和价格背后的假设。","Sample":"打样","Where a sample or prototype is required, we schedule it as a defined build with its own scope and inspection points. Sample quantity, stack-up, materials, finish, which components are fitted and test coverage are confirmed before work starts. You approve the result, and it becomes the reference for the production order.":"如需样品或原型，我们会将其作为一项范围明确的独立生产来排期，并设置对应的检验节点。样品数量、叠层、材料、表面处理、贴装哪些元器件以及测试覆盖范围，都会在开始前确认。你确认样品后，它将成为生产订单的参考。","Confirmation":"确认","You approve the quotation, sample where applicable, drawings, Gerber revision, BOM, quantity, finish, test plan and delivery details. We issue an order confirmation with the final specification, price, lead time, payment terms and shipping method. Production is released only after you confirm that document in writing.":"你确认报价、样品（如适用）、图纸、Gerber 版本、BOM、数量、表面处理、测试方案和交付信息。我们出具订单确认书，列明最终规格、价格、交期、付款条款和运输方式。只有在你书面确认该文件后，生产才会释放。","Production":"生产","Fabrication, component sourcing and assembly run against the confirmed plan. Incoming materials, components and bare boards are checked, solder paste is verified with SPI after printing, and placement, solder joints and electrical performance are inspected with AOI, X-ray, ICT or functional test as required. Final QC and OQC confirm the build against the order before release, and any change to material, process or schedule is raised with you before implementation.":"制板、元器件采购和贴装在确认的计划下执行。来料、元器件和裸板会接受检查，锡膏印刷后会通过 SPI 验证，贴装位置、焊点和电气性能会按需采用 AOI、X 射线、ICT 或功能测试进行检查。最终 QC 和 OQC 会在放行前对照订单确认生产结果；任何材料、工艺或排期变更都会在实施前与你沟通。","Shipment":"出货","Finished boards are packed and labelled for the selected delivery method, and final quantity and documentation are checked against the order. We issue the shipping documents and tracking details, then hand the shipment to the carrier for dispatch. You receive the dispatch confirmation once it leaves.":"成品电路板会按选定的运输方式包装并贴标，最终数量和文件也会对照订单核查。我们出具运输单据和跟踪信息，随后将货物交给承运商发运。货物发出后，你会收到发货确认。","START YOUR BUILD":"启动项目","READY FOR":"准备好","STEP ONE?":"开始第一步了吗？","Share the Gerber, BOM or just the project outline you have. We will review the requirements and return the questions that move it toward a quotation.":"请分享你已有的 Gerber、BOM，或者只是项目的初步构想。我们会审阅需求，再带着推动报价所需的问题回复你。"};
+  const I18N_ZH = {"Home":"首页","Products":"产品与能力","How It Works":"合作流程","FAQ":"常见问题","About":"关于我们","Contact":"联系我们","Request a quote":"获取报价","Get a Quote":"获取报价","Contact us":"联系我们","Primary":"主导航","Open menu":"打开菜单","Close menu":"关闭菜单","Ivy — home":"Ivy — 首页","Skip to main content":"跳到主要内容","EXPLORE":"快速导航","CAPABILITIES":"制造能力","CONTACT":"联系方式","Precision boards, built under one roof. PCB fabrication, sourcing, SMT assembly and test from Shenzhen.":"立足深圳，一站式打造精密电路板。涵盖 PCB 制板、元器件采购、SMT 贴装与测试。","Fuyong, Bao'an, Shenzhen":"深圳宝安福永","Engineering-led PCB partner":"以工程为主导的 PCB 合作伙伴","© 2026 Ivy PCBA. All rights reserved.":"© 2026 Ivy PCBA。保留所有权利。","PCB / PCBA / SHENZHEN / REV. 2026.12":"PCB / PCBA / 深圳 / 版本 2026.12","PCB fabrication":"PCB 制板","SMT & PCBA assembly":"SMT 与 PCBA 组装","Industrial control":"工业控制","HDI & rigid-flex":"HDI 与刚柔结合板","IVY / PCB & PCBA MANUFACTURING":"IVY / PCB 与 PCBA 制造","SHENZHEN, CN":"中国 · 深圳","EVERY":"每","LAYER":"一层","COUNTS.":"都算数。","Ivy turns demanding designs into reliable boards: PCB fabrication, component sourcing, SMT assembly and functional test — under one roof.":"Ivy 把严苛的设计变成可靠的电路板：PCB 制板、元器件采购、SMT 贴装与功能测试，一站式完成。","Start a project":"启动项目","Explore capabilities":"浏览制造能力","Quality credentials":"质量资质","Certified quality system":"认证质量管理体系","Automotive-grade PCBA":"汽车级 PCBA","Assembly & inspection":"贴装与检验","FIG. 01 / INDUSTRIAL CONTROL":"图 01 / 工业控制","CAPABILITY VIEW":"能力视图","Green PCI industrial control expansion card with a gold edge connector":"带金手指的绿色 PCI 工业控制扩展卡","AUTO SCAN / 03":"自动扫描 / 03","OBJECT / PCI INDUSTRIAL EXPANSION CARD":"对象 / PCI 工业扩展卡","REF. IV-IND-01":"编号 IV-IND-01","Key manufacturing capabilities":"核心制造能力","Max layers":"最大层数","Heavy copper":"厚铜","Laser microvia":"激光微孔","Placement capacity":"贴装产能","L":"层","8":"800","M / day":"万点 / 天","READOUT / 01":"读数 / 01","REV. 2026.12":"版本 2026.12","THE IVY STANDARD":"IVY 标准","GOOD BOARDS ARE ENGINEERED.":"好板，源于工程。","GREAT ONES ARE PROVEN.":"精品，成于验证。","A board is only as reliable as the weakest step between design and delivery.":"从设计到交付，任何薄弱环节都会决定电路板的可靠性。","So we kept the decisive steps under one roof. Fab, sourcing, assembly and test share one production plan, one engineering team and one set of acceptance criteria.":"因此，我们把关键环节集中在同一屋檐下：制板、采购、贴装与测试共享同一生产计划、同一工程团队和同一套验收标准。","That means fewer hand-offs, faster feedback and a clear owner when something needs to change. It is how complex builds become repeatable — and repeatable builds become reliable products.":"这意味着更少的交接、更快的反馈，以及需要变更时明确的责任人。复杂的项目由此变得可复制，可复制的产品才有可靠品质。","Inside the factory":"走进工厂","Manufacturing facility / Fuyong, Shenzhen":"制造基地 / 深圳福永","People across engineering and production":"工程与生产团队员工","Countries served":"服务国家和地区","Products delivered worldwide":"全球交付产品","FROM GERBER TO SHIPPED":"从 GERBER 文件到成品出货","ONE ROOF.":"一站式。","ZERO HAND-OFF GAPS.":"全程零断点。","Four disciplines, sequenced as one production system. Each step hands the next a verified input — not a question mark.":"四项能力串联成一套生产体系。每一步交给下一步的都是经过验证的输入，而不是一个问号。","ENGINEERING REVIEW":"工程评审","Stack-up, DFM, sourcing risks and test strategy are challenged before anything is released.":"叠层、DFM、采购风险与测试策略，在正式投产前逐项把关。","DFM review":"DFM 评审","Stack-up":"叠层设计","BOM risk":"BOM 风险","FABRICATION & SOURCING":"制板与采购","Bare boards built to specification, with verified components sourced and kitted for the build.":"按规格制造裸板，并完成经核实的元器件采购与配套备料。","PCB fab":"PCB 制板","Kitting":"配套备料","Traceability":"全程追溯","ASSEMBLY":"贴装组装","SMT, through-hole, wave, selective and hand soldering under one production plan.":"SMT、通孔、波峰焊、选择性焊接与手工焊接，统一在同一生产计划下。","9 SMT lines":"9 条 SMT 线","4 DIP lines":"4 条 DIP 线","Coating":"三防涂覆","TEST & DELIVERY":"测试与交付","AOI, X-ray, electrical and functional test close the loop before packing and shipment.":"AOI、X 射线、电气测试与功能测试，在包装出货前完成闭环。","SPI / AOI":"SPI / AOI","X-ray":"X 射线","ICT / FCT":"ICT / FCT","BUILT FOR THE CONDITIONS":"为严苛工况而生","ONE STANDARD.":"同一套标准。","FOUR KINDS OF PRESSURE.":"四类极限考验。","The same discipline, tuned to what your product has to survive: heat, signal loss, miniaturisation or time.":"同样的严谨，针对产品必须承受的考验分别调校：高温、信号损耗、小型化或时间。","Industry applications":"行业应用","INDUSTRIAL CONTROL":"工业控制","Heavy copper. Wide temperature. Long life.":"厚铜。宽温。长寿命。","COMMUNICATIONS & IOT":"通信与物联网","Controlled impedance. Dense RF. Reliable links.":"受控阻抗。高密度射频。稳定连接。","CONSUMER & AUDIO":"消费电子与音频","Fine-pitch SMT. Fast NPI. Volume ramp.":"细间距 SMT。快速 NPI。量产爬坡。","HDI & RIGID-FLEX":"HDI 与刚柔结合板","Tighter routing. Fewer connectors. Smaller boards.":"更密的布线。更少的连接器。更小的板型。","PCI industrial control expansion card":"PCI 工业控制扩展卡","FIG. 02 / INDUSTRIAL CONTROL":"图 02 / 工业控制","BUILT FOR THE FACTORY FLOOR.":"为车间而生。","PLCs, servo drives, VFDs and gateways designed for heat, vibration and a 10+ year service life.":"面向 PLC、伺服驱动器、变频器与网关，耐受高温、振动，使用寿命 10 年以上。","PLCs, servo drives, VFDs and gateways built for heat, vibration and a 10+ year service life.":"专为 PLC、伺服驱动器、变频器与网关打造，耐受高温、振动，使用寿命 10 年以上。","Up to 12 oz":"最高 12 oz","Up to 32 L":"最高 32 层","Operating range":"工作温度范围","-40 to +125 °C":"-40 至 +125 °C","Lifecycle support":"生命周期支持","10+ years":"10 年以上","See industrial capabilities":"查看工业控制能力","STM32 and GSM IoT communications circuit board":"STM32 与 GSM 物联网通信电路板","FIG. 03 / COMMUNICATIONS & IOT":"图 03 / 通信与物联网","GOOD SIGNALS TRAVEL THROUGH GOOD LAYERS.":"好信号，源自好叠层。","Low-loss hybrids, controlled impedance and dense RF routing for cellular, IoT and high-speed links.":"低损耗混压材料、受控阻抗与高密度射频布线，服务蜂窝通信、物联网与高速链路。","Impedance control":"阻抗控制","Backplanes":"背板","Rigid-flex":"刚柔结合板","See connected capabilities":"查看通信互联能力","Red StarHub smart home hub printed circuit board":"红色 StarHub 智能家居中枢电路板","FIG. 04 / CONSUMER & AUDIO":"图 04 / 消费电子与音频","FROM FIRST ARTICLE TO FULL RAMP.":"从首件试产到全面量产。","High-density boards and quick volume ramps for audio, smart-home and compact connected devices.":"面向音频、智能家居与紧凑型互联设备的高密度电路板与快速量产爬坡。","Miniaturised assembly":"微型化贴装","Any-layer HDI":"任意层 HDI","NPI prototype":"NPI 样机","5 working days":"5 个工作日","See consumer capabilities":"查看消费电子能力","Five-up rigid-flex circuit board panel":"五连片刚柔结合电路板拼板","FIG. 05 / HDI & RIGID-FLEX":"图 05 / HDI 与刚柔结合板","WHEN SPACE IS THE SPECIFICATION.":"当空间就是设计规格。","HDI and rigid-flex for designs where every millimetre and every board-to-board connection counts.":"HDI 与刚柔结合板，专为每一毫米、每一处板间连接都至关重要的设计而生。","Min line / space":"最小线宽 / 线距","Up to 8 L":"最高 8 层","Min thickness":"最小板厚","See HDI & rigid-flex":"查看 HDI 与刚柔结合板","PROOF, NOT PROMISES":"用实证，不靠承诺","DOUBT IS EXPENSIVE.":"疑虑代价高昂。","INSPECTION ISN'T.":"检验并不昂贵。","Every board passes independent checks for placement, solder, connectivity and function. We would rather find the problem than let your customer find it.":"每块电路板都要经过贴装、焊接、连通性与功能的独立检验。与其让问题流向你的客户，不如由我们先发现。","AOI COVERAGE":"AOI 覆盖","Inline 3D inspection after every reflow, on every SMT line.":"每条 SMT 线、每次回流焊后，均进行在线 3D 检测。","STAGE":"个阶段","ELECTRICAL PROOF":"电气验证","Flying probe or ICT, followed by functional test on custom fixtures.":"先以飞针或 ICT 测试，再通过定制治具完成功能测试。","LOT TRACEABILITY":"批次追溯","Material records, test reports and digital photo archives for every shipment.":"每批出货均配有物料记录、测试报告与电子影像档案。","See the seven quality gates":"查看七道质量关口","Technician monitoring an SMT production line":"技术人员监控 SMT 生产线","FIG. 06 / SMT FLOOR":"图 06 / SMT 车间","REAL LINE. REAL CHECK.":"真实产线。实测实检。","START A CONVERSATION":"开启沟通","HAVE A BOARD IN MIND?":"已有电路板构想？","LET'S MAKE IT REAL.":"把它变为现实。","Send the Gerber, the BOM, or just the idea. We will come back with the right questions and a clear path to build.":"发来 Gerber、BOM，或只是一个想法。我们会带着关键问题回应，并给出清晰的制造路径。","02 / PRODUCTS & CAPABILITIES":"02 / 产品与能力","EVERY CRITICAL STEP.":"每一步都关键。","From first Gerber to serialised, tested product, Ivy keeps fabrication, sourcing, assembly and verification on one production ticket — so nothing gets lost between suppliers.":"从首份 Gerber 文件到带序列号、经测试的成品，Ivy 把制板、采购、贴装与验证纳入同一张生产工单，不让任何环节在供应商之间遗失。","Talk through your build":"聊聊你的项目需求","CAPABILITY INDEX":"能力索引","CHOOSE YOUR":"选择","BUILD PATH.":"制造路径。","Filter capabilities by type":"按类型筛选能力","All":"全部","Manufacturing":"制造能力","Industry solutions":"行业方案","Showing 6 of 6 capabilities":"显示全部 6 项能力","CAP-01 / FAB":"CAP-01 / 制板","CAP-02 / SMT":"CAP-02 / SMT","CAP-03 / HDI":"CAP-03 / HDI","CORE":"核心","INDUSTRY":"行业","ADVANCED":"进阶工艺","IND-01 / INDUSTRIAL":"IND-01 / 工业控制","IND-02 / CONNECTED":"IND-02 / 通信互联","IND-03 / CONSUMER":"IND-03 / 消费电子","High-density green PCB with surface-mount components":"带有表面贴装元件的高密度绿色 PCB","PCB FABRICATION":"PCB 制板","Bare boards built to your stack-up — from quick-turn prototypes to complex multilayer production.":"按你的叠层方案制造裸板，从快速打样到复杂多层板量产。","LAYERS":"层数","COPPER":"铜厚","FINISHES":"表面处理","ENIG · HASL · OSP":"沉金 · 喷锡 · OSP","SMT production line with solder paste printer and placement machines":"配备锡膏印刷机与贴片机的 SMT 生产线","PCBA ASSEMBLY":"PCBA 贴装组装","High-speed and flexible placement, through-hole soldering, coating and full turnkey build.":"高速灵活贴装、通孔焊接、三防涂覆与全流程交钥匙组装。","CAPACITY":"产能","8M placements / day":"800 万点 / 天","8M / day":"800 万点 / 天","MIN PASSIVE":"最小无源器件","9 SMT · 4 DIP":"9 条 SMT · 4 条 DIP","Industrial control PCI expansion card":"工业控制 PCI 扩展卡","RANGE":"工作范围","ISOLATION":"隔离耐压","4 kV HiPot":"4 kV 耐压","STANDARD":"标准","RF-aware layout and controlled impedance for cellular, LoRa, BLE and high-speed links.":"面向蜂窝通信、LoRa、BLE 与高速链路的射频优化布局和受控阻抗设计。","IMPEDANCE":"阻抗","MICROVIA":"微孔","BACKPLANES":"背板","AudioScape amplifier circuit board with large capacitors":"带有大容量电容的 AudioScape 功放电路板","High-density boards and quick ramps for audio, smart-home and compact connected devices.":"面向音频、智能家居与紧凑型互联设备的高密度电路板与快速扩产。","FLEX":"柔性板","3+N+3 any-layer":"3+N+3 任意层","Rigid-flex to 8 L":"刚柔结合最高 8 层","5-day prototype":"5 天打样","Fine-pitch interconnect for designs with no room to waste — fewer connectors, smaller boards.":"面向寸土必争的设计：细间距互连，更少连接器，更小电路板。","MIN L / S":"最小线宽 / 线距","75 µm laser":"75 µm 激光","Quality standard":"质量标准","LINES":"产线","RIGID-FLEX":"刚柔结合","Ratings shown are maximum in-house capabilities. Your stack-up, tolerances and test plan are confirmed during engineering review.":"所列参数为厂内最大能力。你的叠层、公差与测试方案将在工程评审中最终确认。","CAPABILITY LEDGER":"能力清单","NUMBERS,":"用数字，","NOT ADJECTIVES.":"不用形容词。","A selected snapshot of what the floor can hold. Use it to frame your design; we will confirm the exact process window against your files.":"以下是产线能力精选概览，供你勾勒设计边界；具体工艺窗口将依据你的文件逐一确认。","Selected Ivy PCB and PCBA manufacturing capabilities":"Ivy PCB 与 PCBA 制造能力精选","Parameter":"参数","Capability":"能力","Application note":"应用说明","Max layer count":"最大层数","High-layer backplanes and dense multilayer builds.":"高层数背板与高密度多层板制造。","High-current power stages and industrial designs.":"大电流功率级与工业设计。","Fine-pitch routing and compact modules.":"细间距布线与紧凑型模块。","Any-layer HDI, stacked and staggered vias.":"任意层 HDI，叠孔与错孔设计。","Polyimide flex between FR-4 rigid sections.":"FR-4 刚性区之间的聚酰亚胺柔性连接。","Component placement":"元件贴装","Miniaturised passive assembly at volume.":"微型无源器件的规模化贴装。","SMT / DIP lines":"SMT / DIP 产线","High-speed SMT and through-hole capacity.":"高速 SMT 与通孔插装产能。","TDR-verified on controlled-impedance lots.":"受控阻抗批次均经 TDR 验证。","Inspection and acceptance criteria by build class.":"按产品等级执行检验与验收标准。","ENGINEERING-LED, NOT ORDER-TAKING":"以工程为主导，而非被动接单","A BETTER DFM NOTE ANSWERS “HOW” — NOT JUST “NO.”":"不止说“不行”，更回答“怎么做”。","Our engineers think in cost and yield, not only rule checks. A small rotation, a layer swap or a smarter panel can change the whole build. Bring the constraint; we will work the trade-off with you.":"我们的工程师不仅看规则检查，更会从成本与良率出发思考。一次小幅旋转、一次层序调整或更聪明的拼板，都可能改变整个项目。把限制条件带来，我们与你一起权衡。","24 h":"24 小时","5 days":"5 天","DFM report":"DFM 报告","Talk through your stack-up":"聊聊你的叠层方案","YOUR SPEC. OUR FLOOR.":"你的规格，我们的产线。","DON'T SEE YOUR":"没找到你的","EXACT BUILD?":"具体工艺？","Most projects start as a question. Send the non-standard part — the heavy copper, the tight pitch, the impossible deadline — and let us scope it.":"大多数项目都始于一个问题。把非标的部分发来——厚铜、细间距、看似不可能的交付期——让我们来评估范围。","05 / ABOUT IVY":"05 / 关于 IVY","THE FACTORY":"每一块电路板","BEHIND THE":"背后是","BOARD.":"这家工厂。","Ivy is an engineering-led PCB and PCBA manufacturer in Shenzhen. We started with components, learned fabrication, added assembly, and kept tightening every step in between.":"Ivy 是一家立足深圳、以工程为主导的 PCB 与 PCBA 制造商。我们从元器件起步，学习制板，继而掌握贴装，并持续打磨其中的每一个环节。","Meet the team behind the build":"认识为你制造电路板的团队","Ivy SMT production line with GKG solder paste printer and Yamaha placement machines":"配有 GKG 锡膏印刷机与 Yamaha 贴片机的 Ivy SMT 生产线","FIG. 01 / SMT PRODUCTION FLOOR":"图 01 / SMT 生产车间","FUYONG, SHENZHEN / 45,000 M²":"深圳福永 / 45,000 M²","Ivy at a glance":"Ivy 概览","Facility":"厂房面积","People":"员工人数","Customers served":"服务客户","Countries":"国家和地区","THE ROAD HERE":"成长之路","FROM 12 PEOPLE":"从 12 人起步","TO A GLOBAL":"走向","DELIVERY FLOOR.":"全球交付。","Growth was not a straight line. It was capability stacked on capability — until the critical chain could be owned in-house.":"成长从来不是一条直线，而是能力叠加能力，直到关键链条全部自主掌控。","We began by supplying the components other factories needed. Then we built the boards. Then we placed the components, inspected the joints, tested the product and shipped the finished units. Each step made the next one more controllable.":"我们从供应其他工厂所需的元器件起步，随后自己制造电路板，再完成元件贴装、焊点检测、产品测试与成品出货。每一步，都让下一步更可控。","Today, one team carries your project from bare board to finished assembly.":"今天，同一支团队把你的项目从裸板一路负责到成品组件交付。","ORIGIN / COMPONENTS":"起点 / 元器件","Components first.":"从元器件做起。","Ivy started in Bao'an, Shenzhen as an electronic components distributor with a 12-person team, supplying passive and active parts to local manufacturers.":"Ivy 起源于深圳宝安，最初只是一支 12 人的电子元器件分销团队，为本地制造商供应无源与有源器件。","EXPANSION / BARE BOARD":"拓展 / 裸板制造","Into PCB fabrication.":"进入 PCB 制板领域。","We invested in a first fabrication line and began producing double-sided and 4-layer boards for industrial control and consumer electronics customers.":"我们投资建成首条制板线，开始为工业控制与消费电子客户生产双面板和四层板。","CAPABILITY / ASSEMBLY":"能力 / 贴装组装","SMT, end to end.":"SMT 全流程贯通。","Our first SMT line with Yamaha placement equipment opened the door to full turnkey PCBA — from bare board and component sourcing to finished assemblies.":"首条配备 Yamaha 贴片设备的 SMT 产线，让我们迈入全流程交钥匙 PCBA——从裸板、元器件采购到成品组件。","SCALE / NEW FACILITY":"扩张 / 新基地","A bigger floor.":"更大的制造基地。","We relocated to a 45,000 m² facility in Fuyong, Shenzhen, achieved ISO 9001 certification and expanded to six SMT lines with ASM SIPLACE equipment.":"我们迁入深圳福永 45,000 m² 的新基地，取得 ISO 9001 认证，并扩展为六条配备 ASM SIPLACE 设备的 SMT 产线。","STANDARD / QUALIFICATION":"标准 / 资质认证","Quality at scale.":"规模化品质管理。","UL 796 recognition for PCB fabrication and IATF 16949 certification for automotive-grade PCBA followed. We began serving tier-one automotive suppliers.":"随后，我们取得 PCB 制造的 UL 796 认可与汽车级 PCBA 的 IATF 16949 认证，并开始服务一级汽车供应商。","TODAY / GLOBAL DELIVERY":"今天 / 全球交付","Built for the long run.":"为长期合作而建。","150,000+ customers across 60+ countries; 500,000+ products delivered. Today: nine SMT lines, four DIP lines, 600+ employees and 8M placements per day.":"服务 60 多个国家和地区的 150,000+ 客户，累计交付 500,000+ 件产品。今天，我们拥有 9 条 SMT 线、4 条 DIP 线、600+ 名员工，日贴装产能达 800 万点。","OPERATING PRINCIPLES":"经营原则","WHAT WE REFUSE":"有些事，我们","TO OUTSOURCE.":"绝不外包。","Equipment can be bought. These four habits are built by the people who use it every day.":"设备可以买到，但这四种习惯，是由每天使用设备的人一点一滴养成的。","QUALITY FIRST":"质量第一","Every board is inspected, tested and verified. IPC Class 2/3, 100% AOI across SMT lines and full traceability on every shipment.":"每块电路板都经过检验、测试与验证：符合 IPC 2/3 级标准，SMT 全线 100% AOI，每批出货全程可追溯。","DIRECT FROM THE FACTORY":"工厂直供","We are the manufacturer. No middlemen, no hidden mark-ups: one team owns quality from raw material to finished product.":"我们就是制造商。没有中间商，没有隐性加价：同一支团队对从原材料到成品的质量全程负责。","CUSTOMER PARTNERSHIP":"客户伙伴关系","We work as an extension of your engineering team — free DFM reviews, collaborative problem-solving and direct access to the people building your board.":"我们是你工程团队的延伸：免费 DFM 评审、协同解决问题，并可直接对接真正制造你电路板的人。","CONTINUOUS INNOVATION":"持续创新","ASM SIPLACE, Koh Young 3D SPI, Omron 3D AOI and automated test keep our lines ready for the next package, the next pitch and the next product.":"ASM SIPLACE、Koh Young 3D SPI、欧姆龙 3D AOI 与自动化测试，让产线随时迎接下一种封装、下一个间距和下一代产品。","THE QUALITY WALL":"质量之墙","SEVEN GATES.":"七道关口。","ZERO EXCUSES.":"零借口。","A defect should never travel further than the station that found it. These are the checks that stand between the line and your shipment.":"缺陷绝不该越过发现它的工站。以下这些检验，就守在产线与你的出货之间。","INCOMING QC":"来料检验","Bare boards and components checked for dimensions, condition and solderability.":"检查裸板与元器件的外形尺寸、状态与可焊性。","3D SOLDER PASTE INSPECTION":"3D 锡膏检测","Paste volume, height, area and alignment measured after printing.":"印刷后测量锡膏的体积、高度、面积与对位精度。","3D AUTOMATED OPTICAL INSPECTION":"3D 自动光学检测","Presence, polarity, alignment and solder joints checked after reflow.":"回流焊后检查元件有无、极性、对位与焊点质量。","X-RAY INSPECTION":"X 射线检测","Hidden BGA, QFN and bottom-terminated joints examined for voids, bridging and ball shape.":"检查隐藏的 BGA、QFN 与底部端子焊点，识别空洞、桥连与锡球形态异常。","ELECTRICAL TEST":"电气测试","Flying probe or ICT checks opens, shorts, values, orientation and connectivity.":"以飞针或 ICT 检测开路、短路、器件数值、极性与连通性。","FUNCTIONAL TEST":"功能测试","Custom fixtures and scripts validate your product under real operating conditions.":"定制治具与测试脚本，在真实工作条件下验证你的产品。","FINAL QC & OQC":"最终检验与出货检验","IPC-A-610 visual criteria, serialisation, packaging and documentation checked before release.":"依据 IPC-A-610 目检标准，出货前核查序列号、包装与随附文件。","Technician monitoring an automated optical inspection machine":"技术人员监控自动光学检测设备","FIG. 02 / AOI STATION":"图 02 / AOI 工站","EVERY BOARD. EVERY SHIFT.":"每块板。每个班次。","Traceability note":"追溯说明","TRACEABILITY / BY DESIGN":"可追溯 / 源于设计","Every board is serialised and tracked through production. Digital photo archives, test reports and material certificates travel with the shipment.":"每块电路板都有序列号并全程跟踪。电子影像档案、测试报告与材料证明随货同行。","REGISTERED & AUDITED":"注册与审核","THE PAPER TRAIL":"完整文件链","TO BACK IT UP.":"为每批交付背书。","Qualification is a starting point, not a wall decoration. Ask for the scope and current certificate for your program.":"资质只是起点，不是墙上的摆设。欢迎索取适用于你项目的认证范围与现行证书。","QMS":"质量体系","Quality management system across PCB fabrication, assembly and test.":"覆盖 PCB 制板、贴装与测试的质量管理体系。","AUTO":"汽车级","Automotive-grade PCB and PCBA, with PPAP and IMDS documentation.":"汽车级 PCB 与 PCBA，可提供 PPAP 与 IMDS 文件。","EMS":"环境体系","Environmental management across the Fuyong manufacturing facility.":"覆盖福永制造基地的环境管理体系。","PCB SAFETY":"PCB 安全","Recognized PCB fabrication · UL file E354321.":"获认可的 PCB 制造 · UL 档案号 E354321。","SUBSTANCES":"有害物质","Restricted-substance compliance with material declarations available.":"符合有害物质限制要求，可提供材料声明。","CLASS":"等级","Production and inspection to IPC-A-600, IPC-6012, IPC-A-610 and J-STD-001.":"依据 IPC-A-600、IPC-6012、IPC-A-610 与 J-STD-001 进行生产与检验。","Certificate scope, validity and project-specific documentation are confirmed during supplier onboarding.":"证书范围、有效期及项目所需文件，将在供应商导入阶段确认。","WORK WITH THE PEOPLE WHO BUILD IT":"与亲手制造的人直接合作","SEEN HOW WE WORK?":"看过我们的做法？","SHOW US WHAT YOU'RE BUILDING.":"说说你在造什么。","Bring the stack-up, the awkward BOM or the design that keeps failing EMC. We will put the right engineer on it.":"把叠层方案、棘手 BOM，或屡屡卡在 EMC 的设计发来，我们会安排合适的工程师跟进。","Start a conversation":"开始沟通","06 / CONTACT":"06 / 联系我们","BRING US":"把难题","THE":"交给","HARD PART.":"我们。","Tell us what you are building, how many you need and what has to be true when it ships. We will start with the engineering.":"告诉我们你在做什么产品、需要多少数量，以及出货时必须满足哪些要求。我们会从工程角度开始。","LOCATION":"位置","Fuyong, Bao'an District, Shenzhen, China":"中国深圳市宝安区福永","Request for quote":"询价请求","PROJECT BRIEF":"项目需求简报","GIVE US THE":"请提供","USEFUL DETAILS.":"关键细节。","Fields marked":"标有","are required. Share the essentials and our engineering team will reply by email.":"的字段为必填项。请告诉我们关键需求，我们的工程团队会通过邮件回复。","Please check the highlighted fields.":"请检查标出的字段。","WHO ARE YOU?":"你是谁？","Name":"姓名","Company / team":"公司 / 团队","Work email":"工作邮箱","Phone / messaging":"电话 / 即时通讯","optional":"选填","Project type":"项目类型","Estimated quantity":"预计数量","Target delivery":"目标交付时间","Project notes":"项目备注","FILES":"文件","WHAT ARE YOU BUILDING?":"你在打造什么？","Select the closest fit":"选择最接近的选项","PCBA assembly":"PCBA 贴装组装","Communications & IoT":"通信与物联网","Consumer electronics & audio":"消费电子与音频","Not sure yet / something else":"还不确定 / 其他","Alex Morgan":"王小明","Northstar Systems":"北辰科技","alex@company.com":"wang@company.com","+1 555 014 8220":"+86 138 0000 0000","e.g. 500":"例如 500","e.g. 15 Jan 2027":"例如 2027-01-15","Layers, materials, finish, testing, files available, and what success looks like.":"层数、材料、表面处理、测试要求、已有文件，以及你认为怎样才算成功。","Tell us what you're building and what you need. Technical detail is more useful than a polished paragraph.":"告诉我们你在做什么产品、需要什么。具体的技术细节比漂亮的措辞更有用。","Gerber / ODB++, BOM and pick-and-place data are helpful. This form cannot attach files — mention what you have in the notes.":"Gerber / ODB++、BOM 与贴片坐标数据会很有帮助。此表单无法上传附件——请在备注中说明你已有的资料。","Send inquiry":"发送询盘","Your details are used only to respond to this inquiry.":"您的信息仅用于回复本次询盘。","RECEIVED":"已收到","INQUIRY CONFIRMATION":"询盘确认","YOUR INQUIRY IS":"您的询盘已","WITH OUR TEAM.":"送达我们的团队。","Thank you — your inquiry has been received. Our team will review your brief and reply by email. Keep a copy of your summary below for your records.":"感谢您——您的询盘已收到。我们的团队会审阅您的需求简报并通过邮件回复。您可以保存下方摘要作为记录。","Copy summary":"复制摘要","Download .txt":"下载 .txt","Edit brief":"修改简报","Helpful information":"实用信息","CHECKLIST / RFQ-01":"核对清单 / RFQ-01","WHAT SPEEDS UP A QUOTE":"怎样更快拿到报价","Stack-up & dimensions":"叠层与尺寸","Layers, material, thickness, copper weight, impedance.":"层数、材料、板厚、铜厚、阻抗。","Gerber or ODB++":"Gerber 或 ODB++","Plus BOM and pick-and-place files if assembly is in scope.":"如果包含贴装，还需 BOM 与贴片坐标文件。","Quantity & target date":"数量与目标交期","Prototype, pilot or production volume; when it has to land.":"打样、小批量还是量产数量；以及必须交付的时间。","Test & compliance":"测试与合规","AOI, X-ray, ICT, FCT, IPC class, reporting or certification needs.":"AOI、X 射线、ICT、FCT、IPC 等级，以及报告或认证需求。","BASE / CN-44":"基地 / CN-44","WHERE WE BUILD":"我们的制造基地","Fuyong, Bao'an District":"中国深圳","Shenzhen, China":"宝安区福永","45,000 m² manufacturing facility":"45,000 m² 制造基地","PCB fabrication · SMT · DIP · test":"PCB 制板 · SMT · DIP · 测试","NOTE / INQUIRY":"说明 / 询盘","HOW THIS FORM WORKS":"此表单如何工作","When you send this form, your inquiry is delivered to the Ivy engineering team by email and recorded in our inquiry register.":"提交此表单后，您的询盘会通过邮件送达 Ivy 工程团队，并记录到我们的询盘登记中。","We only use the details you submit to respond to your request.":"我们只会使用您提交的信息来回复您的需求。","Please tell us a little about your project.":"请简单介绍一下您的项目需求。","IVY PCBA — INQUIRY SUMMARY":"IVY PCBA — 询盘摘要","STATUS: RECEIVED — SENT TO THE IVY TEAM":"状态：已收到 — 已发送至 IVY 团队","This inquiry was sent from the Ivy PCBA website.":"本询盘已通过 Ivy PCBA 网站发送。","Sending your inquiry…":"正在发送询盘…","Thank you — your inquiry has been received.":"感谢您——您的询盘已收到。","Your inquiry was recorded, but the email notification could not be confirmed. Please try again or contact our team directly.":"您的询盘已登记，但邮件通知尚未确认送达。请重试或直接联系我们的团队。","We couldn't deliver your inquiry right now. Please check your connection and try again.":"目前无法送达您的询盘。请检查网络连接后重试。","Showing {visible} of {total} capabilities":"显示 {visible} / {total} 项能力","Please enter your name (at least 2 characters).":"请输入姓名（至少 2 个字符）。","Enter a valid work email, like name@company.com.":"请输入有效的工作邮箱，例如 name@company.com。","Use digits, spaces or a country code (7–20 characters).":"请使用数字、空格或国家区号（7–20 个字符）。","Enter a whole number greater than zero.":"请输入大于零的整数。","Not provided":"未填写","Prepared":"生成时间","Prepared: {value}":"生成时间：{value}","Name: {value}":"姓名：{value}","Company / team: {value}":"公司 / 团队：{value}","Work email: {value}":"工作邮箱：{value}","Phone / messaging: {value}":"电话 / 即时通讯：{value}","PROJECT":"项目信息","Project type: {value}":"项目类型：{value}","Estimated quantity: {value}":"预计数量：{value}","Target delivery: {value}":"目标交付时间：{value}","NOTES":"备注","Summary copied to clipboard.":"摘要已复制到剪贴板。","Clipboard access was blocked. Use Download .txt instead.":"剪贴板访问被阻止，请改用“下载 .txt”。","Summary downloaded as ivy-rfq-summary.txt.":"摘要已下载为 ivy-rfq-summary.txt。","04 / FAQ":"04 / 常见问题","FREQUENTLY ASKED":"常见","QUESTIONS":"问题","The questions we hear most often before a first order: what drives price and lead time, how to prepare files and stack-up, how quality is controlled, and how the order is confirmed. Each answer is written to be useful before you have every detail ready.":"我们在首单前最常听到的问题包括：价格和交期由什么决定、如何准备文件与叠层、质量如何控制，以及订单如何确认。每个回答都力求在你资料尚未完全备齐时也能派上用场。","See how an order runs":"了解订单如何推进","COMMON QUESTIONS":"常见问题","THE ANSWERS,":"把答案，","UP FRONT.":"说在前面。","A clear quotation starts with clear questions. These are the ones that shape scope, schedule, quality and price most often.":"清晰的报价始于清晰的问题。以下这些最常影响范围、排期、质量和价格。","Where an answer depends on your files, stack-up, quantity, finish or destination, the exact detail is confirmed in your quotation. Nothing on this page replaces that project-specific check.":"如果某个答案取决于你的文件、叠层、数量、表面处理或目的地，具体细节会在报价中确认。本页任何内容都不能替代这一步针对项目的核对。","See the six-step process":"查看六步流程","How is pricing calculated?":"价格如何计算？","Each quotation is built from the actual requirements of your project. For fabrication, the main cost drivers are board size and layer count, stack-up and material, copper weight, minimum trace and spacing, via structure, surface finish and quantity. Assembly, testing and shipping are then priced against the agreed scope. We review the Gerber or ODB++ files against those requirements, and where a detail is unclear we ask before quoting rather than build an assumption into the price.":"每份报价都基于你项目的实际要求。制板的主要成本因素包括电路板尺寸和层数、叠层与材料、铜厚、最小线宽/线距、过孔结构、表面处理和数量。贴装、测试和运输再按双方确认的范围计价。我们会对照这些要求审核 Gerber 或 ODB++ 文件；遇到不清楚的细节，会在报价前先向你确认，而不是把假设写进价格。","How long does production take?":"交期需要多长时间？","Lead time is confirmed in your quotation and depends on layer count, board complexity, material availability, surface finish, assembly scope, component lead times, order quantity and testing. The schedule begins when the confirmed order is released to production and is tracked against the date in the order confirmation. If a material or engineering issue threatens that date, we tell you as soon as we know and set out the options to recover it.":"交期会在报价中确认，取决于层数、电路板复杂度、材料供应、表面处理、贴装范围、元器件交期、订单数量和测试要求。排期从确认的订单释放到生产时开始，并按订单确认书中的日期跟进。如果材料或工程问题影响这一日期，我们会在得知后尽快告知，并说明可采取的补救方案。","Can I get a sample before production?":"批量生产前可以打样吗？","Yes. Sample and prototype builds can be quoted before volume production, including bare-board and assembled prototypes. Tell us what the sample needs to prove — bare board, assembled function, test coverage or a specific design change — and whether it must use the production stack-up and materials. We will define the sample scope, inspection points and price in the quotation, and the approved sample becomes the reference for the production order.":"可以。批产前可以单独为样品和原型打样报价，包括裸板和贴装原型。请告诉我们样品需要验证什么——裸板、贴装功能、测试覆盖，还是某项具体设计变更——以及是否必须采用量产叠层和材料。我们会在报价中明确样品范围、检验节点和价格，经确认的样品将作为后续生产订单的参考。","What Gerber, BOM and specification files do I need to send?":"需要提供哪些 Gerber、BOM 和规格文件？","For PCB fabrication, provide Gerber or ODB++ data, a fabrication drawing or stack-up table, and any controlled-impedance requirements. Include board dimensions, layer count, material, thickness, copper weight, surface finish, solder mask and silkscreen details. For assembly, add a BOM, pick-and-place data, an assembly drawing and test requirements. If your package is incomplete, send what you have and we will tell you what is missing.":"PCB 制板请提供 Gerber 或 ODB++ 数据、制板图或叠层表，以及任何受控阻抗要求。请注明电路板尺寸、层数、材料、板厚、铜厚、表面处理、阻焊和字符信息。如需贴装，请补充 BOM、坐标文件、贴装图和测试要求。如果资料不完整，先发送已有部分，我们会告诉你还缺什么。","Can you review my design, stack-up and BOM before production?":"生产前可以审核我的设计、叠层和 BOM 吗？","Yes. We review the Gerber or ODB++ files, stack-up and BOM for manufacturability and supply risk before quoting. The review looks for missing or conflicting data, fine-pitch and pad issues, controlled-impedance requirements, panelisation or fiducial needs, and components that are unavailable, obsolete or need an alternative. Stack-up guidance is part of the same review: a two-layer design may be sufficient for a simple, low-speed board, while a four-layer or higher stack-up is usually the better fit when you need controlled impedance, cleaner return paths or denser routing. We return any questions or proposed changes to you, and any substitution is used only after your approval.":"可以。我们会在报价前审核 Gerber 或 ODB++ 文件、叠层和 BOM 的可制造性与供应风险，检查资料缺失或冲突、细间距与焊盘问题、受控阻抗要求、拼板或基准点（fiducial）需求，以及元器件是否缺货、停产或需要替代。叠层建议也属于同一轮审核：简单低速板可能两层就足够；如果需要受控阻抗、更干净的返回路径或更高布线密度，四层或更高层数通常更合适。我们会把问题或建议变更反馈给你，任何替代料都只会在你确认后使用。","Can you customize the board and assembly?":"可以定制电路板和贴装吗？","Yes. Builds follow your files and specifications, including stack-up, laminate, copper weight, surface finish, solder mask, silkscreen, panelisation, assembly and test coverage. Common finishes include ENIG, HASL and OSP; the right choice depends on the design, handling and reliability requirements. We confirm the requested options against the design and tell you where an alternative would improve manufacturability or yield. Stencils and test fixtures can be included in the quotation where the build requires them, and every substitution is approved by you before use.":"可以。生产会按照你的文件和规格执行，包括叠层、板材、铜厚、表面处理、阻焊、字符、拼板、贴装和测试覆盖范围。常用表面处理包括 ENIG、HASL 和 OSP；具体选择取决于设计、操作和可靠性要求。我们会对照设计确认你要求的选项，并说明哪些替代方案有助于提升可制造性或良率。如项目需要钢网或测试治具，可一并列入报价；任何替代料都会在使用前取得你的确认。","How do you control quality during production?":"生产过程中如何控制质量？","Quality checks are defined with the build, not added at the end. Incoming bare boards and components are inspected; solder paste is checked with 3D SPI after printing; 3D AOI follows reflow; and X-ray, flying-probe or ICT and functional test are used where the design requires them. Final QC and OQC verify the assembly to the agreed IPC class before release. Production and inspection follow IPC Class 2/3 criteria within an ISO 9001:2015 quality system; automotive programs are supported under IATF 16949, and PCB fabrication is UL 796 recognized. RoHS and REACH material declarations are available where required.":"质量检查会随生产方案一并确定，而不是到最后才补做。来料裸板和元器件会接受检验；锡膏印刷后通过 3D SPI 检查；回流焊后进行 3D AOI；并按设计需要采用 X 射线、飞针或 ICT 以及功能测试。最终 QC 和 OQC 会在放行前按约定的 IPC 等级核对贴装质量。生产和检验在 ISO 9001:2015 质量管理体系下按 IPC Class 2/3 标准执行；汽车项目由 IATF 16949 支持，PCB 制板具备 UL 796 认可。如有需要，可提供 RoHS 与 REACH 材料声明。","How is shipping calculated?":"运费如何计算？","Shipping is quoted separately for your destination and chosen delivery service. The cost depends on the number and weight of packages, the delivery address and the service selected. We confirm the shipping method, cost, address and tracking details with you before dispatch.":"运费根据目的地和所选配送服务单独报价，费用取决于包裹数量和重量、收货地址及所选服务。运输方式、费用、地址和跟踪信息会在发货前与你确认。","Which payment methods do you accept?":"支持哪些付款方式？","Payment methods and terms are confirmed in the quotation or invoice for your order. They depend on your location, the order value and the commercial terms agreed for the project. If your company needs a particular payment method, tell us before the invoice is issued and we will confirm whether it is available.":"付款方式和条款会在订单的报价单或发票中确认，取决于你所在地区、订单金额以及项目约定的商务条款。如果贵司需要特定的付款方式，请在开具发票前告知，我们会确认是否可以支持。","How do I confirm my order?":"如何确认订单？","Once you approve the quotation, sample (where applicable), drawings, Gerber revision, BOM and manufacturing files, we issue an order confirmation with the final specification, quantity, price, lead time, payment terms and shipping details. You confirm that document in writing. Production is released against that confirmation and the terms stated in it. If any file or specification changes after that point, we tell you how it affects the schedule and price before the change is made.":"在你确认报价、样品（如适用）、图纸、Gerber 版本、BOM 和制造文件后，我们会出具订单确认书，列明最终规格、数量、价格、交期、付款条款和运输信息。你需要以书面形式确认该文件。生产将在确认书及其所列条款确认后启动。如果此后任何文件或规格发生变化，我们会在变更实施前告知其对排期和价格的影响。","STILL HAVE A QUESTION?":"还有疑问？","STILL UNSURE?":"还有不确定的地方？","ASK US.":"直接问我们。","If your question is not covered here, send the project details you have. We will reply with a clear answer and the next step.":"如果你的问题不在以上范围内，请发送你已有的项目信息。我们会给出明确答复和下一步建议。","03 / HOW IT WORKS":"03 / 合作流程","HOW IT":"合作","WORKS":"流程","From the first file you send to the day the shipment leaves, six stages keep the work visible and the decisions documented — whether you start with complete Gerber and BOM files or only a specification. Each stage closes with a confirmed input for the next.":"从你发送第一份文件到货物离厂，六个阶段让工作进度可见、决策有据可查——无论你一开始提供的是完整的 Gerber 与 BOM 文件，还是只有规格说明。每个阶段都以确认好的输入移交下一阶段。","Read common questions":"查看常见问题","INQUIRY TO SHIPMENT":"从询盘到出货","SIX STEPS.":"六个步骤。","ONE PRODUCTION PATH.":"一条生产路径。","The sequence applies to fabrication-only and turnkey assembly projects. The exact stack-up, inspection points and documents are confirmed in your quotation and order confirmation, so both teams work from the same revision.":"这一流程适用于仅制板项目和一站式贴装项目。具体叠层、检验节点和文件以你的报价单和订单确认书为准，双方始终基于同一版本推进。","Inquiry":"询盘","Start with the contact form and tell us whether you need PCB fabrication, assembly or both. Share the board size, layer count, material, thickness, copper weight, surface finish, solder mask, silkscreen, quantity and target delivery date, plus any test or compliance requirements. If your Gerber or ODB++ files, BOM and pick-and-place data are ready, tell us in the message; we will reply with the file-transfer details and a list of anything still missing.":"请先通过联系表单告诉我们，你需要 PCB 制板、贴装，还是两者都需要。请提供电路板尺寸、层数、材料、板厚、铜厚、表面处理、阻焊、字符、数量和目标交付日期，以及任何测试或合规要求。如果 Gerber 或 ODB++ 文件、BOM 和坐标文件已经准备好，也请在留言中说明；我们会回复文件传输方式，并列出仍然缺失的内容。","Quotation":"报价","We review the files for manufacturability, confirm the scope and identify open questions. The review covers stack-up, controlled impedance, panelisation, component availability and test strategy, and we return any CAM or DFM questions before pricing. You receive a quotation covering the agreed fabrication, components, assembly, testing and shipping, together with the proposed schedule and the assumptions behind the price.":"我们会审核文件的可制造性、确认范围并列出待澄清的问题。审核范围包括叠层、受控阻抗、拼板、元器件供应和测试策略；在报价前，我们会先反馈 CAM 或 DFM 问题。你将收到一份报价，涵盖双方确认的制板、元器件、贴装、测试和运输，以及建议排期和价格背后的假设。","Sample":"打样","Where a sample or prototype is required, we schedule it as a defined build with its own scope and inspection points. Sample quantity, stack-up, materials, finish, which components are fitted and test coverage are confirmed before work starts. You approve the result, and it becomes the reference for the production order.":"如需样品或原型，我们会将其作为一项范围明确的独立生产来排期，并设置对应的检验节点。样品数量、叠层、材料、表面处理、贴装哪些元器件以及测试覆盖范围，都会在开始前确认。你确认样品后，它将成为生产订单的参考。","Confirmation":"确认","You approve the quotation, sample where applicable, drawings, Gerber revision, BOM, quantity, finish, test plan and delivery details. We issue an order confirmation with the final specification, price, lead time, payment terms and shipping method. Production is released only after you confirm that document in writing.":"你确认报价、样品（如适用）、图纸、Gerber 版本、BOM、数量、表面处理、测试方案和交付信息。我们出具订单确认书，列明最终规格、价格、交期、付款条款和运输方式。只有在你书面确认该文件后，生产才会释放。","Production":"生产","Fabrication, component sourcing and assembly run against the confirmed plan. Incoming materials, components and bare boards are checked, solder paste is verified with SPI after printing, and placement, solder joints and electrical performance are inspected with AOI, X-ray, ICT or functional test as required. Final QC and OQC confirm the build against the order before release, and any change to material, process or schedule is raised with you before implementation.":"制板、元器件采购和贴装在确认的计划下执行。来料、元器件和裸板会接受检查，锡膏印刷后会通过 SPI 验证，贴装位置、焊点和电气性能会按需采用 AOI、X 射线、ICT 或功能测试进行检查。最终 QC 和 OQC 会在放行前对照订单确认生产结果；任何材料、工艺或排期变更都会在实施前与你沟通。","Shipment":"出货","Finished boards are packed and labelled for the selected delivery method, and final quantity and documentation are checked against the order. We issue the shipping documents and tracking details, then hand the shipment to the carrier for dispatch. You receive the dispatch confirmation once it leaves.":"成品电路板会按选定的运输方式包装并贴标，最终数量和文件也会对照订单核查。我们出具运输单据和跟踪信息，随后将货物交给承运商发运。货物发出后，你会收到发货确认。","START YOUR BUILD":"启动项目","READY FOR":"准备好","STEP ONE?":"开始第一步了吗？","Share the Gerber, BOM or just the project outline you have. We will review the requirements and return the questions that move it toward a quotation.":"请分享你已有的 Gerber、BOM，或者只是项目的初步构想。我们会审阅需求，再带着推动报价所需的问题回复你。","Search":"搜索","Search the site":"搜索网站","Close search":"关闭搜索","SEARCH":"搜索","SITE INDEX":"网站索引","WHAT ARE YOU LOOKING FOR?":"你想查找什么？","Search pages, FAQs and process steps":"搜索页面、常见问题和流程步骤","POPULAR SEARCHES":"热门搜索","Pricing":"价格","Lead time":"交期","Quality":"质量","Shipping":"运费","Payment":"付款","Search results":"搜索结果","No results found. Try a different search term.":"未找到结果，请尝试其他关键词。","{count} results":"{count} 条结果","Showing {visible} of {total} results":"显示 {visible} / {total} 条结果"};
   const LANG_STORAGE_KEY = "ivy-lang";
 
   function normalizeLang(value) {
@@ -5838,10 +6275,12 @@ html.lang-zh .view-faq .page-hero h1 br {
 
     const changed = currentRoute !== route;
     const section = locationState.params.get("section");
-    if (route === "about" && section && /^[a-z0-9-]+$/i.test(section)) {
+    const validSection = section && /^[a-z0-9-]+$/i.test(section);
+    const sectionTarget = validSection ? document.getElementById(section) : null;
+    const hasSectionTarget = Boolean(sectionTarget && view.contains(sectionTarget));
+    if (hasSectionTarget) {
       window.requestAnimationFrame(function () {
-        const target = document.getElementById(section);
-        if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+        sectionTarget.scrollIntoView({ behavior: "auto", block: "start" });
         updateScrollProgress();
       });
     } else if (changed) {
@@ -5852,12 +6291,10 @@ html.lang-zh .view-faq .page-hero h1 br {
 
     if (settings.focusHeading) {
       let focusTarget = view.querySelector("h1");
-      if (route === "about" && section && /^[a-z0-9-]+$/i.test(section)) {
-        const sectionTarget = document.getElementById(section);
-        if (sectionTarget) {
-          focusTarget = sectionTarget.querySelector("h2") || sectionTarget;
-          if (!focusTarget.hasAttribute("tabindex")) focusTarget.setAttribute("tabindex", "-1");
-        }
+      if (hasSectionTarget) {
+        const sectionHeading = sectionTarget.querySelector("h2, h3") || sectionTarget;
+        if (!sectionHeading.hasAttribute("tabindex")) sectionHeading.setAttribute("tabindex", "-1");
+        focusTarget = sectionHeading;
       }
       if (focusTarget) focusTarget.focus({ preventScroll: true });
     }
@@ -5894,7 +6331,7 @@ html.lang-zh .view-faq .page-hero h1 br {
 
   window.addEventListener("resize", function () {
     updateScrollProgress();
-    if (window.innerWidth > 1180) setNav(false);
+    if (window.innerWidth > 1220) setNav(false);
   });
 
   const skipLink = document.querySelector(".skip-link");
@@ -6428,6 +6865,620 @@ html.lang-zh .view-faq .page-hero h1 br {
   }
 
   /* ------------------------------------------------------------------------
+     Site search
+     ------------------------------------------------------------------------ */
+
+  const SEARCH_MAX_RESULTS = 12;
+  const SEARCH_STOP_WORDS = new Set([
+    "a", "an", "and", "are", "as", "at", "be", "been", "by", "can", "could",
+    "did", "do", "does", "find", "for", "from", "had", "has", "have", "how",
+    "i", "if", "in", "into", "is", "it", "its", "know", "looking", "me", "my",
+    "of", "on", "or", "our", "please", "should", "so", "tell", "that", "the",
+    "their", "them", "there", "these", "they", "this", "those", "to", "want",
+    "up", "was", "we", "were", "what", "when", "where", "which", "who", "why", "will",
+    "with", "would", "you", "your"
+  ]);
+  const searchDialog = document.getElementById("site-search");
+  const searchInput = document.getElementById("site-search-input");
+  const searchResults = document.getElementById("site-search-results");
+  const searchStatus = document.getElementById("site-search-status");
+  const searchEmpty = document.getElementById("site-search-empty");
+  const searchSuggestions = document.getElementById("site-search-suggestions");
+  const searchOpeners = Array.from(document.querySelectorAll("[data-search-open]"));
+  const searchCloseButton = searchDialog ? searchDialog.querySelector("[data-search-close]") : null;
+  let searchIndex = [];
+  let searchReturnFocus = null;
+  let searchTimer = 0;
+
+  function normalizeSearchText(value) {
+    return String(value || "").replace(/\s+/g, " ").trim();
+  }
+
+  function normalizeSearchQuery(value) {
+    let normalized = normalizeSearchText(value).toLowerCase();
+    try {
+      normalized = normalized.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    } catch (error) {
+      /* String.normalize is unavailable in very old engines */
+    }
+    return normalized;
+  }
+
+  function searchPhrase(value) {
+    return normalizeSearchQuery(value).replace(/[^a-z0-9\u3400-\u9fff]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function searchPageLabel(route) {
+    const info = routes[route] && (routes[route][currentLang] || routes[route].en);
+    return info ? info.label : route;
+  }
+
+  function searchTextFromElement(element) {
+    if (!element) return "";
+    const clone = element.cloneNode(true);
+    clone.querySelectorAll("br").forEach(function (breakElement) {
+      breakElement.replaceWith(" ");
+    });
+    return normalizeSearchText(clone.textContent);
+  }
+
+  function searchWords(value) {
+    return normalizeSearchQuery(value).match(/[a-z0-9]+/g) || [];
+  }
+
+  function searchCjkSet(value) {
+    return new Set(normalizeSearchQuery(value).match(/[\u3400-\u9fff]/g) || []);
+  }
+
+  function stemSearchWord(word) {
+    let stem = word;
+    if (stem.length > 4 && (stem.slice(-3) === "ies" || stem.slice(-3) === "ied")) {
+      stem = stem.slice(0, -3) + "y";
+    } else {
+      const suffixes = [
+        "izations", "ization", "isations", "isation", "ations", "ation",
+        "ments", "ment", "ings", "ing", "izes", "ized", "izing", "ize",
+        "ises", "ised", "ising", "ise", "ers", "er", "ed", "es", "s"
+      ];
+      for (let index = 0; index < suffixes.length; index += 1) {
+        const suffix = suffixes[index];
+        if (stem.length - suffix.length >= 3 && stem.slice(-suffix.length) === suffix) {
+          stem = stem.slice(0, -suffix.length);
+          break;
+        }
+      }
+    }
+    if (stem.length > 3 && stem.charAt(stem.length - 1) === "e") stem = stem.slice(0, -1);
+    if (stem.length > 3 && /([b-df-hj-np-tv-z])\1$/.test(stem)) stem = stem.slice(0, -1);
+    return stem;
+  }
+
+  function searchWordMatches(term, word) {
+    if (word === term) return true;
+    if (term.length >= 3 && word.indexOf(term) === 0) return true;
+    const termStem = stemSearchWord(term);
+    const wordStem = stemSearchWord(word);
+    if (termStem === wordStem) return true;
+    return termStem.length >= 4 && wordStem.length >= 4
+      && (termStem.indexOf(wordStem) === 0 || wordStem.indexOf(termStem) === 0);
+  }
+
+  function searchWordsMatch(term, words) {
+    for (let index = 0; index < words.length; index += 1) {
+      if (searchWordMatches(term, words[index])) return true;
+    }
+    return false;
+  }
+
+  function markSearchTarget(element, prefix, index) {
+    if (!element.id) element.id = "search-" + prefix + "-" + (index + 1);
+    element.setAttribute("data-search-target", "");
+    return element.id;
+  }
+
+  function addSearchRecord(record) {
+    const title = normalizeSearchText(record.title);
+    if (!title) return;
+    const meta = normalizeSearchText(record.meta || "");
+    const body = normalizeSearchText(record.body || title);
+    const snippetSource = normalizeSearchText(record.snippet || body);
+    searchIndex.push({
+      route: record.route,
+      target: record.target || null,
+      title: title,
+      meta: meta,
+      body: body,
+      snippetSource: snippetSource,
+      snippetLower: normalizeSearchQuery(snippetSource),
+      titleWords: searchWords(title),
+      metaWords: searchWords(meta),
+      bodyWords: searchWords(body),
+      titleCjk: searchCjkSet(title),
+      metaCjk: searchCjkSet(meta),
+      bodyCjk: searchCjkSet(body),
+      cjkAll: new Set([
+        ...searchCjkSet(title),
+        ...searchCjkSet(meta),
+        ...searchCjkSet(body)
+      ]),
+      titlePhrase: searchPhrase(title),
+      metaPhrase: searchPhrase(meta),
+      bodyPhrase: searchPhrase(body),
+      priority: record.priority || 0
+    });
+  }
+
+  function buildSearchIndex() {
+    searchIndex = [];
+
+    views.forEach(function (view) {
+      const route = view.dataset.route;
+      const label = searchPageLabel(route);
+      const heading = view.querySelector("h1");
+      const hero = view.querySelector(".hero, .page-hero");
+      if (heading) {
+        addSearchRecord({
+          route: route,
+          title: label,
+          meta: searchTextFromElement(heading),
+          body: searchTextFromElement(hero),
+          priority: 2
+        });
+      }
+    });
+
+    views.forEach(function (view) {
+      const route = view.dataset.route;
+      const label = searchPageLabel(route);
+      const sections = Array.from(view.querySelectorAll(".section")).filter(function (section) {
+        return !section.classList.contains("section-cta");
+      });
+      sections.forEach(function (section, index) {
+        const heading = section.querySelector("h2, h3");
+        if (!heading) return;
+        const target = markSearchTarget(section, route + "-section", index);
+        addSearchRecord({
+          route: route,
+          target: target,
+          title: searchTextFromElement(heading),
+          meta: label,
+          body: searchTextFromElement(section),
+          priority: 1.4
+        });
+      });
+    });
+
+    const faqView = views.find(function (view) { return view.dataset.route === "faq"; });
+    if (faqView) {
+      const label = searchPageLabel("faq");
+      Array.from(faqView.querySelectorAll(".faq-item")).forEach(function (item, index) {
+        const heading = item.querySelector("h3");
+        const answer = item.querySelector(".faq-body p");
+        if (!heading) return;
+        const target = markSearchTarget(item, "faq", index);
+        const code = searchTextFromElement(item.querySelector(".faq-no"));
+        const title = searchTextFromElement(heading);
+        addSearchRecord({
+          route: "faq",
+          target: target,
+          title: title,
+          meta: label + (code ? " / " + code : ""),
+          body: title + " " + searchTextFromElement(answer),
+          snippet: searchTextFromElement(answer),
+          priority: 2.6
+        });
+      });
+    }
+
+    const howView = views.find(function (view) { return view.dataset.route === "how-it-works"; });
+    if (howView) {
+      const label = searchPageLabel("how-it-works");
+      Array.from(howView.querySelectorAll(".workflow-step")).forEach(function (step, index) {
+        const heading = step.querySelector("h3");
+        const paragraph = step.querySelector(".workflow-body p");
+        if (!heading) return;
+        const target = markSearchTarget(step, "how", index);
+        const code = searchTextFromElement(step.querySelector(".workflow-num"));
+        addSearchRecord({
+          route: "how-it-works",
+          target: target,
+          title: searchTextFromElement(heading),
+          meta: label + (code ? " / " + code : ""),
+          body: searchTextFromElement(heading) + " " + searchTextFromElement(paragraph),
+          snippet: searchTextFromElement(paragraph),
+          priority: 2.5
+        });
+      });
+    }
+
+    const productsView = views.find(function (view) { return view.dataset.route === "products"; });
+    if (productsView) {
+      const label = searchPageLabel("products");
+      Array.from(productsView.querySelectorAll(".product-card")).forEach(function (card, index) {
+        const heading = card.querySelector("h3");
+        const description = card.querySelector(".product-content p");
+        if (!heading) return;
+        const target = markSearchTarget(card, "product", index);
+        const code = searchTextFromElement(card.querySelector(".product-topline span:first-child"));
+        addSearchRecord({
+          route: "products",
+          target: target,
+          title: searchTextFromElement(heading),
+          meta: label + (code ? " / " + code : ""),
+          body: searchTextFromElement(card),
+          snippet: searchTextFromElement(description),
+          priority: 2.4
+        });
+      });
+    }
+
+    const aboutView = views.find(function (view) { return view.dataset.route === "about"; });
+    if (aboutView) {
+      const label = searchPageLabel("about");
+      Array.from(aboutView.querySelectorAll(".gate-list li")).forEach(function (gate, index) {
+        const heading = gate.querySelector("h3");
+        const description = gate.querySelector("p");
+        if (!heading) return;
+        const target = markSearchTarget(gate, "gate", index);
+        const code = searchTextFromElement(gate.querySelector(".gate-no"));
+        addSearchRecord({
+          route: "about",
+          target: target,
+          title: searchTextFromElement(heading),
+          meta: label + (code ? " / " + code : ""),
+          body: searchTextFromElement(gate),
+          snippet: searchTextFromElement(description),
+          priority: 2.1
+        });
+      });
+      Array.from(aboutView.querySelectorAll(".cert-card")).forEach(function (card, index) {
+        const heading = card.querySelector("strong");
+        if (!heading) return;
+        const target = markSearchTarget(card, "cert", index);
+        const code = searchTextFromElement(card.querySelector(".cert-code"));
+        addSearchRecord({
+          route: "about",
+          target: target,
+          title: searchTextFromElement(heading),
+          meta: label + (code ? " / " + code : ""),
+          body: searchTextFromElement(card),
+          snippet: searchTextFromElement(card.querySelector("span:last-child")),
+          priority: 2
+        });
+      });
+    }
+  }
+
+  function analyzeSearchQuery(rawQuery) {
+    const normalized = normalizeSearchQuery(rawQuery);
+    const latin = [];
+    (normalized.match(/[a-z0-9]+/g) || []).forEach(function (term) {
+      if (!SEARCH_STOP_WORDS.has(term)) latin.push(term);
+    });
+    const cjkSource = normalized.replace(/怎么样|怎么|怎样|如何|可以|能否|是否|请问|什么|哪些|哪里|哪个|多久|多长|多少|需要|帮我|想要/g, "") || normalized;
+    return {
+      latin: latin,
+      cjk: Array.from(new Set(cjkSource.match(/[\u3400-\u9fff]/g) || [])),
+      phrase: searchPhrase(rawQuery)
+    };
+  }
+
+  function scoreSearchRecord(record, query) {
+    let score = 0;
+
+    for (let index = 0; index < query.latin.length; index += 1) {
+      const term = query.latin[index];
+      const titleHit = searchWordsMatch(term, record.titleWords);
+      const metaHit = searchWordsMatch(term, record.metaWords);
+      const bodyHit = searchWordsMatch(term, record.bodyWords);
+      if (!titleHit && !metaHit && !bodyHit) return -1;
+      if (titleHit) score += 12;
+      if (metaHit) score += 5;
+      if (bodyHit) score += 2;
+    }
+
+    if (query.cjk.length) {
+      let found = 0;
+      let titleFound = 0;
+      query.cjk.forEach(function (character) {
+        if (record.cjkAll.has(character)) found += 1;
+        if (record.titleCjk.has(character)) titleFound += 1;
+      });
+      const ratio = found / query.cjk.length;
+      const minimumRatio = query.cjk.length <= 2 ? 1 : 0.65;
+      if (ratio < minimumRatio) return -1;
+      score += ratio * 12;
+      if (titleFound === query.cjk.length) score += 6;
+      else if (titleFound > 0) score += (titleFound / query.cjk.length) * 4;
+    }
+
+    if (query.phrase.length >= 4) {
+      if (record.titlePhrase.indexOf(query.phrase) !== -1) score += 14;
+      else if (record.metaPhrase.indexOf(query.phrase) !== -1) score += 5;
+      else if (record.bodyPhrase.indexOf(query.phrase) !== -1) score += 5;
+    }
+
+    return score + record.priority;
+  }
+
+  function makeSearchSnippet(record, query) {
+    const source = record.snippetSource;
+    if (!source) return "";
+    const maxLength = 190;
+    if (source.length <= maxLength) return source;
+
+    const candidates = [];
+    query.latin.forEach(function (term) {
+      candidates.push(term);
+      const stem = stemSearchWord(term);
+      if (stem.length >= 3) candidates.push(stem);
+    });
+    (query.phrase.match(/[\u3400-\u9fff]+/g) || []).forEach(function (run) {
+      if (run.length === 1) {
+        candidates.push(run);
+        return;
+      }
+      for (let index = 0; index < run.length - 1; index += 1) {
+        candidates.push(run.slice(index, index + 2));
+      }
+    });
+    if (!query.latin.length && query.phrase.indexOf(" ") === -1 && query.phrase.length >= 2) {
+      candidates.push(query.phrase.slice(0, 4));
+    }
+
+    let matchIndex = -1;
+    for (let index = 0; index < candidates.length; index += 1) {
+      const candidate = candidates[index];
+      if (candidate.length < 2) continue;
+      const found = record.snippetLower.indexOf(candidate);
+      if (found !== -1 && (matchIndex === -1 || found < matchIndex)) matchIndex = found;
+    }
+    if (matchIndex === -1) matchIndex = 0;
+
+    let start = Math.max(0, matchIndex - 48);
+    let end = Math.min(source.length, start + maxLength);
+    if (start > 0) {
+      const nextSpace = source.indexOf(" ", start);
+      if (nextSpace !== -1 && nextSpace < matchIndex) start = nextSpace + 1;
+    }
+    if (end < source.length) {
+      const previousSpace = source.lastIndexOf(" ", end);
+      if (previousSpace !== -1 && previousSpace > matchIndex + 16) end = previousSpace;
+    }
+    let snippet = source.slice(start, end).trim();
+    if (start > 0) snippet = "…" + snippet;
+    if (end < source.length) snippet = snippet + "…";
+    return snippet;
+  }
+
+  function renderSearchResults(matches, query) {
+    const fragment = document.createDocumentFragment();
+    matches.forEach(function (match) {
+      const record = match.record;
+      const item = document.createElement("li");
+      item.className = "search-result";
+
+      const link = document.createElement("a");
+      link.href = "#/" + record.route + (record.target ? "?section=" + encodeURIComponent(record.target) : "");
+      link.setAttribute("data-search-result", "");
+
+      const meta = document.createElement("span");
+      meta.className = "search-result-meta";
+      meta.textContent = record.meta;
+
+      const title = document.createElement("span");
+      title.className = "search-result-title";
+      title.textContent = record.title;
+
+      const excerpt = document.createElement("span");
+      excerpt.className = "search-result-excerpt";
+      excerpt.textContent = makeSearchSnippet(record, query);
+
+      link.appendChild(meta);
+      link.appendChild(title);
+      link.appendChild(excerpt);
+      item.appendChild(link);
+      fragment.appendChild(item);
+    });
+    searchResults.replaceChildren(fragment);
+  }
+
+  function showSearchNoResults() {
+    searchResults.hidden = true;
+    searchResults.replaceChildren();
+    searchSuggestions.hidden = false;
+    searchEmpty.hidden = false;
+    searchEmpty.textContent = t("No results found. Try a different search term.");
+    searchStatus.textContent = t("{count} results", { count: 0 });
+  }
+
+  function runSearch() {
+    if (!searchInput || !searchResults || !searchSuggestions || !searchEmpty) return;
+    const rawQuery = searchInput.value.trim();
+    if (!rawQuery) {
+      searchResults.hidden = true;
+      searchResults.replaceChildren();
+      searchEmpty.hidden = true;
+      searchSuggestions.hidden = false;
+      searchStatus.textContent = "";
+      return;
+    }
+
+    const query = analyzeSearchQuery(rawQuery);
+    if (!query.latin.length && !query.cjk.length) {
+      showSearchNoResults();
+      return;
+    }
+
+    const matches = [];
+    searchIndex.forEach(function (record) {
+      const score = scoreSearchRecord(record, query);
+      if (score >= 0) matches.push({ record: record, score: score });
+    });
+    matches.sort(function (left, right) {
+      return right.score - left.score || right.record.priority - left.record.priority;
+    });
+
+    if (!matches.length) {
+      showSearchNoResults();
+      return;
+    }
+
+    const visibleMatches = matches.slice(0, SEARCH_MAX_RESULTS);
+    renderSearchResults(visibleMatches, query);
+    searchSuggestions.hidden = true;
+    searchEmpty.hidden = true;
+    searchResults.hidden = false;
+    searchStatus.textContent = matches.length > visibleMatches.length
+      ? t("Showing {visible} of {total} results", { visible: visibleMatches.length, total: matches.length })
+      : t("{count} results", { count: matches.length });
+  }
+
+  function scheduleSearch() {
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(runSearch, 120);
+  }
+
+  function lockSearchPage() {
+    const scrollbar = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    document.documentElement.style.setProperty("--search-scrollbar", scrollbar + "px");
+    document.documentElement.classList.add("search-open");
+  }
+
+  function unlockSearchPage() {
+    document.documentElement.classList.remove("search-open");
+    document.documentElement.style.removeProperty("--search-scrollbar");
+  }
+
+  function openSearch(returnFocus) {
+    if (!searchDialog || !searchInput) return;
+    searchReturnFocus = returnFocus || null;
+    setNav(false);
+    searchInput.value = "";
+    runSearch();
+    if (typeof searchDialog.showModal === "function") {
+      if (!searchDialog.open) searchDialog.showModal();
+    } else {
+      searchDialog.setAttribute("open", "");
+    }
+    lockSearchPage();
+    window.requestAnimationFrame(function () {
+      searchInput.focus({ preventScroll: true });
+    });
+  }
+
+  function closeSearch() {
+    if (!searchDialog) return;
+    if (typeof searchDialog.close === "function" && searchDialog.open) {
+      searchDialog.close();
+    } else {
+      searchDialog.removeAttribute("open");
+      unlockSearchPage();
+    }
+  }
+
+  function restoreSearchFocus() {
+    const target = searchReturnFocus;
+    searchReturnFocus = null;
+    if (!target || typeof target.focus !== "function") return;
+    if (target.getClientRects().length === 0) return;
+    window.requestAnimationFrame(function () {
+      target.focus({ preventScroll: true });
+    });
+  }
+
+  if (searchDialog && searchInput) {
+    searchOpeners.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const menuTrigger = button.classList.contains("nav-search-mobile");
+        openSearch(menuTrigger ? navToggle : button);
+      });
+    });
+
+    if (searchCloseButton) {
+      searchCloseButton.addEventListener("click", closeSearch);
+    }
+
+    searchDialog.addEventListener("click", function (event) {
+      if (event.target === searchDialog) closeSearch();
+    });
+
+    searchDialog.addEventListener("close", function () {
+      unlockSearchPage();
+      restoreSearchFocus();
+    });
+
+    searchDialog.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !event.isComposing) {
+        event.preventDefault();
+        closeSearch();
+      }
+    });
+
+    searchInput.addEventListener("input", function (event) {
+      if (event.isComposing) return;
+      scheduleSearch();
+    });
+    searchInput.addEventListener("compositionend", scheduleSearch);
+    searchInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        const firstResult = searchResults.querySelector("a[data-search-result]");
+        if (!firstResult) return;
+        event.preventDefault();
+        window.clearTimeout(searchTimer);
+        runSearch();
+        const currentFirstResult = searchResults.querySelector("a[data-search-result]");
+        if (currentFirstResult) currentFirstResult.click();
+        return;
+      }
+      if (event.key === "ArrowDown" && !searchResults.hidden) {
+        const firstResult = searchResults.querySelector("a[data-search-result]");
+        if (firstResult) {
+          event.preventDefault();
+          firstResult.focus();
+        }
+      }
+    });
+
+    searchSuggestions.addEventListener("click", function (event) {
+      const chip = event.target.closest("[data-search-suggestion]");
+      if (!chip) return;
+      searchInput.value = chip.textContent.trim();
+      window.clearTimeout(searchTimer);
+      runSearch();
+      searchInput.focus({ preventScroll: true });
+    });
+
+    searchResults.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const links = Array.from(searchResults.querySelectorAll("a[data-search-result]"));
+      const currentIndex = links.indexOf(document.activeElement);
+      if (currentIndex === -1) return;
+      event.preventDefault();
+      const nextIndex = event.key === "ArrowDown"
+        ? Math.min(links.length - 1, currentIndex + 1)
+        : Math.max(0, currentIndex - 1);
+      links[nextIndex].focus();
+    });
+
+    searchResults.addEventListener("click", function (event) {
+      const link = event.target.closest("a[data-search-result]");
+      if (!link) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const href = link.getAttribute("href");
+      searchReturnFocus = null;
+      closeSearch();
+      if (window.location.hash === href) {
+        if (href.indexOf("?section=") === -1) window.scrollTo(0, 0);
+        applyRoute({ focusHeading: true });
+      } else {
+        window.location.hash = href;
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Language switching
      ------------------------------------------------------------------------ */
 
@@ -6451,6 +7502,9 @@ html.lang-zh .view-faq .page-hero h1 br {
     if (currentRoute === "products") {
       applyFilter(parseLocation().params.get("filter") || "all", { sync: false });
     }
+
+    buildSearchIndex();
+    runSearch();
   }
 
   function updateLanguageInUrl(lang) {
