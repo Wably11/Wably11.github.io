@@ -321,7 +321,7 @@ main:focus,
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 11px;
   color: var(--muted);
   font-size: 15px;
   font-weight: 500;
@@ -354,8 +354,8 @@ main:focus,
 .nav-link[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 11px;
+  right: 11px;
   bottom: 4px;
   height: 2px;
   background: var(--orange);
@@ -3317,23 +3317,13 @@ p {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .header-inner {
     gap: 12px;
   }
 
   .header-tools {
     margin-left: auto;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px 28px;
-  }
-
-  .footer-brand,
-  .footer-col:last-child {
-    grid-column: 1 / -1;
   }
 
   .nav-toggle {
@@ -3391,6 +3381,18 @@ p {
     align-self: flex-start;
     margin: 16px 0 0;
     padding-inline: 20px;
+  }
+}
+
+@media (max-width: 960px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 28px;
+  }
+
+  .footer-brand,
+  .footer-col:last-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -4187,6 +4189,266 @@ html.lang-zh .form-intro h2 {
   }
 }
 
+/* --------------------------------------------------------------------------
+   HOW IT WORKS
+   -------------------------------------------------------------------------- */
+
+.section-workflow {
+  padding-top: clamp(70px, 7.4vw, 104px);
+}
+
+.workflow-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.workflow-step {
+  --workflow-pad: clamp(26px, 3vw, 38px);
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: clamp(24px, 3.4vw, 52px);
+  padding: var(--workflow-pad) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.workflow-step:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.workflow-rail {
+  position: relative;
+  align-self: stretch;
+}
+
+.workflow-rail::after {
+  content: "";
+  position: absolute;
+  top: 78px;
+  bottom: calc(-1 * (var(--workflow-pad) * 2 + 1px));
+  left: 34px;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(46, 211, 154, 0.38), rgba(46, 211, 154, 0.16));
+}
+
+.workflow-step:last-child .workflow-rail::after {
+  display: none;
+}
+
+.workflow-num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border: 1px solid rgba(255, 138, 61, 0.48);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--orange);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.workflow-body {
+  padding-top: 5px;
+}
+
+.workflow-body h3 {
+  margin-bottom: 11px;
+  font-size: clamp(2.05rem, 2.9vw, 2.75rem);
+  line-height: 0.9;
+}
+
+.workflow-body p {
+  max-width: 72ch;
+  font-size: 16.3px;
+  line-height: 1.68;
+}
+
+/* --------------------------------------------------------------------------
+   FAQ
+   -------------------------------------------------------------------------- */
+
+.page-hero-faq h1 {
+  font-size: clamp(3rem, 7.3vw, 7.5rem);
+  line-height: 0.86;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(38px, 6.5vw, 104px);
+  align-items: start;
+}
+
+.faq-intro {
+  position: sticky;
+  top: calc(var(--header-h) + 30px);
+}
+
+.faq-intro h2 {
+  margin-bottom: 24px;
+  font-size: clamp(2.85rem, 4.8vw, 4.9rem);
+}
+
+.faq-intro .lead {
+  margin-bottom: 18px;
+}
+
+.faq-intro p:not(.section-kicker):not(.lead) {
+  margin-bottom: 15px;
+  font-size: 16.5px;
+  line-height: 1.68;
+}
+
+.faq-intro .text-link {
+  margin-top: 9px;
+}
+
+.faq-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.faq-item {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 20px;
+  padding: 25px 0 27px;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.faq-no {
+  padding-top: 7px;
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+.faq-body h3 {
+  margin-bottom: 11px;
+  font-size: clamp(1.62rem, 2.1vw, 1.98rem);
+  line-height: 0.96;
+}
+
+.faq-body p {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.68;
+}
+
+html.lang-zh .view-how .page-hero h1 br,
+html.lang-zh .view-faq .page-hero h1 br {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .faq-intro {
+    position: static;
+    max-width: 700px;
+  }
+
+  .workflow-step {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .workflow-num {
+    width: 58px;
+    height: 58px;
+    font-size: 1.9rem;
+  }
+
+  .workflow-rail::after {
+    top: 66px;
+    left: 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .section-workflow {
+    padding-top: 72px;
+  }
+
+  .workflow-step {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 0 24px;
+  }
+
+  .workflow-num {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+  }
+
+  .workflow-rail::after {
+    top: 50px;
+    left: 21px;
+  }
+
+  .workflow-body {
+    padding-top: 2px;
+  }
+
+  .workflow-body h3 {
+    margin-bottom: 9px;
+    font-size: clamp(1.9rem, 7.2vw, 2.25rem);
+  }
+
+  .workflow-body p {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  .faq-layout {
+    gap: 28px;
+  }
+
+  .faq-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 21px 0 23px;
+  }
+
+  .faq-no {
+    padding-top: 5px;
+    font-size: 9px;
+  }
+
+  .faq-body h3 {
+    margin-bottom: 9px;
+    font-size: clamp(1.45rem, 6vw, 1.75rem);
+  }
+
+  .faq-body p {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-hero-faq h1 {
+    font-size: clamp(2.65rem, 12.5vw, 2.9rem);
+  }
+}
+
   </style>
 </head>
 <body>
@@ -4223,8 +4485,10 @@ html.lang-zh .form-intro h2 {
       <nav class="primary-nav" id="primary-nav" aria-label="Primary">
         <a class="nav-link" href="#/home" data-nav="home" aria-current="page"><span class="nav-idx">01</span>Home</a>
         <a class="nav-link" href="#/products" data-nav="products"><span class="nav-idx">02</span>Products</a>
-        <a class="nav-link" href="#/about" data-nav="about"><span class="nav-idx">03</span>About</a>
-        <a class="nav-link" href="#/contact" data-nav="contact"><span class="nav-idx">04</span>Contact</a>
+        <a class="nav-link" href="#/how-it-works" data-nav="how-it-works"><span class="nav-idx">03</span>How It Works</a>
+        <a class="nav-link" href="#/faq" data-nav="faq"><span class="nav-idx">04</span>FAQ</a>
+        <a class="nav-link" href="#/about" data-nav="about"><span class="nav-idx">05</span>About</a>
+        <a class="nav-link" href="#/contact" data-nav="contact"><span class="nav-idx">06</span>Contact</a>
         <a class="btn btn-primary btn-sm btn-nav" href="#/contact">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </nav>
       <div class="header-tools">
@@ -4681,12 +4945,209 @@ html.lang-zh .form-intro h2 {
     </section>
 
     <!-- ====================================================================
+         HOW IT WORKS
+         ==================================================================== -->
+    <section class="view view-how" id="view-how-it-works" data-route="how-it-works" aria-labelledby="how-title" hidden>
+      <header class="page-hero page-hero-how">
+        <div class="container">
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>03 / HOW IT WORKS</p>
+          <div class="page-hero-grid">
+            <h1 id="how-title" class="reveal" style="--reveal-delay:60ms" tabindex="-1">HOW IT<br><span class="hot">WORKS</span></h1>
+            <div class="page-hero-side reveal" style="--reveal-delay:120ms">
+              <p>From the first file you send to the day the shipment leaves, six stages keep the work visible and the decisions documented. Each stage closes with a confirmed input for the next.</p>
+              <a class="text-link" href="#/faq">Read common questions</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="section section-workflow" aria-labelledby="workflow-title">
+        <div class="container">
+          <header class="section-head split-head reveal">
+            <div>
+              <p class="section-kicker"><span>01</span>INQUIRY TO SHIPMENT</p>
+              <h2 id="workflow-title">SIX STEPS.<br><span class="hot">ONE PRODUCTION PATH.</span></h2>
+            </div>
+            <p class="section-aside">The sequence applies to fabrication-only and turnkey assembly projects. The exact checkpoints and documents are set in your quotation and order confirmation, not assumed later.</p>
+          </header>
+
+          <ol class="workflow-list">
+            <li class="workflow-step reveal">
+              <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">01</span></div>
+              <div class="workflow-body">
+                <h3>Inquiry</h3>
+                <p>Send the files you have: Gerber or ODB++, BOM, pick-and-place data, quantity, target delivery date and any test or compliance requirements. Tell us whether you need fabrication only or a full turnkey build. If the package is incomplete, we will list what is missing before quoting.</p>
+              </div>
+            </li>
+            <li class="workflow-step reveal" style="--reveal-delay:60ms">
+              <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">02</span></div>
+              <div class="workflow-body">
+                <h3>Quotation</h3>
+                <p>We review the files for manufacturability, confirm the scope and identify open questions. You receive a quotation covering the agreed fabrication, components, assembly, testing and shipping, together with the proposed schedule. The assumptions behind the price are stated so you can compare and approve with confidence.</p>
+              </div>
+            </li>
+            <li class="workflow-step reveal" style="--reveal-delay:120ms">
+              <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">03</span></div>
+              <div class="workflow-body">
+                <h3>Sample</h3>
+                <p>Where a sample or prototype is required, we schedule it as a defined build with its own scope and inspection points. Sample quantity, configuration and test coverage are confirmed before work starts. You approve the result, and it becomes the reference for the production order.</p>
+              </div>
+            </li>
+            <li class="workflow-step reveal" style="--reveal-delay:180ms">
+              <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">04</span></div>
+              <div class="workflow-body">
+                <h3>Confirmation</h3>
+                <p>You approve the quotation, sample, drawing, manufacturing files, quantity, finish, test plan and delivery details. We issue an order confirmation with the final specification, lead time, payment terms and shipping method. Production is released only after you confirm those details in writing.</p>
+              </div>
+            </li>
+            <li class="workflow-step reveal" style="--reveal-delay:240ms">
+              <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">05</span></div>
+              <div class="workflow-body">
+                <h3>Production</h3>
+                <p>Fabrication, component sourcing and assembly run against the confirmed plan. Incoming materials, solder paste, placement, solder joints and electrical performance are checked at the agreed points, using SPI, AOI, X-ray, ICT or functional test as applicable. Any change to material, process or schedule is raised with you before implementation.</p>
+              </div>
+            </li>
+            <li class="workflow-step reveal" style="--reveal-delay:300ms">
+              <div class="workflow-rail" aria-hidden="true"><span class="workflow-num">06</span></div>
+              <div class="workflow-body">
+                <h3>Shipment</h3>
+                <p>Finished boards are packed and labelled for the selected delivery method, and final quantity and documentation are checked against the order. We issue the shipping documents and tracking details, then hand the shipment to the carrier for dispatch. You receive the dispatch confirmation once it leaves.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-cta" aria-labelledby="how-cta-title">
+        <div class="container cta-panel reveal">
+          <div class="cta-copy">
+            <p class="section-kicker"><span>02</span>START YOUR BUILD</p>
+            <h2 id="how-cta-title">READY FOR<br><span class="hot">STEP ONE?</span></h2>
+          </div>
+          <div class="cta-side">
+            <p>Send your Gerber, BOM or just the outline of the project. We will review it and come back with the questions that move it toward a quotation.</p>
+            <a class="btn btn-primary btn-lg" href="#/contact">Get a Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================================================================
+         FAQ
+         ==================================================================== -->
+    <section class="view view-faq" id="view-faq" data-route="faq" aria-labelledby="faq-title" hidden>
+      <header class="page-hero page-hero-faq">
+        <div class="container">
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>04 / FAQ</p>
+          <div class="page-hero-grid">
+            <h1 id="faq-title" class="reveal" style="--reveal-delay:60ms" tabindex="-1">FREQUENTLY ASKED<br><span class="hot">QUESTIONS</span></h1>
+            <div class="page-hero-side reveal" style="--reveal-delay:120ms">
+              <p>The questions we hear most often before a first order: how pricing works, what lead time depends on, what to send, and how the order is confirmed. Each answer is written to be useful before you have every detail ready.</p>
+              <a class="text-link" href="#/how-it-works">See how an order runs</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="section section-faq" aria-labelledby="faq-answers-title">
+        <div class="container faq-layout">
+          <div class="faq-intro reveal">
+            <p class="section-kicker"><span>01</span>COMMON QUESTIONS</p>
+            <h2 id="faq-answers-title">THE ANSWERS,<br><span class="hot">UP FRONT.</span></h2>
+            <p class="lead">A clear quotation starts with clear questions. These are the ones that shape scope, schedule and price most often.</p>
+            <p>Where an answer depends on your files, quantity, finish or destination, the exact detail is confirmed in your quotation. Nothing on this page replaces that project-specific check.</p>
+            <a class="text-link" href="#/how-it-works">See the six-step process</a>
+          </div>
+
+          <ol class="faq-list">
+            <li class="faq-item reveal">
+              <span class="faq-no" aria-hidden="true">Q.01</span>
+              <div class="faq-body">
+                <h3>How is pricing calculated?</h3>
+                <p>Each quotation is built from the requirements of your project. We review the Gerber or ODB++ files, stack-up, materials, surface finish, quantity, assembly scope, testing and delivery destination, then price the work against that scope. PCB fabrication and assembly are quoted from the same files, so a change to one can be reflected in the other. Where a detail is unclear, we ask before quoting rather than build an assumption into the price.</p>
+              </div>
+            </li>
+            <li class="faq-item reveal" style="--reveal-delay:40ms">
+              <span class="faq-no" aria-hidden="true">Q.02</span>
+              <div class="faq-body">
+                <h3>How long does production take?</h3>
+                <p>Lead time is confirmed in your quotation and depends on board complexity, material availability, assembly scope, order quantity and testing. The schedule begins when the confirmed order is released to production and is tracked against the date in the order confirmation. If a material or engineering issue threatens that date, we tell you as soon as we know and set out the options to recover it.</p>
+              </div>
+            </li>
+            <li class="faq-item reveal" style="--reveal-delay:80ms">
+              <span class="faq-no" aria-hidden="true">Q.03</span>
+              <div class="faq-body">
+                <h3>Can I get a sample before production?</h3>
+                <p>Yes. Sample and prototype builds can be quoted before volume production. Tell us what the sample needs to prove &mdash; bare board, assembled function, test coverage or a specific design change &mdash; and we will define the sample scope, inspection points and price in the quotation. The approved sample becomes the reference for the production order.</p>
+              </div>
+            </li>
+            <li class="faq-item reveal" style="--reveal-delay:120ms">
+              <span class="faq-no" aria-hidden="true">Q.04</span>
+              <div class="faq-body">
+                <h3>How is shipping calculated?</h3>
+                <p>Shipping is quoted separately for your destination and chosen delivery service. The cost depends on the number and weight of packages, the delivery address and the service selected. The shipping method, cost and tracking details are confirmed before dispatch.</p>
+              </div>
+            </li>
+            <li class="faq-item reveal" style="--reveal-delay:160ms">
+              <span class="faq-no" aria-hidden="true">Q.05</span>
+              <div class="faq-body">
+                <h3>Which payment methods do you accept?</h3>
+                <p>Payment methods and terms are confirmed in the quotation or invoice for your order. They depend on your location, the order value and the commercial terms agreed for the project. If your company needs a particular payment method, tell us before the invoice is issued and we will confirm whether it is available.</p>
+              </div>
+            </li>
+            <li class="faq-item reveal" style="--reveal-delay:200ms">
+              <span class="faq-no" aria-hidden="true">Q.06</span>
+              <div class="faq-body">
+                <h3>Can you customize the board and assembly?</h3>
+                <p>Yes. Builds follow your files and specifications: stack-up, materials, copper weight, surface finish, solder mask, silkscreen, component sourcing, assembly and testing. We confirm the requested options against the design and tell you where an alternative would improve manufacturability or yield. Stencils and test fixtures can be included in the quotation where the build requires them, and every substitution is approved by you before use.</p>
+              </div>
+            </li>
+            <li class="faq-item reveal" style="--reveal-delay:240ms">
+              <span class="faq-no" aria-hidden="true">Q.07</span>
+              <div class="faq-body">
+                <h3>How do I confirm my order?</h3>
+                <p>Once you approve the quotation, sample (where applicable), drawings and manufacturing files, we issue an order confirmation with the final specification, quantity, price, lead time, payment terms and shipping details. You confirm that document in writing. Production is released against that confirmation and the terms stated in it.</p>
+              </div>
+            </li>
+            <li class="faq-item reveal" style="--reveal-delay:280ms">
+              <span class="faq-no" aria-hidden="true">Q.08</span>
+              <div class="faq-body">
+                <h3>What files do I need to send?</h3>
+                <p>For PCB fabrication, send Gerber or ODB++ data plus the stack-up and any controlled-impedance requirements. For assembly, add a BOM, pick-and-place files and an assembly drawing. Test specifications, quantity and the target delivery date help us quote accurately. If your package is incomplete, send what you have and we will tell you what is missing.</p>
+              </div>
+            </li>
+            <li class="faq-item reveal" style="--reveal-delay:320ms">
+              <span class="faq-no" aria-hidden="true">Q.09</span>
+              <div class="faq-body">
+                <h3>Can you help with component sourcing?</h3>
+                <p>Yes. We can review your BOM, source components and flag availability or lifecycle risks before the order is confirmed. Where a substitution is needed, we propose it and wait for your approval before use. If you supply some or all components yourself, tell us before quotation so incoming inspection and kitting are included in the scope.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-cta" aria-labelledby="faq-cta-title">
+        <div class="container cta-panel reveal">
+          <div class="cta-copy">
+            <p class="section-kicker"><span>02</span>STILL HAVE A QUESTION?</p>
+            <h2 id="faq-cta-title">STILL UNSURE?<br><span class="hot">ASK US.</span></h2>
+          </div>
+          <div class="cta-side">
+            <p>If your question is not covered here, send the project details you have. We will reply with a clear answer and the next step.</p>
+            <a class="btn btn-primary btn-lg" href="#/contact">Contact us <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================================================================
          ABOUT
          ==================================================================== -->
     <section class="view view-about" id="view-about" data-route="about" aria-labelledby="about-title" hidden>
       <header class="page-hero">
         <div class="container">
-          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>03 / ABOUT IVY</p>
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>05 / ABOUT IVY</p>
           <div class="page-hero-grid">
             <h1 id="about-title" class="reveal" style="--reveal-delay:60ms" tabindex="-1">THE FACTORY<br>BEHIND THE <span class="hot">BOARD.</span></h1>
             <div class="page-hero-side reveal" style="--reveal-delay:120ms">
@@ -4859,7 +5320,7 @@ html.lang-zh .form-intro h2 {
     <section class="view view-contact" id="view-contact" data-route="contact" aria-labelledby="contact-title" hidden>
       <header class="page-hero page-hero-contact">
         <div class="container">
-          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>04 / CONTACT</p>
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>06 / CONTACT</p>
           <div class="page-hero-grid">
             <h1 id="contact-title" class="reveal" style="--reveal-delay:60ms" tabindex="-1">BRING US<br>THE <span class="hot">HARD PART.</span></h1>
             <div class="page-hero-side reveal" style="--reveal-delay:120ms">
@@ -5031,6 +5492,8 @@ html.lang-zh .form-intro h2 {
           <ul>
             <li><a href="#/home">Home</a></li>
             <li><a href="#/products">Products</a></li>
+            <li><a href="#/how-it-works">How It Works</a></li>
+            <li><a href="#/faq">FAQ</a></li>
             <li><a href="#/about">About</a></li>
             <li><a href="#/contact">Contact</a></li>
           </ul>
@@ -5068,7 +5531,7 @@ html.lang-zh .form-intro h2 {
      Language (English / Simplified Chinese)
      ------------------------------------------------------------------------ */
 
-  const I18N_ZH = {"Home":"首页","Products":"产品与能力","About":"关于我们","Contact":"联系我们","Request a quote":"获取报价","Primary":"主导航","Open menu":"打开菜单","Close menu":"关闭菜单","Ivy — home":"Ivy — 首页","Skip to main content":"跳到主要内容","EXPLORE":"快速导航","CAPABILITIES":"制造能力","CONTACT":"联系方式","Precision boards, built under one roof. PCB fabrication, sourcing, SMT assembly and test from Shenzhen.":"立足深圳，一站式打造精密电路板。涵盖 PCB 制板、元器件采购、SMT 贴装与测试。","Fuyong, Bao'an, Shenzhen":"深圳宝安福永","Engineering-led PCB partner":"以工程为主导的 PCB 合作伙伴","© 2026 Ivy PCBA. All rights reserved.":"© 2026 Ivy PCBA。保留所有权利。","PCB / PCBA / SHENZHEN / REV. 2026.12":"PCB / PCBA / 深圳 / 版本 2026.12","PCB fabrication":"PCB 制板","SMT & PCBA assembly":"SMT 与 PCBA 组装","Industrial control":"工业控制","HDI & rigid-flex":"HDI 与刚柔结合板","IVY / PCB & PCBA MANUFACTURING":"IVY / PCB 与 PCBA 制造","SHENZHEN, CN":"中国 · 深圳","EVERY":"每","LAYER":"一层","COUNTS.":"都算数。","Ivy turns demanding designs into reliable boards: PCB fabrication, component sourcing, SMT assembly and functional test — under one roof.":"Ivy 把严苛的设计变成可靠的电路板：PCB 制板、元器件采购、SMT 贴装与功能测试，一站式完成。","Start a project":"启动项目","Explore capabilities":"浏览制造能力","Quality credentials":"质量资质","Certified quality system":"认证质量管理体系","Automotive-grade PCBA":"汽车级 PCBA","Assembly & inspection":"贴装与检验","FIG. 01 / INDUSTRIAL CONTROL":"图 01 / 工业控制","CAPABILITY VIEW":"能力视图","Green PCI industrial control expansion card with a gold edge connector":"带金手指的绿色 PCI 工业控制扩展卡","AUTO SCAN / 03":"自动扫描 / 03","OBJECT / PCI INDUSTRIAL EXPANSION CARD":"对象 / PCI 工业扩展卡","REF. IV-IND-01":"编号 IV-IND-01","Key manufacturing capabilities":"核心制造能力","Max layers":"最大层数","Heavy copper":"厚铜","Laser microvia":"激光微孔","Placement capacity":"贴装产能","L":"层","8":"800","M / day":"万点 / 天","READOUT / 01":"读数 / 01","REV. 2026.12":"版本 2026.12","THE IVY STANDARD":"IVY 标准","GOOD BOARDS ARE ENGINEERED.":"好板，源于工程。","GREAT ONES ARE PROVEN.":"精品，成于验证。","A board is only as reliable as the weakest step between design and delivery.":"从设计到交付，任何薄弱环节都会决定电路板的可靠性。","So we kept the decisive steps under one roof. Fab, sourcing, assembly and test share one production plan, one engineering team and one set of acceptance criteria.":"因此，我们把关键环节集中在同一屋檐下：制板、采购、贴装与测试共享同一生产计划、同一工程团队和同一套验收标准。","That means fewer hand-offs, faster feedback and a clear owner when something needs to change. It is how complex builds become repeatable — and repeatable builds become reliable products.":"这意味着更少的交接、更快的反馈，以及需要变更时明确的责任人。复杂的项目由此变得可复制，可复制的产品才有可靠品质。","Inside the factory":"走进工厂","Manufacturing facility / Fuyong, Shenzhen":"制造基地 / 深圳福永","People across engineering and production":"工程与生产团队员工","Countries served":"服务国家和地区","Products delivered worldwide":"全球交付产品","FROM GERBER TO SHIPPED":"从 GERBER 文件到成品出货","ONE ROOF.":"一站式。","ZERO HAND-OFF GAPS.":"全程零断点。","Four disciplines, sequenced as one production system. Each step hands the next a verified input — not a question mark.":"四项能力串联成一套生产体系。每一步交给下一步的都是经过验证的输入，而不是一个问号。","ENGINEERING REVIEW":"工程评审","Stack-up, DFM, sourcing risks and test strategy are challenged before anything is released.":"叠层、DFM、采购风险与测试策略，在正式投产前逐项把关。","DFM review":"DFM 评审","Stack-up":"叠层设计","BOM risk":"BOM 风险","FABRICATION & SOURCING":"制板与采购","Bare boards built to specification, with verified components sourced and kitted for the build.":"按规格制造裸板，并完成经核实的元器件采购与配套备料。","PCB fab":"PCB 制板","Kitting":"配套备料","Traceability":"全程追溯","ASSEMBLY":"贴装组装","SMT, through-hole, wave, selective and hand soldering under one production plan.":"SMT、通孔、波峰焊、选择性焊接与手工焊接，统一在同一生产计划下。","9 SMT lines":"9 条 SMT 线","4 DIP lines":"4 条 DIP 线","Coating":"三防涂覆","TEST & DELIVERY":"测试与交付","AOI, X-ray, electrical and functional test close the loop before packing and shipment.":"AOI、X 射线、电气测试与功能测试，在包装出货前完成闭环。","SPI / AOI":"SPI / AOI","X-ray":"X 射线","ICT / FCT":"ICT / FCT","BUILT FOR THE CONDITIONS":"为严苛工况而生","ONE STANDARD.":"同一套标准。","FOUR KINDS OF PRESSURE.":"四类极限考验。","The same discipline, tuned to what your product has to survive: heat, signal loss, miniaturisation or time.":"同样的严谨，针对产品必须承受的考验分别调校：高温、信号损耗、小型化或时间。","Industry applications":"行业应用","INDUSTRIAL CONTROL":"工业控制","Heavy copper. Wide temperature. Long life.":"厚铜。宽温。长寿命。","COMMUNICATIONS & IOT":"通信与物联网","Controlled impedance. Dense RF. Reliable links.":"受控阻抗。高密度射频。稳定连接。","CONSUMER & AUDIO":"消费电子与音频","Fine-pitch SMT. Fast NPI. Volume ramp.":"细间距 SMT。快速 NPI。量产爬坡。","HDI & RIGID-FLEX":"HDI 与刚柔结合板","Tighter routing. Fewer connectors. Smaller boards.":"更密的布线。更少的连接器。更小的板型。","PCI industrial control expansion card":"PCI 工业控制扩展卡","FIG. 02 / INDUSTRIAL CONTROL":"图 02 / 工业控制","BUILT FOR THE FACTORY FLOOR.":"为车间而生。","PLCs, servo drives, VFDs and gateways designed for heat, vibration and a 10+ year service life.":"面向 PLC、伺服驱动器、变频器与网关，耐受高温、振动，使用寿命 10 年以上。","PLCs, servo drives, VFDs and gateways built for heat, vibration and a 10+ year service life.":"专为 PLC、伺服驱动器、变频器与网关打造，耐受高温、振动，使用寿命 10 年以上。","Up to 12 oz":"最高 12 oz","Up to 32 L":"最高 32 层","Operating range":"工作温度范围","-40 to +125 °C":"-40 至 +125 °C","Lifecycle support":"生命周期支持","10+ years":"10 年以上","See industrial capabilities":"查看工业控制能力","STM32 and GSM IoT communications circuit board":"STM32 与 GSM 物联网通信电路板","FIG. 03 / COMMUNICATIONS & IOT":"图 03 / 通信与物联网","GOOD SIGNALS TRAVEL THROUGH GOOD LAYERS.":"好信号，源自好叠层。","Low-loss hybrids, controlled impedance and dense RF routing for cellular, IoT and high-speed links.":"低损耗混压材料、受控阻抗与高密度射频布线，服务蜂窝通信、物联网与高速链路。","Impedance control":"阻抗控制","Backplanes":"背板","Rigid-flex":"刚柔结合板","See connected capabilities":"查看通信互联能力","Red StarHub smart home hub printed circuit board":"红色 StarHub 智能家居中枢电路板","FIG. 04 / CONSUMER & AUDIO":"图 04 / 消费电子与音频","FROM FIRST ARTICLE TO FULL RAMP.":"从首件试产到全面量产。","High-density boards and quick volume ramps for audio, smart-home and compact connected devices.":"面向音频、智能家居与紧凑型互联设备的高密度电路板与快速量产爬坡。","Miniaturised assembly":"微型化贴装","Any-layer HDI":"任意层 HDI","NPI prototype":"NPI 样机","5 working days":"5 个工作日","See consumer capabilities":"查看消费电子能力","Five-up rigid-flex circuit board panel":"五连片刚柔结合电路板拼板","FIG. 05 / HDI & RIGID-FLEX":"图 05 / HDI 与刚柔结合板","WHEN SPACE IS THE SPECIFICATION.":"当空间就是设计规格。","HDI and rigid-flex for designs where every millimetre and every board-to-board connection counts.":"HDI 与刚柔结合板，专为每一毫米、每一处板间连接都至关重要的设计而生。","Min line / space":"最小线宽 / 线距","Up to 8 L":"最高 8 层","Min thickness":"最小板厚","See HDI & rigid-flex":"查看 HDI 与刚柔结合板","PROOF, NOT PROMISES":"用实证，不靠承诺","DOUBT IS EXPENSIVE.":"疑虑代价高昂。","INSPECTION ISN'T.":"检验并不昂贵。","Every board passes independent checks for placement, solder, connectivity and function. We would rather find the problem than let your customer find it.":"每块电路板都要经过贴装、焊接、连通性与功能的独立检验。与其让问题流向你的客户，不如由我们先发现。","AOI COVERAGE":"AOI 覆盖","Inline 3D inspection after every reflow, on every SMT line.":"每条 SMT 线、每次回流焊后，均进行在线 3D 检测。","STAGE":"个阶段","ELECTRICAL PROOF":"电气验证","Flying probe or ICT, followed by functional test on custom fixtures.":"先以飞针或 ICT 测试，再通过定制治具完成功能测试。","LOT TRACEABILITY":"批次追溯","Material records, test reports and digital photo archives for every shipment.":"每批出货均配有物料记录、测试报告与电子影像档案。","See the seven quality gates":"查看七道质量关口","Technician monitoring an SMT production line":"技术人员监控 SMT 生产线","FIG. 06 / SMT FLOOR":"图 06 / SMT 车间","REAL LINE. REAL CHECK.":"真实产线。实测实检。","START A CONVERSATION":"开启沟通","HAVE A BOARD IN MIND?":"已有电路板构想？","LET'S MAKE IT REAL.":"把它变为现实。","Send the Gerber, the BOM, or just the idea. We will come back with the right questions and a clear path to build.":"发来 Gerber、BOM，或只是一个想法。我们会带着关键问题回应，并给出清晰的制造路径。","02 / PRODUCTS & CAPABILITIES":"02 / 产品与能力","EVERY CRITICAL STEP.":"每一步都关键。","From first Gerber to serialised, tested product, Ivy keeps fabrication, sourcing, assembly and verification on one production ticket — so nothing gets lost between suppliers.":"从首份 Gerber 文件到带序列号、经测试的成品，Ivy 把制板、采购、贴装与验证纳入同一张生产工单，不让任何环节在供应商之间遗失。","Talk through your build":"聊聊你的项目需求","CAPABILITY INDEX":"能力索引","CHOOSE YOUR":"选择","BUILD PATH.":"制造路径。","Filter capabilities by type":"按类型筛选能力","All":"全部","Manufacturing":"制造能力","Industry solutions":"行业方案","Showing 6 of 6 capabilities":"显示全部 6 项能力","CAP-01 / FAB":"CAP-01 / 制板","CAP-02 / SMT":"CAP-02 / SMT","CAP-03 / HDI":"CAP-03 / HDI","CORE":"核心","INDUSTRY":"行业","ADVANCED":"进阶工艺","IND-01 / INDUSTRIAL":"IND-01 / 工业控制","IND-02 / CONNECTED":"IND-02 / 通信互联","IND-03 / CONSUMER":"IND-03 / 消费电子","High-density green PCB with surface-mount components":"带有表面贴装元件的高密度绿色 PCB","PCB FABRICATION":"PCB 制板","Bare boards built to your stack-up — from quick-turn prototypes to complex multilayer production.":"按你的叠层方案制造裸板，从快速打样到复杂多层板量产。","LAYERS":"层数","COPPER":"铜厚","FINISHES":"表面处理","ENIG · HASL · OSP":"沉金 · 喷锡 · OSP","SMT production line with solder paste printer and placement machines":"配备锡膏印刷机与贴片机的 SMT 生产线","PCBA ASSEMBLY":"PCBA 贴装组装","High-speed and flexible placement, through-hole soldering, coating and full turnkey build.":"高速灵活贴装、通孔焊接、三防涂覆与全流程交钥匙组装。","CAPACITY":"产能","8M placements / day":"800 万点 / 天","8M / day":"800 万点 / 天","MIN PASSIVE":"最小无源器件","9 SMT · 4 DIP":"9 条 SMT · 4 条 DIP","Industrial control PCI expansion card":"工业控制 PCI 扩展卡","RANGE":"工作范围","ISOLATION":"隔离耐压","4 kV HiPot":"4 kV 耐压","STANDARD":"标准","RF-aware layout and controlled impedance for cellular, LoRa, BLE and high-speed links.":"面向蜂窝通信、LoRa、BLE 与高速链路的射频优化布局和受控阻抗设计。","IMPEDANCE":"阻抗","MICROVIA":"微孔","BACKPLANES":"背板","AudioScape amplifier circuit board with large capacitors":"带有大容量电容的 AudioScape 功放电路板","High-density boards and quick ramps for audio, smart-home and compact connected devices.":"面向音频、智能家居与紧凑型互联设备的高密度电路板与快速扩产。","FLEX":"柔性板","3+N+3 any-layer":"3+N+3 任意层","Rigid-flex to 8 L":"刚柔结合最高 8 层","5-day prototype":"5 天打样","Fine-pitch interconnect for designs with no room to waste — fewer connectors, smaller boards.":"面向寸土必争的设计：细间距互连，更少连接器，更小电路板。","MIN L / S":"最小线宽 / 线距","75 µm laser":"75 µm 激光","Quality standard":"质量标准","LINES":"产线","RIGID-FLEX":"刚柔结合","Ratings shown are maximum in-house capabilities. Your stack-up, tolerances and test plan are confirmed during engineering review.":"所列参数为厂内最大能力。你的叠层、公差与测试方案将在工程评审中最终确认。","CAPABILITY LEDGER":"能力清单","NUMBERS,":"用数字，","NOT ADJECTIVES.":"不用形容词。","A selected snapshot of what the floor can hold. Use it to frame your design; we will confirm the exact process window against your files.":"以下是产线能力精选概览，供你勾勒设计边界；具体工艺窗口将依据你的文件逐一确认。","Selected Ivy PCB and PCBA manufacturing capabilities":"Ivy PCB 与 PCBA 制造能力精选","Parameter":"参数","Capability":"能力","Application note":"应用说明","Max layer count":"最大层数","High-layer backplanes and dense multilayer builds.":"高层数背板与高密度多层板制造。","High-current power stages and industrial designs.":"大电流功率级与工业设计。","Fine-pitch routing and compact modules.":"细间距布线与紧凑型模块。","Any-layer HDI, stacked and staggered vias.":"任意层 HDI，叠孔与错孔设计。","Polyimide flex between FR-4 rigid sections.":"FR-4 刚性区之间的聚酰亚胺柔性连接。","Component placement":"元件贴装","Miniaturised passive assembly at volume.":"微型无源器件的规模化贴装。","SMT / DIP lines":"SMT / DIP 产线","High-speed SMT and through-hole capacity.":"高速 SMT 与通孔插装产能。","TDR-verified on controlled-impedance lots.":"受控阻抗批次均经 TDR 验证。","Inspection and acceptance criteria by build class.":"按产品等级执行检验与验收标准。","ENGINEERING-LED, NOT ORDER-TAKING":"以工程为主导，而非被动接单","A BETTER DFM NOTE ANSWERS “HOW” — NOT JUST “NO.”":"不止说“不行”，更回答“怎么做”。","Our engineers think in cost and yield, not only rule checks. A small rotation, a layer swap or a smarter panel can change the whole build. Bring the constraint; we will work the trade-off with you.":"我们的工程师不仅看规则检查，更会从成本与良率出发思考。一次小幅旋转、一次层序调整或更聪明的拼板，都可能改变整个项目。把限制条件带来，我们与你一起权衡。","24 h":"24 小时","5 days":"5 天","DFM report":"DFM 报告","Talk through your stack-up":"聊聊你的叠层方案","YOUR SPEC. OUR FLOOR.":"你的规格，我们的产线。","DON'T SEE YOUR":"没找到你的","EXACT BUILD?":"具体工艺？","Most projects start as a question. Send the non-standard part — the heavy copper, the tight pitch, the impossible deadline — and let us scope it.":"大多数项目都始于一个问题。把非标的部分发来——厚铜、细间距、看似不可能的交付期——让我们来评估范围。","03 / ABOUT IVY":"03 / 关于 IVY","THE FACTORY":"每一块电路板","BEHIND THE":"背后是","BOARD.":"这家工厂。","Ivy is an engineering-led PCB and PCBA manufacturer in Shenzhen. We started with components, learned fabrication, added assembly, and kept tightening every step in between.":"Ivy 是一家立足深圳、以工程为主导的 PCB 与 PCBA 制造商。我们从元器件起步，学习制板，继而掌握贴装，并持续打磨其中的每一个环节。","Meet the team behind the build":"认识为你制造电路板的团队","Ivy SMT production line with GKG solder paste printer and Yamaha placement machines":"配有 GKG 锡膏印刷机与 Yamaha 贴片机的 Ivy SMT 生产线","FIG. 01 / SMT PRODUCTION FLOOR":"图 01 / SMT 生产车间","FUYONG, SHENZHEN / 45,000 M²":"深圳福永 / 45,000 M²","Ivy at a glance":"Ivy 概览","Facility":"厂房面积","People":"员工人数","Customers served":"服务客户","Countries":"国家和地区","THE ROAD HERE":"成长之路","FROM 12 PEOPLE":"从 12 人起步","TO A GLOBAL":"走向","DELIVERY FLOOR.":"全球交付。","Growth was not a straight line. It was capability stacked on capability — until the critical chain could be owned in-house.":"成长从来不是一条直线，而是能力叠加能力，直到关键链条全部自主掌控。","We began by supplying the components other factories needed. Then we built the boards. Then we placed the components, inspected the joints, tested the product and shipped the finished units. Each step made the next one more controllable.":"我们从供应其他工厂所需的元器件起步，随后自己制造电路板，再完成元件贴装、焊点检测、产品测试与成品出货。每一步，都让下一步更可控。","Today, one team carries your project from bare board to finished assembly.":"今天，同一支团队把你的项目从裸板一路负责到成品组件交付。","ORIGIN / COMPONENTS":"起点 / 元器件","Components first.":"从元器件做起。","Ivy started in Bao'an, Shenzhen as an electronic components distributor with a 12-person team, supplying passive and active parts to local manufacturers.":"Ivy 起源于深圳宝安，最初只是一支 12 人的电子元器件分销团队，为本地制造商供应无源与有源器件。","EXPANSION / BARE BOARD":"拓展 / 裸板制造","Into PCB fabrication.":"进入 PCB 制板领域。","We invested in a first fabrication line and began producing double-sided and 4-layer boards for industrial control and consumer electronics customers.":"我们投资建成首条制板线，开始为工业控制与消费电子客户生产双面板和四层板。","CAPABILITY / ASSEMBLY":"能力 / 贴装组装","SMT, end to end.":"SMT 全流程贯通。","Our first SMT line with Yamaha placement equipment opened the door to full turnkey PCBA — from bare board and component sourcing to finished assemblies.":"首条配备 Yamaha 贴片设备的 SMT 产线，让我们迈入全流程交钥匙 PCBA——从裸板、元器件采购到成品组件。","SCALE / NEW FACILITY":"扩张 / 新基地","A bigger floor.":"更大的制造基地。","We relocated to a 45,000 m² facility in Fuyong, Shenzhen, achieved ISO 9001 certification and expanded to six SMT lines with ASM SIPLACE equipment.":"我们迁入深圳福永 45,000 m² 的新基地，取得 ISO 9001 认证，并扩展为六条配备 ASM SIPLACE 设备的 SMT 产线。","STANDARD / QUALIFICATION":"标准 / 资质认证","Quality at scale.":"规模化品质管理。","UL 796 recognition for PCB fabrication and IATF 16949 certification for automotive-grade PCBA followed. We began serving tier-one automotive suppliers.":"随后，我们取得 PCB 制造的 UL 796 认可与汽车级 PCBA 的 IATF 16949 认证，并开始服务一级汽车供应商。","TODAY / GLOBAL DELIVERY":"今天 / 全球交付","Built for the long run.":"为长期合作而建。","150,000+ customers across 60+ countries; 500,000+ products delivered. Today: nine SMT lines, four DIP lines, 600+ employees and 8M placements per day.":"服务 60 多个国家和地区的 150,000+ 客户，累计交付 500,000+ 件产品。今天，我们拥有 9 条 SMT 线、4 条 DIP 线、600+ 名员工，日贴装产能达 800 万点。","OPERATING PRINCIPLES":"经营原则","WHAT WE REFUSE":"有些事，我们","TO OUTSOURCE.":"绝不外包。","Equipment can be bought. These four habits are built by the people who use it every day.":"设备可以买到，但这四种习惯，是由每天使用设备的人一点一滴养成的。","QUALITY FIRST":"质量第一","Every board is inspected, tested and verified. IPC Class 2/3, 100% AOI across SMT lines and full traceability on every shipment.":"每块电路板都经过检验、测试与验证：符合 IPC 2/3 级标准，SMT 全线 100% AOI，每批出货全程可追溯。","DIRECT FROM THE FACTORY":"工厂直供","We are the manufacturer. No middlemen, no hidden mark-ups: one team owns quality from raw material to finished product.":"我们就是制造商。没有中间商，没有隐性加价：同一支团队对从原材料到成品的质量全程负责。","CUSTOMER PARTNERSHIP":"客户伙伴关系","We work as an extension of your engineering team — free DFM reviews, collaborative problem-solving and direct access to the people building your board.":"我们是你工程团队的延伸：免费 DFM 评审、协同解决问题，并可直接对接真正制造你电路板的人。","CONTINUOUS INNOVATION":"持续创新","ASM SIPLACE, Koh Young 3D SPI, Omron 3D AOI and automated test keep our lines ready for the next package, the next pitch and the next product.":"ASM SIPLACE、Koh Young 3D SPI、欧姆龙 3D AOI 与自动化测试，让产线随时迎接下一种封装、下一个间距和下一代产品。","THE QUALITY WALL":"质量之墙","SEVEN GATES.":"七道关口。","ZERO EXCUSES.":"零借口。","A defect should never travel further than the station that found it. These are the checks that stand between the line and your shipment.":"缺陷绝不该越过发现它的工站。以下这些检验，就守在产线与你的出货之间。","INCOMING QC":"来料检验","Bare boards and components checked for dimensions, condition and solderability.":"检查裸板与元器件的外形尺寸、状态与可焊性。","3D SOLDER PASTE INSPECTION":"3D 锡膏检测","Paste volume, height, area and alignment measured after printing.":"印刷后测量锡膏的体积、高度、面积与对位精度。","3D AUTOMATED OPTICAL INSPECTION":"3D 自动光学检测","Presence, polarity, alignment and solder joints checked after reflow.":"回流焊后检查元件有无、极性、对位与焊点质量。","X-RAY INSPECTION":"X 射线检测","Hidden BGA, QFN and bottom-terminated joints examined for voids, bridging and ball shape.":"检查隐藏的 BGA、QFN 与底部端子焊点，识别空洞、桥连与锡球形态异常。","ELECTRICAL TEST":"电气测试","Flying probe or ICT checks opens, shorts, values, orientation and connectivity.":"以飞针或 ICT 检测开路、短路、器件数值、极性与连通性。","FUNCTIONAL TEST":"功能测试","Custom fixtures and scripts validate your product under real operating conditions.":"定制治具与测试脚本，在真实工作条件下验证你的产品。","FINAL QC & OQC":"最终检验与出货检验","IPC-A-610 visual criteria, serialisation, packaging and documentation checked before release.":"依据 IPC-A-610 目检标准，出货前核查序列号、包装与随附文件。","Technician monitoring an automated optical inspection machine":"技术人员监控自动光学检测设备","FIG. 02 / AOI STATION":"图 02 / AOI 工站","EVERY BOARD. EVERY SHIFT.":"每块板。每个班次。","Traceability note":"追溯说明","TRACEABILITY / BY DESIGN":"可追溯 / 源于设计","Every board is serialised and tracked through production. Digital photo archives, test reports and material certificates travel with the shipment.":"每块电路板都有序列号并全程跟踪。电子影像档案、测试报告与材料证明随货同行。","REGISTERED & AUDITED":"注册与审核","THE PAPER TRAIL":"完整文件链","TO BACK IT UP.":"为每批交付背书。","Qualification is a starting point, not a wall decoration. Ask for the scope and current certificate for your program.":"资质只是起点，不是墙上的摆设。欢迎索取适用于你项目的认证范围与现行证书。","QMS":"质量体系","Quality management system across PCB fabrication, assembly and test.":"覆盖 PCB 制板、贴装与测试的质量管理体系。","AUTO":"汽车级","Automotive-grade PCB and PCBA, with PPAP and IMDS documentation.":"汽车级 PCB 与 PCBA，可提供 PPAP 与 IMDS 文件。","EMS":"环境体系","Environmental management across the Fuyong manufacturing facility.":"覆盖福永制造基地的环境管理体系。","PCB SAFETY":"PCB 安全","Recognized PCB fabrication · UL file E354321.":"获认可的 PCB 制造 · UL 档案号 E354321。","SUBSTANCES":"有害物质","Restricted-substance compliance with material declarations available.":"符合有害物质限制要求，可提供材料声明。","CLASS":"等级","Production and inspection to IPC-A-600, IPC-6012, IPC-A-610 and J-STD-001.":"依据 IPC-A-600、IPC-6012、IPC-A-610 与 J-STD-001 进行生产与检验。","Certificate scope, validity and project-specific documentation are confirmed during supplier onboarding.":"证书范围、有效期及项目所需文件，将在供应商导入阶段确认。","WORK WITH THE PEOPLE WHO BUILD IT":"与亲手制造的人直接合作","SEEN HOW WE WORK?":"看过我们的做法？","SHOW US WHAT YOU'RE BUILDING.":"说说你在造什么。","Bring the stack-up, the awkward BOM or the design that keeps failing EMC. We will put the right engineer on it.":"把叠层方案、棘手 BOM，或屡屡卡在 EMC 的设计发来，我们会安排合适的工程师跟进。","Start a conversation":"开始沟通","04 / CONTACT":"04 / 联系我们","BRING US":"把难题","THE":"交给","HARD PART.":"我们。","Tell us what you are building, how many you need and what has to be true when it ships. We will start with the engineering.":"告诉我们你在做什么产品、需要多少数量，以及出货时必须满足哪些要求。我们会从工程角度开始。","LOCATION":"位置","Fuyong, Bao'an District, Shenzhen, China":"中国深圳市宝安区福永","Request for quote":"询价请求","PROJECT BRIEF":"项目需求简报","GIVE US THE":"请提供","USEFUL DETAILS.":"关键细节。","Fields marked":"标有","are required. Share the essentials and our engineering team will reply by email.":"的字段为必填项。请告诉我们关键需求，我们的工程团队会通过邮件回复。","Please check the highlighted fields.":"请检查标出的字段。","WHO ARE YOU?":"你是谁？","Name":"姓名","Company / team":"公司 / 团队","Work email":"工作邮箱","Phone / messaging":"电话 / 即时通讯","optional":"选填","Project type":"项目类型","Estimated quantity":"预计数量","Target delivery":"目标交付时间","Project notes":"项目备注","FILES":"文件","WHAT ARE YOU BUILDING?":"你在打造什么？","Select the closest fit":"选择最接近的选项","PCBA assembly":"PCBA 贴装组装","Communications & IoT":"通信与物联网","Consumer electronics & audio":"消费电子与音频","Not sure yet / something else":"还不确定 / 其他","Alex Morgan":"王小明","Northstar Systems":"北辰科技","alex@company.com":"wang@company.com","+1 555 014 8220":"+86 138 0000 0000","e.g. 500":"例如 500","e.g. 15 Jan 2027":"例如 2027-01-15","Layers, materials, finish, testing, files available, and what success looks like.":"层数、材料、表面处理、测试要求、已有文件，以及你认为怎样才算成功。","Tell us what you're building and what you need. Technical detail is more useful than a polished paragraph.":"告诉我们你在做什么产品、需要什么。具体的技术细节比漂亮的措辞更有用。","Gerber / ODB++, BOM and pick-and-place data are helpful. This form cannot attach files — mention what you have in the notes.":"Gerber / ODB++、BOM 与贴片坐标数据会很有帮助。此表单无法上传附件——请在备注中说明你已有的资料。","Send inquiry":"发送询盘","Your details are used only to respond to this inquiry.":"您的信息仅用于回复本次询盘。","RECEIVED":"已收到","INQUIRY CONFIRMATION":"询盘确认","YOUR INQUIRY IS":"您的询盘已","WITH OUR TEAM.":"送达我们的团队。","Thank you — your inquiry has been received. Our team will review your brief and reply by email. Keep a copy of your summary below for your records.":"感谢您——您的询盘已收到。我们的团队会审阅您的需求简报并通过邮件回复。您可以保存下方摘要作为记录。","Copy summary":"复制摘要","Download .txt":"下载 .txt","Edit brief":"修改简报","Helpful information":"实用信息","CHECKLIST / RFQ-01":"核对清单 / RFQ-01","WHAT SPEEDS UP A QUOTE":"怎样更快拿到报价","Stack-up & dimensions":"叠层与尺寸","Layers, material, thickness, copper weight, impedance.":"层数、材料、板厚、铜厚、阻抗。","Gerber or ODB++":"Gerber 或 ODB++","Plus BOM and pick-and-place files if assembly is in scope.":"如果包含贴装，还需 BOM 与贴片坐标文件。","Quantity & target date":"数量与目标交期","Prototype, pilot or production volume; when it has to land.":"打样、小批量还是量产数量；以及必须交付的时间。","Test & compliance":"测试与合规","AOI, X-ray, ICT, FCT, IPC class, reporting or certification needs.":"AOI、X 射线、ICT、FCT、IPC 等级，以及报告或认证需求。","BASE / CN-44":"基地 / CN-44","WHERE WE BUILD":"我们的制造基地","Fuyong, Bao'an District":"中国深圳","Shenzhen, China":"宝安区福永","45,000 m² manufacturing facility":"45,000 m² 制造基地","PCB fabrication · SMT · DIP · test":"PCB 制板 · SMT · DIP · 测试","NOTE / INQUIRY":"说明 / 询盘","HOW THIS FORM WORKS":"此表单如何工作","When you send this form, your inquiry is delivered to the Ivy engineering team by email and recorded in our inquiry register.":"提交此表单后，您的询盘会通过邮件送达 Ivy 工程团队，并记录到我们的询盘登记中。","We only use the details you submit to respond to your request.":"我们只会使用您提交的信息来回复您的需求。","Please tell us a little about your project.":"请简单介绍一下您的项目需求。","IVY PCBA — INQUIRY SUMMARY":"IVY PCBA — 询盘摘要","STATUS: RECEIVED — SENT TO THE IVY TEAM":"状态：已收到 — 已发送至 IVY 团队","This inquiry was sent from the Ivy PCBA website.":"本询盘已通过 Ivy PCBA 网站发送。","Sending your inquiry…":"正在发送询盘…","Thank you — your inquiry has been received.":"感谢您——您的询盘已收到。","Your inquiry was recorded, but the email notification could not be confirmed. Please try again or contact our team directly.":"您的询盘已登记，但邮件通知尚未确认送达。请重试或直接联系我们的团队。","We couldn't deliver your inquiry right now. Please check your connection and try again.":"目前无法送达您的询盘。请检查网络连接后重试。","Showing {visible} of {total} capabilities":"显示 {visible} / {total} 项能力","Please enter your name (at least 2 characters).":"请输入姓名（至少 2 个字符）。","Enter a valid work email, like name@company.com.":"请输入有效的工作邮箱，例如 name@company.com。","Use digits, spaces or a country code (7–20 characters).":"请使用数字、空格或国家区号（7–20 个字符）。","Enter a whole number greater than zero.":"请输入大于零的整数。","Not provided":"未填写","Prepared":"生成时间","Prepared: {value}":"生成时间：{value}","Name: {value}":"姓名：{value}","Company / team: {value}":"公司 / 团队：{value}","Work email: {value}":"工作邮箱：{value}","Phone / messaging: {value}":"电话 / 即时通讯：{value}","PROJECT":"项目信息","Project type: {value}":"项目类型：{value}","Estimated quantity: {value}":"预计数量：{value}","Target delivery: {value}":"目标交付时间：{value}","NOTES":"备注","Summary copied to clipboard.":"摘要已复制到剪贴板。","Clipboard access was blocked. Use Download .txt instead.":"剪贴板访问被阻止，请改用“下载 .txt”。","Summary downloaded as ivy-rfq-summary.txt.":"摘要已下载为 ivy-rfq-summary.txt。"};
+  const I18N_ZH = {"Home":"首页","Products":"产品与能力","How It Works":"合作流程","FAQ":"常见问题","About":"关于我们","Contact":"联系我们","Request a quote":"获取报价","Get a Quote":"获取报价","Contact us":"联系我们","Primary":"主导航","Open menu":"打开菜单","Close menu":"关闭菜单","Ivy — home":"Ivy — 首页","Skip to main content":"跳到主要内容","EXPLORE":"快速导航","CAPABILITIES":"制造能力","CONTACT":"联系方式","Precision boards, built under one roof. PCB fabrication, sourcing, SMT assembly and test from Shenzhen.":"立足深圳，一站式打造精密电路板。涵盖 PCB 制板、元器件采购、SMT 贴装与测试。","Fuyong, Bao'an, Shenzhen":"深圳宝安福永","Engineering-led PCB partner":"以工程为主导的 PCB 合作伙伴","© 2026 Ivy PCBA. All rights reserved.":"© 2026 Ivy PCBA。保留所有权利。","PCB / PCBA / SHENZHEN / REV. 2026.12":"PCB / PCBA / 深圳 / 版本 2026.12","PCB fabrication":"PCB 制板","SMT & PCBA assembly":"SMT 与 PCBA 组装","Industrial control":"工业控制","HDI & rigid-flex":"HDI 与刚柔结合板","IVY / PCB & PCBA MANUFACTURING":"IVY / PCB 与 PCBA 制造","SHENZHEN, CN":"中国 · 深圳","EVERY":"每","LAYER":"一层","COUNTS.":"都算数。","Ivy turns demanding designs into reliable boards: PCB fabrication, component sourcing, SMT assembly and functional test — under one roof.":"Ivy 把严苛的设计变成可靠的电路板：PCB 制板、元器件采购、SMT 贴装与功能测试，一站式完成。","Start a project":"启动项目","Explore capabilities":"浏览制造能力","Quality credentials":"质量资质","Certified quality system":"认证质量管理体系","Automotive-grade PCBA":"汽车级 PCBA","Assembly & inspection":"贴装与检验","FIG. 01 / INDUSTRIAL CONTROL":"图 01 / 工业控制","CAPABILITY VIEW":"能力视图","Green PCI industrial control expansion card with a gold edge connector":"带金手指的绿色 PCI 工业控制扩展卡","AUTO SCAN / 03":"自动扫描 / 03","OBJECT / PCI INDUSTRIAL EXPANSION CARD":"对象 / PCI 工业扩展卡","REF. IV-IND-01":"编号 IV-IND-01","Key manufacturing capabilities":"核心制造能力","Max layers":"最大层数","Heavy copper":"厚铜","Laser microvia":"激光微孔","Placement capacity":"贴装产能","L":"层","8":"800","M / day":"万点 / 天","READOUT / 01":"读数 / 01","REV. 2026.12":"版本 2026.12","THE IVY STANDARD":"IVY 标准","GOOD BOARDS ARE ENGINEERED.":"好板，源于工程。","GREAT ONES ARE PROVEN.":"精品，成于验证。","A board is only as reliable as the weakest step between design and delivery.":"从设计到交付，任何薄弱环节都会决定电路板的可靠性。","So we kept the decisive steps under one roof. Fab, sourcing, assembly and test share one production plan, one engineering team and one set of acceptance criteria.":"因此，我们把关键环节集中在同一屋檐下：制板、采购、贴装与测试共享同一生产计划、同一工程团队和同一套验收标准。","That means fewer hand-offs, faster feedback and a clear owner when something needs to change. It is how complex builds become repeatable — and repeatable builds become reliable products.":"这意味着更少的交接、更快的反馈，以及需要变更时明确的责任人。复杂的项目由此变得可复制，可复制的产品才有可靠品质。","Inside the factory":"走进工厂","Manufacturing facility / Fuyong, Shenzhen":"制造基地 / 深圳福永","People across engineering and production":"工程与生产团队员工","Countries served":"服务国家和地区","Products delivered worldwide":"全球交付产品","FROM GERBER TO SHIPPED":"从 GERBER 文件到成品出货","ONE ROOF.":"一站式。","ZERO HAND-OFF GAPS.":"全程零断点。","Four disciplines, sequenced as one production system. Each step hands the next a verified input — not a question mark.":"四项能力串联成一套生产体系。每一步交给下一步的都是经过验证的输入，而不是一个问号。","ENGINEERING REVIEW":"工程评审","Stack-up, DFM, sourcing risks and test strategy are challenged before anything is released.":"叠层、DFM、采购风险与测试策略，在正式投产前逐项把关。","DFM review":"DFM 评审","Stack-up":"叠层设计","BOM risk":"BOM 风险","FABRICATION & SOURCING":"制板与采购","Bare boards built to specification, with verified components sourced and kitted for the build.":"按规格制造裸板，并完成经核实的元器件采购与配套备料。","PCB fab":"PCB 制板","Kitting":"配套备料","Traceability":"全程追溯","ASSEMBLY":"贴装组装","SMT, through-hole, wave, selective and hand soldering under one production plan.":"SMT、通孔、波峰焊、选择性焊接与手工焊接，统一在同一生产计划下。","9 SMT lines":"9 条 SMT 线","4 DIP lines":"4 条 DIP 线","Coating":"三防涂覆","TEST & DELIVERY":"测试与交付","AOI, X-ray, electrical and functional test close the loop before packing and shipment.":"AOI、X 射线、电气测试与功能测试，在包装出货前完成闭环。","SPI / AOI":"SPI / AOI","X-ray":"X 射线","ICT / FCT":"ICT / FCT","BUILT FOR THE CONDITIONS":"为严苛工况而生","ONE STANDARD.":"同一套标准。","FOUR KINDS OF PRESSURE.":"四类极限考验。","The same discipline, tuned to what your product has to survive: heat, signal loss, miniaturisation or time.":"同样的严谨，针对产品必须承受的考验分别调校：高温、信号损耗、小型化或时间。","Industry applications":"行业应用","INDUSTRIAL CONTROL":"工业控制","Heavy copper. Wide temperature. Long life.":"厚铜。宽温。长寿命。","COMMUNICATIONS & IOT":"通信与物联网","Controlled impedance. Dense RF. Reliable links.":"受控阻抗。高密度射频。稳定连接。","CONSUMER & AUDIO":"消费电子与音频","Fine-pitch SMT. Fast NPI. Volume ramp.":"细间距 SMT。快速 NPI。量产爬坡。","HDI & RIGID-FLEX":"HDI 与刚柔结合板","Tighter routing. Fewer connectors. Smaller boards.":"更密的布线。更少的连接器。更小的板型。","PCI industrial control expansion card":"PCI 工业控制扩展卡","FIG. 02 / INDUSTRIAL CONTROL":"图 02 / 工业控制","BUILT FOR THE FACTORY FLOOR.":"为车间而生。","PLCs, servo drives, VFDs and gateways designed for heat, vibration and a 10+ year service life.":"面向 PLC、伺服驱动器、变频器与网关，耐受高温、振动，使用寿命 10 年以上。","PLCs, servo drives, VFDs and gateways built for heat, vibration and a 10+ year service life.":"专为 PLC、伺服驱动器、变频器与网关打造，耐受高温、振动，使用寿命 10 年以上。","Up to 12 oz":"最高 12 oz","Up to 32 L":"最高 32 层","Operating range":"工作温度范围","-40 to +125 °C":"-40 至 +125 °C","Lifecycle support":"生命周期支持","10+ years":"10 年以上","See industrial capabilities":"查看工业控制能力","STM32 and GSM IoT communications circuit board":"STM32 与 GSM 物联网通信电路板","FIG. 03 / COMMUNICATIONS & IOT":"图 03 / 通信与物联网","GOOD SIGNALS TRAVEL THROUGH GOOD LAYERS.":"好信号，源自好叠层。","Low-loss hybrids, controlled impedance and dense RF routing for cellular, IoT and high-speed links.":"低损耗混压材料、受控阻抗与高密度射频布线，服务蜂窝通信、物联网与高速链路。","Impedance control":"阻抗控制","Backplanes":"背板","Rigid-flex":"刚柔结合板","See connected capabilities":"查看通信互联能力","Red StarHub smart home hub printed circuit board":"红色 StarHub 智能家居中枢电路板","FIG. 04 / CONSUMER & AUDIO":"图 04 / 消费电子与音频","FROM FIRST ARTICLE TO FULL RAMP.":"从首件试产到全面量产。","High-density boards and quick volume ramps for audio, smart-home and compact connected devices.":"面向音频、智能家居与紧凑型互联设备的高密度电路板与快速量产爬坡。","Miniaturised assembly":"微型化贴装","Any-layer HDI":"任意层 HDI","NPI prototype":"NPI 样机","5 working days":"5 个工作日","See consumer capabilities":"查看消费电子能力","Five-up rigid-flex circuit board panel":"五连片刚柔结合电路板拼板","FIG. 05 / HDI & RIGID-FLEX":"图 05 / HDI 与刚柔结合板","WHEN SPACE IS THE SPECIFICATION.":"当空间就是设计规格。","HDI and rigid-flex for designs where every millimetre and every board-to-board connection counts.":"HDI 与刚柔结合板，专为每一毫米、每一处板间连接都至关重要的设计而生。","Min line / space":"最小线宽 / 线距","Up to 8 L":"最高 8 层","Min thickness":"最小板厚","See HDI & rigid-flex":"查看 HDI 与刚柔结合板","PROOF, NOT PROMISES":"用实证，不靠承诺","DOUBT IS EXPENSIVE.":"疑虑代价高昂。","INSPECTION ISN'T.":"检验并不昂贵。","Every board passes independent checks for placement, solder, connectivity and function. We would rather find the problem than let your customer find it.":"每块电路板都要经过贴装、焊接、连通性与功能的独立检验。与其让问题流向你的客户，不如由我们先发现。","AOI COVERAGE":"AOI 覆盖","Inline 3D inspection after every reflow, on every SMT line.":"每条 SMT 线、每次回流焊后，均进行在线 3D 检测。","STAGE":"个阶段","ELECTRICAL PROOF":"电气验证","Flying probe or ICT, followed by functional test on custom fixtures.":"先以飞针或 ICT 测试，再通过定制治具完成功能测试。","LOT TRACEABILITY":"批次追溯","Material records, test reports and digital photo archives for every shipment.":"每批出货均配有物料记录、测试报告与电子影像档案。","See the seven quality gates":"查看七道质量关口","Technician monitoring an SMT production line":"技术人员监控 SMT 生产线","FIG. 06 / SMT FLOOR":"图 06 / SMT 车间","REAL LINE. REAL CHECK.":"真实产线。实测实检。","START A CONVERSATION":"开启沟通","HAVE A BOARD IN MIND?":"已有电路板构想？","LET'S MAKE IT REAL.":"把它变为现实。","Send the Gerber, the BOM, or just the idea. We will come back with the right questions and a clear path to build.":"发来 Gerber、BOM，或只是一个想法。我们会带着关键问题回应，并给出清晰的制造路径。","02 / PRODUCTS & CAPABILITIES":"02 / 产品与能力","EVERY CRITICAL STEP.":"每一步都关键。","From first Gerber to serialised, tested product, Ivy keeps fabrication, sourcing, assembly and verification on one production ticket — so nothing gets lost between suppliers.":"从首份 Gerber 文件到带序列号、经测试的成品，Ivy 把制板、采购、贴装与验证纳入同一张生产工单，不让任何环节在供应商之间遗失。","Talk through your build":"聊聊你的项目需求","CAPABILITY INDEX":"能力索引","CHOOSE YOUR":"选择","BUILD PATH.":"制造路径。","Filter capabilities by type":"按类型筛选能力","All":"全部","Manufacturing":"制造能力","Industry solutions":"行业方案","Showing 6 of 6 capabilities":"显示全部 6 项能力","CAP-01 / FAB":"CAP-01 / 制板","CAP-02 / SMT":"CAP-02 / SMT","CAP-03 / HDI":"CAP-03 / HDI","CORE":"核心","INDUSTRY":"行业","ADVANCED":"进阶工艺","IND-01 / INDUSTRIAL":"IND-01 / 工业控制","IND-02 / CONNECTED":"IND-02 / 通信互联","IND-03 / CONSUMER":"IND-03 / 消费电子","High-density green PCB with surface-mount components":"带有表面贴装元件的高密度绿色 PCB","PCB FABRICATION":"PCB 制板","Bare boards built to your stack-up — from quick-turn prototypes to complex multilayer production.":"按你的叠层方案制造裸板，从快速打样到复杂多层板量产。","LAYERS":"层数","COPPER":"铜厚","FINISHES":"表面处理","ENIG · HASL · OSP":"沉金 · 喷锡 · OSP","SMT production line with solder paste printer and placement machines":"配备锡膏印刷机与贴片机的 SMT 生产线","PCBA ASSEMBLY":"PCBA 贴装组装","High-speed and flexible placement, through-hole soldering, coating and full turnkey build.":"高速灵活贴装、通孔焊接、三防涂覆与全流程交钥匙组装。","CAPACITY":"产能","8M placements / day":"800 万点 / 天","8M / day":"800 万点 / 天","MIN PASSIVE":"最小无源器件","9 SMT · 4 DIP":"9 条 SMT · 4 条 DIP","Industrial control PCI expansion card":"工业控制 PCI 扩展卡","RANGE":"工作范围","ISOLATION":"隔离耐压","4 kV HiPot":"4 kV 耐压","STANDARD":"标准","RF-aware layout and controlled impedance for cellular, LoRa, BLE and high-speed links.":"面向蜂窝通信、LoRa、BLE 与高速链路的射频优化布局和受控阻抗设计。","IMPEDANCE":"阻抗","MICROVIA":"微孔","BACKPLANES":"背板","AudioScape amplifier circuit board with large capacitors":"带有大容量电容的 AudioScape 功放电路板","High-density boards and quick ramps for audio, smart-home and compact connected devices.":"面向音频、智能家居与紧凑型互联设备的高密度电路板与快速扩产。","FLEX":"柔性板","3+N+3 any-layer":"3+N+3 任意层","Rigid-flex to 8 L":"刚柔结合最高 8 层","5-day prototype":"5 天打样","Fine-pitch interconnect for designs with no room to waste — fewer connectors, smaller boards.":"面向寸土必争的设计：细间距互连，更少连接器，更小电路板。","MIN L / S":"最小线宽 / 线距","75 µm laser":"75 µm 激光","Quality standard":"质量标准","LINES":"产线","RIGID-FLEX":"刚柔结合","Ratings shown are maximum in-house capabilities. Your stack-up, tolerances and test plan are confirmed during engineering review.":"所列参数为厂内最大能力。你的叠层、公差与测试方案将在工程评审中最终确认。","CAPABILITY LEDGER":"能力清单","NUMBERS,":"用数字，","NOT ADJECTIVES.":"不用形容词。","A selected snapshot of what the floor can hold. Use it to frame your design; we will confirm the exact process window against your files.":"以下是产线能力精选概览，供你勾勒设计边界；具体工艺窗口将依据你的文件逐一确认。","Selected Ivy PCB and PCBA manufacturing capabilities":"Ivy PCB 与 PCBA 制造能力精选","Parameter":"参数","Capability":"能力","Application note":"应用说明","Max layer count":"最大层数","High-layer backplanes and dense multilayer builds.":"高层数背板与高密度多层板制造。","High-current power stages and industrial designs.":"大电流功率级与工业设计。","Fine-pitch routing and compact modules.":"细间距布线与紧凑型模块。","Any-layer HDI, stacked and staggered vias.":"任意层 HDI，叠孔与错孔设计。","Polyimide flex between FR-4 rigid sections.":"FR-4 刚性区之间的聚酰亚胺柔性连接。","Component placement":"元件贴装","Miniaturised passive assembly at volume.":"微型无源器件的规模化贴装。","SMT / DIP lines":"SMT / DIP 产线","High-speed SMT and through-hole capacity.":"高速 SMT 与通孔插装产能。","TDR-verified on controlled-impedance lots.":"受控阻抗批次均经 TDR 验证。","Inspection and acceptance criteria by build class.":"按产品等级执行检验与验收标准。","ENGINEERING-LED, NOT ORDER-TAKING":"以工程为主导，而非被动接单","A BETTER DFM NOTE ANSWERS “HOW” — NOT JUST “NO.”":"不止说“不行”，更回答“怎么做”。","Our engineers think in cost and yield, not only rule checks. A small rotation, a layer swap or a smarter panel can change the whole build. Bring the constraint; we will work the trade-off with you.":"我们的工程师不仅看规则检查，更会从成本与良率出发思考。一次小幅旋转、一次层序调整或更聪明的拼板，都可能改变整个项目。把限制条件带来，我们与你一起权衡。","24 h":"24 小时","5 days":"5 天","DFM report":"DFM 报告","Talk through your stack-up":"聊聊你的叠层方案","YOUR SPEC. OUR FLOOR.":"你的规格，我们的产线。","DON'T SEE YOUR":"没找到你的","EXACT BUILD?":"具体工艺？","Most projects start as a question. Send the non-standard part — the heavy copper, the tight pitch, the impossible deadline — and let us scope it.":"大多数项目都始于一个问题。把非标的部分发来——厚铜、细间距、看似不可能的交付期——让我们来评估范围。","05 / ABOUT IVY":"05 / 关于 IVY","THE FACTORY":"每一块电路板","BEHIND THE":"背后是","BOARD.":"这家工厂。","Ivy is an engineering-led PCB and PCBA manufacturer in Shenzhen. We started with components, learned fabrication, added assembly, and kept tightening every step in between.":"Ivy 是一家立足深圳、以工程为主导的 PCB 与 PCBA 制造商。我们从元器件起步，学习制板，继而掌握贴装，并持续打磨其中的每一个环节。","Meet the team behind the build":"认识为你制造电路板的团队","Ivy SMT production line with GKG solder paste printer and Yamaha placement machines":"配有 GKG 锡膏印刷机与 Yamaha 贴片机的 Ivy SMT 生产线","FIG. 01 / SMT PRODUCTION FLOOR":"图 01 / SMT 生产车间","FUYONG, SHENZHEN / 45,000 M²":"深圳福永 / 45,000 M²","Ivy at a glance":"Ivy 概览","Facility":"厂房面积","People":"员工人数","Customers served":"服务客户","Countries":"国家和地区","THE ROAD HERE":"成长之路","FROM 12 PEOPLE":"从 12 人起步","TO A GLOBAL":"走向","DELIVERY FLOOR.":"全球交付。","Growth was not a straight line. It was capability stacked on capability — until the critical chain could be owned in-house.":"成长从来不是一条直线，而是能力叠加能力，直到关键链条全部自主掌控。","We began by supplying the components other factories needed. Then we built the boards. Then we placed the components, inspected the joints, tested the product and shipped the finished units. Each step made the next one more controllable.":"我们从供应其他工厂所需的元器件起步，随后自己制造电路板，再完成元件贴装、焊点检测、产品测试与成品出货。每一步，都让下一步更可控。","Today, one team carries your project from bare board to finished assembly.":"今天，同一支团队把你的项目从裸板一路负责到成品组件交付。","ORIGIN / COMPONENTS":"起点 / 元器件","Components first.":"从元器件做起。","Ivy started in Bao'an, Shenzhen as an electronic components distributor with a 12-person team, supplying passive and active parts to local manufacturers.":"Ivy 起源于深圳宝安，最初只是一支 12 人的电子元器件分销团队，为本地制造商供应无源与有源器件。","EXPANSION / BARE BOARD":"拓展 / 裸板制造","Into PCB fabrication.":"进入 PCB 制板领域。","We invested in a first fabrication line and began producing double-sided and 4-layer boards for industrial control and consumer electronics customers.":"我们投资建成首条制板线，开始为工业控制与消费电子客户生产双面板和四层板。","CAPABILITY / ASSEMBLY":"能力 / 贴装组装","SMT, end to end.":"SMT 全流程贯通。","Our first SMT line with Yamaha placement equipment opened the door to full turnkey PCBA — from bare board and component sourcing to finished assemblies.":"首条配备 Yamaha 贴片设备的 SMT 产线，让我们迈入全流程交钥匙 PCBA——从裸板、元器件采购到成品组件。","SCALE / NEW FACILITY":"扩张 / 新基地","A bigger floor.":"更大的制造基地。","We relocated to a 45,000 m² facility in Fuyong, Shenzhen, achieved ISO 9001 certification and expanded to six SMT lines with ASM SIPLACE equipment.":"我们迁入深圳福永 45,000 m² 的新基地，取得 ISO 9001 认证，并扩展为六条配备 ASM SIPLACE 设备的 SMT 产线。","STANDARD / QUALIFICATION":"标准 / 资质认证","Quality at scale.":"规模化品质管理。","UL 796 recognition for PCB fabrication and IATF 16949 certification for automotive-grade PCBA followed. We began serving tier-one automotive suppliers.":"随后，我们取得 PCB 制造的 UL 796 认可与汽车级 PCBA 的 IATF 16949 认证，并开始服务一级汽车供应商。","TODAY / GLOBAL DELIVERY":"今天 / 全球交付","Built for the long run.":"为长期合作而建。","150,000+ customers across 60+ countries; 500,000+ products delivered. Today: nine SMT lines, four DIP lines, 600+ employees and 8M placements per day.":"服务 60 多个国家和地区的 150,000+ 客户，累计交付 500,000+ 件产品。今天，我们拥有 9 条 SMT 线、4 条 DIP 线、600+ 名员工，日贴装产能达 800 万点。","OPERATING PRINCIPLES":"经营原则","WHAT WE REFUSE":"有些事，我们","TO OUTSOURCE.":"绝不外包。","Equipment can be bought. These four habits are built by the people who use it every day.":"设备可以买到，但这四种习惯，是由每天使用设备的人一点一滴养成的。","QUALITY FIRST":"质量第一","Every board is inspected, tested and verified. IPC Class 2/3, 100% AOI across SMT lines and full traceability on every shipment.":"每块电路板都经过检验、测试与验证：符合 IPC 2/3 级标准，SMT 全线 100% AOI，每批出货全程可追溯。","DIRECT FROM THE FACTORY":"工厂直供","We are the manufacturer. No middlemen, no hidden mark-ups: one team owns quality from raw material to finished product.":"我们就是制造商。没有中间商，没有隐性加价：同一支团队对从原材料到成品的质量全程负责。","CUSTOMER PARTNERSHIP":"客户伙伴关系","We work as an extension of your engineering team — free DFM reviews, collaborative problem-solving and direct access to the people building your board.":"我们是你工程团队的延伸：免费 DFM 评审、协同解决问题，并可直接对接真正制造你电路板的人。","CONTINUOUS INNOVATION":"持续创新","ASM SIPLACE, Koh Young 3D SPI, Omron 3D AOI and automated test keep our lines ready for the next package, the next pitch and the next product.":"ASM SIPLACE、Koh Young 3D SPI、欧姆龙 3D AOI 与自动化测试，让产线随时迎接下一种封装、下一个间距和下一代产品。","THE QUALITY WALL":"质量之墙","SEVEN GATES.":"七道关口。","ZERO EXCUSES.":"零借口。","A defect should never travel further than the station that found it. These are the checks that stand between the line and your shipment.":"缺陷绝不该越过发现它的工站。以下这些检验，就守在产线与你的出货之间。","INCOMING QC":"来料检验","Bare boards and components checked for dimensions, condition and solderability.":"检查裸板与元器件的外形尺寸、状态与可焊性。","3D SOLDER PASTE INSPECTION":"3D 锡膏检测","Paste volume, height, area and alignment measured after printing.":"印刷后测量锡膏的体积、高度、面积与对位精度。","3D AUTOMATED OPTICAL INSPECTION":"3D 自动光学检测","Presence, polarity, alignment and solder joints checked after reflow.":"回流焊后检查元件有无、极性、对位与焊点质量。","X-RAY INSPECTION":"X 射线检测","Hidden BGA, QFN and bottom-terminated joints examined for voids, bridging and ball shape.":"检查隐藏的 BGA、QFN 与底部端子焊点，识别空洞、桥连与锡球形态异常。","ELECTRICAL TEST":"电气测试","Flying probe or ICT checks opens, shorts, values, orientation and connectivity.":"以飞针或 ICT 检测开路、短路、器件数值、极性与连通性。","FUNCTIONAL TEST":"功能测试","Custom fixtures and scripts validate your product under real operating conditions.":"定制治具与测试脚本，在真实工作条件下验证你的产品。","FINAL QC & OQC":"最终检验与出货检验","IPC-A-610 visual criteria, serialisation, packaging and documentation checked before release.":"依据 IPC-A-610 目检标准，出货前核查序列号、包装与随附文件。","Technician monitoring an automated optical inspection machine":"技术人员监控自动光学检测设备","FIG. 02 / AOI STATION":"图 02 / AOI 工站","EVERY BOARD. EVERY SHIFT.":"每块板。每个班次。","Traceability note":"追溯说明","TRACEABILITY / BY DESIGN":"可追溯 / 源于设计","Every board is serialised and tracked through production. Digital photo archives, test reports and material certificates travel with the shipment.":"每块电路板都有序列号并全程跟踪。电子影像档案、测试报告与材料证明随货同行。","REGISTERED & AUDITED":"注册与审核","THE PAPER TRAIL":"完整文件链","TO BACK IT UP.":"为每批交付背书。","Qualification is a starting point, not a wall decoration. Ask for the scope and current certificate for your program.":"资质只是起点，不是墙上的摆设。欢迎索取适用于你项目的认证范围与现行证书。","QMS":"质量体系","Quality management system across PCB fabrication, assembly and test.":"覆盖 PCB 制板、贴装与测试的质量管理体系。","AUTO":"汽车级","Automotive-grade PCB and PCBA, with PPAP and IMDS documentation.":"汽车级 PCB 与 PCBA，可提供 PPAP 与 IMDS 文件。","EMS":"环境体系","Environmental management across the Fuyong manufacturing facility.":"覆盖福永制造基地的环境管理体系。","PCB SAFETY":"PCB 安全","Recognized PCB fabrication · UL file E354321.":"获认可的 PCB 制造 · UL 档案号 E354321。","SUBSTANCES":"有害物质","Restricted-substance compliance with material declarations available.":"符合有害物质限制要求，可提供材料声明。","CLASS":"等级","Production and inspection to IPC-A-600, IPC-6012, IPC-A-610 and J-STD-001.":"依据 IPC-A-600、IPC-6012、IPC-A-610 与 J-STD-001 进行生产与检验。","Certificate scope, validity and project-specific documentation are confirmed during supplier onboarding.":"证书范围、有效期及项目所需文件，将在供应商导入阶段确认。","WORK WITH THE PEOPLE WHO BUILD IT":"与亲手制造的人直接合作","SEEN HOW WE WORK?":"看过我们的做法？","SHOW US WHAT YOU'RE BUILDING.":"说说你在造什么。","Bring the stack-up, the awkward BOM or the design that keeps failing EMC. We will put the right engineer on it.":"把叠层方案、棘手 BOM，或屡屡卡在 EMC 的设计发来，我们会安排合适的工程师跟进。","Start a conversation":"开始沟通","06 / CONTACT":"06 / 联系我们","BRING US":"把难题","THE":"交给","HARD PART.":"我们。","Tell us what you are building, how many you need and what has to be true when it ships. We will start with the engineering.":"告诉我们你在做什么产品、需要多少数量，以及出货时必须满足哪些要求。我们会从工程角度开始。","LOCATION":"位置","Fuyong, Bao'an District, Shenzhen, China":"中国深圳市宝安区福永","Request for quote":"询价请求","PROJECT BRIEF":"项目需求简报","GIVE US THE":"请提供","USEFUL DETAILS.":"关键细节。","Fields marked":"标有","are required. Share the essentials and our engineering team will reply by email.":"的字段为必填项。请告诉我们关键需求，我们的工程团队会通过邮件回复。","Please check the highlighted fields.":"请检查标出的字段。","WHO ARE YOU?":"你是谁？","Name":"姓名","Company / team":"公司 / 团队","Work email":"工作邮箱","Phone / messaging":"电话 / 即时通讯","optional":"选填","Project type":"项目类型","Estimated quantity":"预计数量","Target delivery":"目标交付时间","Project notes":"项目备注","FILES":"文件","WHAT ARE YOU BUILDING?":"你在打造什么？","Select the closest fit":"选择最接近的选项","PCBA assembly":"PCBA 贴装组装","Communications & IoT":"通信与物联网","Consumer electronics & audio":"消费电子与音频","Not sure yet / something else":"还不确定 / 其他","Alex Morgan":"王小明","Northstar Systems":"北辰科技","alex@company.com":"wang@company.com","+1 555 014 8220":"+86 138 0000 0000","e.g. 500":"例如 500","e.g. 15 Jan 2027":"例如 2027-01-15","Layers, materials, finish, testing, files available, and what success looks like.":"层数、材料、表面处理、测试要求、已有文件，以及你认为怎样才算成功。","Tell us what you're building and what you need. Technical detail is more useful than a polished paragraph.":"告诉我们你在做什么产品、需要什么。具体的技术细节比漂亮的措辞更有用。","Gerber / ODB++, BOM and pick-and-place data are helpful. This form cannot attach files — mention what you have in the notes.":"Gerber / ODB++、BOM 与贴片坐标数据会很有帮助。此表单无法上传附件——请在备注中说明你已有的资料。","Send inquiry":"发送询盘","Your details are used only to respond to this inquiry.":"您的信息仅用于回复本次询盘。","RECEIVED":"已收到","INQUIRY CONFIRMATION":"询盘确认","YOUR INQUIRY IS":"您的询盘已","WITH OUR TEAM.":"送达我们的团队。","Thank you — your inquiry has been received. Our team will review your brief and reply by email. Keep a copy of your summary below for your records.":"感谢您——您的询盘已收到。我们的团队会审阅您的需求简报并通过邮件回复。您可以保存下方摘要作为记录。","Copy summary":"复制摘要","Download .txt":"下载 .txt","Edit brief":"修改简报","Helpful information":"实用信息","CHECKLIST / RFQ-01":"核对清单 / RFQ-01","WHAT SPEEDS UP A QUOTE":"怎样更快拿到报价","Stack-up & dimensions":"叠层与尺寸","Layers, material, thickness, copper weight, impedance.":"层数、材料、板厚、铜厚、阻抗。","Gerber or ODB++":"Gerber 或 ODB++","Plus BOM and pick-and-place files if assembly is in scope.":"如果包含贴装，还需 BOM 与贴片坐标文件。","Quantity & target date":"数量与目标交期","Prototype, pilot or production volume; when it has to land.":"打样、小批量还是量产数量；以及必须交付的时间。","Test & compliance":"测试与合规","AOI, X-ray, ICT, FCT, IPC class, reporting or certification needs.":"AOI、X 射线、ICT、FCT、IPC 等级，以及报告或认证需求。","BASE / CN-44":"基地 / CN-44","WHERE WE BUILD":"我们的制造基地","Fuyong, Bao'an District":"中国深圳","Shenzhen, China":"宝安区福永","45,000 m² manufacturing facility":"45,000 m² 制造基地","PCB fabrication · SMT · DIP · test":"PCB 制板 · SMT · DIP · 测试","NOTE / INQUIRY":"说明 / 询盘","HOW THIS FORM WORKS":"此表单如何工作","When you send this form, your inquiry is delivered to the Ivy engineering team by email and recorded in our inquiry register.":"提交此表单后，您的询盘会通过邮件送达 Ivy 工程团队，并记录到我们的询盘登记中。","We only use the details you submit to respond to your request.":"我们只会使用您提交的信息来回复您的需求。","Please tell us a little about your project.":"请简单介绍一下您的项目需求。","IVY PCBA — INQUIRY SUMMARY":"IVY PCBA — 询盘摘要","STATUS: RECEIVED — SENT TO THE IVY TEAM":"状态：已收到 — 已发送至 IVY 团队","This inquiry was sent from the Ivy PCBA website.":"本询盘已通过 Ivy PCBA 网站发送。","Sending your inquiry…":"正在发送询盘…","Thank you — your inquiry has been received.":"感谢您——您的询盘已收到。","Your inquiry was recorded, but the email notification could not be confirmed. Please try again or contact our team directly.":"您的询盘已登记，但邮件通知尚未确认送达。请重试或直接联系我们的团队。","We couldn't deliver your inquiry right now. Please check your connection and try again.":"目前无法送达您的询盘。请检查网络连接后重试。","Showing {visible} of {total} capabilities":"显示 {visible} / {total} 项能力","Please enter your name (at least 2 characters).":"请输入姓名（至少 2 个字符）。","Enter a valid work email, like name@company.com.":"请输入有效的工作邮箱，例如 name@company.com。","Use digits, spaces or a country code (7–20 characters).":"请使用数字、空格或国家区号（7–20 个字符）。","Enter a whole number greater than zero.":"请输入大于零的整数。","Not provided":"未填写","Prepared":"生成时间","Prepared: {value}":"生成时间：{value}","Name: {value}":"姓名：{value}","Company / team: {value}":"公司 / 团队：{value}","Work email: {value}":"工作邮箱：{value}","Phone / messaging: {value}":"电话 / 即时通讯：{value}","PROJECT":"项目信息","Project type: {value}":"项目类型：{value}","Estimated quantity: {value}":"预计数量：{value}","Target delivery: {value}":"目标交付时间：{value}","NOTES":"备注","Summary copied to clipboard.":"摘要已复制到剪贴板。","Clipboard access was blocked. Use Download .txt instead.":"剪贴板访问被阻止，请改用“下载 .txt”。","Summary downloaded as ivy-rfq-summary.txt.":"摘要已下载为 ivy-rfq-summary.txt。","04 / FAQ":"04 / 常见问题","FREQUENTLY ASKED":"常见","QUESTIONS":"问题","The questions we hear most often before a first order: how pricing works, what lead time depends on, what to send, and how the order is confirmed. Each answer is written to be useful before you have every detail ready.":"我们在首单前最常听到的问题包括：价格如何构成、交期取决于什么、需要提供哪些资料，以及订单如何确认。每个回答都力求在你资料尚未完全备齐时也能派上用场。","See how an order runs":"了解订单如何推进","COMMON QUESTIONS":"常见问题","THE ANSWERS,":"把答案，","UP FRONT.":"说在前面。","A clear quotation starts with clear questions. These are the ones that shape scope, schedule and price most often.":"清晰的报价始于清晰的问题。以下这些最常影响范围、排期和价格。","Where an answer depends on your files, quantity, finish or destination, the exact detail is confirmed in your quotation. Nothing on this page replaces that project-specific check.":"如果某个答案取决于你的文件、数量、表面处理或目的地，具体细节会在报价中确认。本页任何内容都不能替代这一步针对项目的核对。","See the six-step process":"查看六步流程","How is pricing calculated?":"价格如何计算？","Each quotation is built from the requirements of your project. We review the Gerber or ODB++ files, stack-up, materials, surface finish, quantity, assembly scope, testing and delivery destination, then price the work against that scope. PCB fabrication and assembly are quoted from the same files, so a change to one can be reflected in the other. Where a detail is unclear, we ask before quoting rather than build an assumption into the price.":"每份报价都基于你项目的实际要求。我们会核对 Gerber 或 ODB++ 文件、叠层、材料、表面处理、数量、贴装范围、测试要求和交货目的地，再按这一范围定价。PCB 制板与贴装基于同一套文件报价，因此其中一项变化也能反映到另一项上。遇到不清楚的细节，我们会在报价前先向你确认，而不是把假设写进价格。","How long does production take?":"交期需要多长时间？","Lead time is confirmed in your quotation and depends on board complexity, material availability, assembly scope, order quantity and testing. The schedule begins when the confirmed order is released to production and is tracked against the date in the order confirmation. If a material or engineering issue threatens that date, we tell you as soon as we know and set out the options to recover it.":"交期会在报价中确认，取决于电路板复杂度、材料供应、贴装范围、订单数量和测试要求。排期从确认的订单释放到生产时开始，并按订单确认书中的日期跟进。如果材料或工程问题影响这一日期，我们会在得知后尽快告知，并说明可采取的补救方案。","Can I get a sample before production?":"批量生产前可以打样吗？","Yes. Sample and prototype builds can be quoted before volume production. Tell us what the sample needs to prove — bare board, assembled function, test coverage or a specific design change — and we will define the sample scope, inspection points and price in the quotation. The approved sample becomes the reference for the production order.":"可以。批产前可以单独为样品和原型打样报价。请告诉我们样品需要验证什么——裸板、贴装功能、测试覆盖，还是某项具体设计变更——我们会在报价中明确样品范围、检验节点和价格。经确认的样品将作为后续生产订单的参考。","How is shipping calculated?":"运费如何计算？","Shipping is quoted separately for your destination and chosen delivery service. The cost depends on the number and weight of packages, the delivery address and the service selected. The shipping method, cost and tracking details are confirmed before dispatch.":"运费根据目的地和所选配送服务单独报价，费用取决于包裹数量和重量、收货地址及所选服务。运输方式、费用和跟踪信息会在发货前确认。","Which payment methods do you accept?":"支持哪些付款方式？","Payment methods and terms are confirmed in the quotation or invoice for your order. They depend on your location, the order value and the commercial terms agreed for the project. If your company needs a particular payment method, tell us before the invoice is issued and we will confirm whether it is available.":"付款方式和条款会在订单的报价单或发票中确认，取决于你所在地区、订单金额以及项目约定的商务条款。如果贵司需要特定的付款方式，请在开具发票前告知，我们会确认是否可以支持。","Can you customize the board and assembly?":"可以定制电路板和贴装吗？","Yes. Builds follow your files and specifications: stack-up, materials, copper weight, surface finish, solder mask, silkscreen, component sourcing, assembly and testing. We confirm the requested options against the design and tell you where an alternative would improve manufacturability or yield. Stencils and test fixtures can be included in the quotation where the build requires them, and every substitution is approved by you before use.":"可以。生产会按照你的文件和规格执行：叠层、材料、铜厚、表面处理、阻焊、字符、元器件采购、贴装和测试。我们会对照设计确认你要求的选项，并说明哪些替代方案有助于提升可制造性或良率。如项目需要钢网或测试治具，可一并列入报价；任何替代料都会在使用前取得你的确认。","How do I confirm my order?":"如何确认订单？","Once you approve the quotation, sample (where applicable), drawings and manufacturing files, we issue an order confirmation with the final specification, quantity, price, lead time, payment terms and shipping details. You confirm that document in writing. Production is released against that confirmation and the terms stated in it.":"在你确认报价、样品（如适用）、图纸和制造文件后，我们会出具订单确认书，列明最终规格、数量、价格、交期、付款条款和运输信息。你需要以书面形式确认该文件。生产将在确认书及其所列条款得到满足后释放。","What files do I need to send?":"需要提供哪些文件？","For PCB fabrication, send Gerber or ODB++ data plus the stack-up and any controlled-impedance requirements. For assembly, add a BOM, pick-and-place files and an assembly drawing. Test specifications, quantity and the target delivery date help us quote accurately. If your package is incomplete, send what you have and we will tell you what is missing.":"PCB 制板请提供 Gerber 或 ODB++ 数据，以及叠层和受控阻抗要求。如需贴装，请补充 BOM、坐标文件和贴装图。测试规范、数量和目标交付日期有助于我们准确报价。如果资料不完整，先发送已有部分，我们会告诉你还缺什么。","Can you help with component sourcing?":"可以协助采购元器件吗？","Yes. We can review your BOM, source components and flag availability or lifecycle risks before the order is confirmed. Where a substitution is needed, we propose it and wait for your approval before use. If you supply some or all components yourself, tell us before quotation so incoming inspection and kitting are included in the scope.":"可以。我们会在确认订单前审核 BOM、采购元器件，并提示供应或生命周期风险。如需替代料，我们会提出建议，并在使用前等待你的确认。如果你自行提供部分或全部元器件，请在报价前告知，以便把来料检验和备料纳入范围。","STILL HAVE A QUESTION?":"还有疑问？","STILL UNSURE?":"还有不确定的地方？","ASK US.":"直接问我们。","If your question is not covered here, send the project details you have. We will reply with a clear answer and the next step.":"如果你的问题不在以上范围内，请发送你已有的项目信息。我们会给出明确答复和下一步建议。","03 / HOW IT WORKS":"03 / 合作流程","HOW IT":"合作","WORKS":"流程","From the first file you send to the day the shipment leaves, six stages keep the work visible and the decisions documented. Each stage closes with a confirmed input for the next.":"从你发送第一份文件到货物离厂，六个阶段让工作进度可见、决策有据可查。每个阶段都以确认好的输入移交下一阶段。","Read common questions":"查看常见问题","INQUIRY TO SHIPMENT":"从询盘到出货","SIX STEPS.":"六个步骤。","ONE PRODUCTION PATH.":"一条生产路径。","The sequence applies to fabrication-only and turnkey assembly projects. The exact checkpoints and documents are set in your quotation and order confirmation, not assumed later.":"这一流程适用于仅制板项目和一站式贴装项目。具体检验节点和文件以你的报价单和订单确认书为准，不会留到后面临时假设。","Inquiry":"询盘","Send the files you have: Gerber or ODB++, BOM, pick-and-place data, quantity, target delivery date and any test or compliance requirements. Tell us whether you need fabrication only or a full turnkey build. If the package is incomplete, we will list what is missing before quoting.":"请发送你已有的资料：Gerber 或 ODB++、BOM、坐标文件、数量、目标交付日期，以及任何测试或合规要求。请说明你只需要制板，还是需要完整的一站式贴装。如果资料不完整，我们会在报价前列出缺失内容。","Quotation":"报价","We review the files for manufacturability, confirm the scope and identify open questions. You receive a quotation covering the agreed fabrication, components, assembly, testing and shipping, together with the proposed schedule. The assumptions behind the price are stated so you can compare and approve with confidence.":"我们会审核文件的可制造性、确认范围并列出待澄清的问题。你将收到一份报价，涵盖双方确认的制板、元器件、贴装、测试和运输，以及建议排期。价格背后的假设会写明，方便你比较并放心确认。","Sample":"打样","Where a sample or prototype is required, we schedule it as a defined build with its own scope and inspection points. Sample quantity, configuration and test coverage are confirmed before work starts. You approve the result, and it becomes the reference for the production order.":"如需样品或原型，我们会将其作为一项范围明确的独立生产来排期，并设置对应的检验节点。样品数量、配置和测试覆盖会在开始前确认。你确认样品后，它将成为生产订单的参考。","Confirmation":"确认","You approve the quotation, sample, drawing, manufacturing files, quantity, finish, test plan and delivery details. We issue an order confirmation with the final specification, lead time, payment terms and shipping method. Production is released only after you confirm those details in writing.":"你确认报价、样品、图纸、制造文件、数量、表面处理、测试方案和交付信息。我们出具订单确认书，列明最终规格、交期、付款条款和运输方式。只有在你书面确认这些细节后，生产才会释放。","Production":"生产","Fabrication, component sourcing and assembly run against the confirmed plan. Incoming materials, solder paste, placement, solder joints and electrical performance are checked at the agreed points, using SPI, AOI, X-ray, ICT or functional test as applicable. Any change to material, process or schedule is raised with you before implementation.":"制板、元器件采购和贴装在确认的计划下执行。来料、锡膏、贴装位置、焊点和电气性能会在约定的节点接受检查，并按需采用 SPI、AOI、X 射线、ICT 或功能测试。任何材料、工艺或排期变更都会在实施前与你沟通。","Shipment":"出货","Finished boards are packed and labelled for the selected delivery method, and final quantity and documentation are checked against the order. We issue the shipping documents and tracking details, then hand the shipment to the carrier for dispatch. You receive the dispatch confirmation once it leaves.":"成品电路板会按选定的运输方式包装并贴标，最终数量和文件也会对照订单核查。我们出具运输单据和跟踪信息，随后将货物交给承运商发运。货物发出后，你会收到发货确认。","START YOUR BUILD":"启动项目","READY FOR":"准备好","STEP ONE?":"开始第一步了吗？","Send your Gerber, BOM or just the outline of the project. We will review it and come back with the questions that move it toward a quotation.":"请发送 Gerber、BOM，或者只是项目的初步构想。我们会先审阅，再带着推动报价所需的问题回复你。"};
   const LANG_STORAGE_KEY = "ivy-lang";
 
   function normalizeLang(value) {
@@ -5148,6 +5611,30 @@ html.lang-zh .form-intro h2 {
         label: "产品与能力",
         title: "产品与能力 — Ivy PCBA",
         description: "Ivy 在深圳提供 PCB 制板、SMT 与 DIP 贴装、HDI、刚柔结合板及面向各行业的 PCBA 制造能力。"
+      }
+    },
+    "how-it-works": {
+      en: {
+        label: "How It Works",
+        title: "How It Works — Ivy PCBA",
+        description: "See the six steps from inquiry and quotation to sample, confirmation, production and shipment at Ivy PCBA."
+      },
+      zh: {
+        label: "合作流程",
+        title: "合作流程 — Ivy PCBA",
+        description: "了解 Ivy PCBA 从询盘、报价、打样、确认、生产到出货的六个步骤。"
+      }
+    },
+    faq: {
+      en: {
+        label: "FAQ",
+        title: "Frequently Asked Questions — Ivy PCBA",
+        description: "Answers to common questions about Ivy PCBA pricing, lead times, samples, shipping, payment, customization and order confirmation."
+      },
+      zh: {
+        label: "常见问题",
+        title: "常见问题 — Ivy PCBA",
+        description: "了解 Ivy PCBA 对报价、交期、打样、运费、付款方式、定制与订单确认等常见问题的解答。"
       }
     },
     about: {
@@ -5400,7 +5887,7 @@ html.lang-zh .form-intro h2 {
 
   window.addEventListener("resize", function () {
     updateScrollProgress();
-    if (window.innerWidth > 960) setNav(false);
+    if (window.innerWidth > 1180) setNav(false);
   });
 
   const skipLink = document.querySelector(".skip-link");
