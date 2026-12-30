@@ -3128,6 +3128,14 @@ p {
   text-transform: uppercase;
 }
 
+.article-cover {
+  width: 100%;
+  min-height: 280px;
+  aspect-ratio: 16 / 7.4;
+  margin-bottom: 28px;
+  border: 1px solid var(--line-strong);
+}
+
 .article-body > p {
   margin-bottom: 20px;
   color: var(--muted);
@@ -3180,7 +3188,7 @@ p {
 
 .blog-item {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
   gap: clamp(20px, 4vw, 52px);
   padding: 28px 0 30px;
   border-bottom: 1px solid var(--line);
@@ -3193,8 +3201,9 @@ p {
 
 .blog-date {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   color: var(--orange);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -3205,6 +3214,13 @@ p {
 
 .blog-date span {
   color: var(--dim);
+}
+
+.blog-thumb {
+  width: 100%;
+  min-height: 180px;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
 }
 
 .blog-item h2 {
@@ -3237,8 +3253,18 @@ p {
     padding: 24px 0 26px;
   }
 
+  .blog-thumb {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
   .article-title {
     font-size: clamp(2rem, 7.5vw, 2.6rem);
+  }
+
+  .article-cover {
+    min-height: 200px;
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -6715,6 +6741,7 @@ html.lang-zh .search-result-excerpt {
       <section class="section" aria-labelledby="design-guide-article-title">
         <div class="container">
           <article class="article-shell reveal">
+            <div class="article-cover art art-pcb-hd" role="img" aria-label="High-density green PCB with surface-mount components"></div>
             <p class="article-meta">4-LAYER PCB</p>
             <h2 id="design-guide-article-title" class="article-title">4-Layer PCB Design Guide: What to Decide Before You Prototype</h2>
             <div class="article-body">
@@ -6768,22 +6795,24 @@ html.lang-zh .search-result-excerpt {
         <div class="container">
           <div class="blog-list">
             <article class="blog-item reveal">
-              <div class="blog-date">
-                <time datetime="2026-12-18">2026.12.18</time>
-                <span>4-LAYER PCB</span>
-              </div>
-              <div>
+              <div class="blog-thumb art art-rigid-flex" role="img" aria-label="Five-up rigid-flex circuit board panel"></div>
+              <div class="blog-copy">
+                <div class="blog-date">
+                  <time datetime="2026-12-18">2026.12.18</time>
+                  <span>4-LAYER PCB</span>
+                </div>
                 <h2><a href="#/blog/four-layer-cost-reliability">HOW TO BALANCE COST AND RELIABILITY IN A 4-LAYER PCB</a></h2>
                 <p class="blog-summary">The stack-up, copper weight, finish and test plan are the four decisions that move a 4-layer quote most. Here is how to trade them off without hiding a risk.</p>
                 <a class="text-link" href="#/blog/four-layer-cost-reliability">Read article</a>
               </div>
             </article>
             <article class="blog-item reveal" style="--reveal-delay:70ms">
-              <div class="blog-date">
-                <time datetime="2026-12-05">2026.12.05</time>
-                <span>SURFACE FINISH</span>
-              </div>
-              <div>
+              <div class="blog-thumb art art-site-pci" role="img" aria-label="Industrial control PCI expansion card"></div>
+              <div class="blog-copy">
+                <div class="blog-date">
+                  <time datetime="2026-12-05">2026.12.05</time>
+                  <span>SURFACE FINISH</span>
+                </div>
                 <h2><a href="#/blog/surface-finish">ENIG, HASL OR OSP: CHOOSING THE RIGHT SURFACE FINISH</a></h2>
                 <p class="blog-summary">Three finishes cover most builds. The right one depends on assembly, storage, contact exposure and the environment the board will live in.</p>
                 <a class="text-link" href="#/blog/surface-finish">Read article</a>
@@ -6812,6 +6841,7 @@ html.lang-zh .search-result-excerpt {
       <section class="section">
         <div class="container">
           <article class="article-shell reveal">
+            <div class="article-cover art art-rigid-flex" role="img" aria-label="Five-up rigid-flex circuit board panel"></div>
             <p class="article-meta"><time datetime="2026-12-18">2026.12.18</time><span>4-LAYER PCB</span></p>
             <div class="article-body">
               <p>A 4-layer board is not automatically the cheapest or the most reliable option; it is a balance. The inner layers give you ground and power references, but each added material, copper weight and surface finish has a cost.</p>
@@ -6845,6 +6875,7 @@ html.lang-zh .search-result-excerpt {
       <section class="section">
         <div class="container">
           <article class="article-shell reveal">
+            <div class="article-cover art art-site-pci" role="img" aria-label="Industrial control PCI expansion card"></div>
             <p class="article-meta"><time datetime="2026-12-05">2026.12.05</time><span>SURFACE FINISH</span></p>
             <div class="article-body">
               <p>Surface finish protects exposed copper and sets up the soldering surface. ENIG, HASL and OSP are common choices, and each has a different balance of cost, planarity and handling.</p>
