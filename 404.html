@@ -1,14 +1,18 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=/#/home">
-  <title>正在返回首页 — Ivy PCBA</title>
-  <script>window.location.replace("/#/home");</script>
+  <meta http-equiv="refresh" content="0; url=/#/404">
+  <title>Page not found — Ivy PCBA</title>
+  <script>
+    (function () {
+      window.location.replace("/" + window.location.search + "#/404");
+    }());
+  </script>
 </head>
 <body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0A1014;color:#F4F7F2;font-family:system-ui,sans-serif">
-  <p>页面不存在，正在返回首页… <a href="/#/home" style="color:#FF8A3D">如果没有自动跳转，请点击这里</a></p>
+  <p>Page not found. <a href="/#/404" style="color:#FF8A3D">Open the 404 page</a></p>
 </body>
 </html>
